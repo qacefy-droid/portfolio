@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>强方圆 — Brand Content Portfolio</title>
+    <style>
+        :root {
+            --bg: #faf8f5;
+            --white: #ffffff;
+            --text-primary: #1a1a1a;
+            --text-secondary: #555555;
+            --text-light: #888888;
+            --accent: #6b8a7a;
+            --accent-deep: #4a6b5d;
+            --border: #e5e2de;
+            --bg-light: #f5f3f0;
+            --photo-bg: #e8e4df;
+            --max-width: 960px;
+            --section-gap: 120px;
+            --section-gap-mobile: 72px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-primary);
+            font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+            font-weight: 400;
+            line-height: 1.75;
+            letter-spacing: 0.02em;
+            overflow-x: hidden;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.75s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.75s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-1 {
+            transition-delay: 0.05s;
+        }
+        .delay-2 {
+            transition-delay: 0.14s;
+        }
+        .delay-3 {
+            transition-delay: 0.23s;
+        }
+        .delay-4 {
+            transition-delay: 0.32s;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 24px;
+            }
+        }
+
+        .top-mark {
+            position: fixed;
+            top: 32px;
+            left: 40px;
+            z-index: 100;
+            font-size: 13px;
+            letter-spacing: 0.06em;
+            color: var(--text-light);
+            pointer-events: none;
+            transition: opacity 0.5s;
+        }
+        @media (max-width: 768px) {
+            .top-mark {
+                left: 24px;
+                top: 20px;
+                font-size: 11px;
+            }
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0 80px;
+        }
+        .hero .container {
+            display: flex;
+            align-items: center;
+            gap: 72px;
+            width: 100%;
+        }
+        .hero-text {
+            flex: 1 1 55%;
+        }
+        .hero-visual {
+            flex: 0 0 320px;
+            position: relative;
+        }
+        @media (max-width: 768px) {
+            .hero {
+                padding: 100px 0 48px;
+                min-height: auto;
+            }
+            .hero .container {
+                flex-direction: column-reverse;
+                gap: 40px;
+            }
+            .hero-visual {
+                flex: 0 0 auto;
+                width: 70%;
+                max-width: 280px;
+                align-self: flex-start;
+            }
+        }
+
+        .hero-name {
+            font-size: 48px;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+        .hero-subtitle {
+            font-size: 15px;
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 28px;
+        }
+        .hero-role {
+            display: inline-block;
+            font-size: 14px;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 6px;
+            margin-bottom: 24px;
+        }
+        .hero-intro {
+            font-size: 17px;
+            line-height: 1.85;
+            color: var(--text-secondary);
+            max-width: 440px;
+            margin-bottom: 36px;
+        }
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 16px;
+            list-style: none;
+        }
+        .hero-tags li {
+            font-size: 13px;
+            color: var(--text-light);
+            letter-spacing: 0.03em;
+            position: relative;
+            padding-left: 14px;
+        }
+        .hero-tags li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--accent);
+            opacity: 0.6;
+        }
+
+        /* 图片容器，无多余文字 */
+        .photo-placeholder {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            background-color: var(--photo-bg);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+            overflow: hidden;
+        }
+        .photo-placeholder .subtle-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #d5d0c9;
+        }
+
+        .section {
+            padding: var(--section-gap) 0;
+        }
+        @media (max-width: 768px) {
+            .section {
+                padding: var(--section-gap-mobile) 0;
+            }
+        }
+
+        .section-label {
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+        .section-title {
+            font-size: 30px;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            line-height: 1.35;
+            margin-bottom: 20px;
+        }
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 24px;
+            }
+        }
+        .section-desc {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            max-width: 600px;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 0;
+            opacity: 0.7;
+        }
+        .divider-thin {
+            border: none;
+            border-top: 0.5px solid #e0dcd6;
+            margin: 0;
+        }
+
+        .method-flow {
+            display: flex;
+            align-items: flex-start;
+            gap: 0;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        .method-step {
+            flex: 1 1 160px;
+            min-width: 120px;
+            text-align: center;
+            padding: 20px 12px;
+            position: relative;
+        }
+        .method-step .step-num {
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .method-step .step-text {
+            font-size: 14px;
+            color: var(--text-primary);
+            letter-spacing: 0.03em;
+            line-height: 1.5;
+        }
+        .method-arrow {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
+            color: var(--border);
+            font-size: 18px;
+            user-select: none;
+        }
+        @media (max-width: 768px) {
+            .method-flow {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                margin-top: 28px;
+            }
+            .method-step {
+                text-align: left;
+                padding: 14px 0;
+                border-bottom: 0.5px solid #eae7e2;
+                display: flex;
+                align-items: baseline;
+                gap: 16px;
+            }
+            .method-step:last-child {
+                border-bottom: none;
+            }
+            .method-step .step-num {
+                flex-shrink: 0;
+                width: 28px;
+                text-align: center;
+                margin-bottom: 0;
+            }
+            .method-arrow {
+                display: none;
+            }
+        }
+        .method-note {
+            margin-top: 36px;
+            font-size: 15px;
+            color: var(--accent-deep);
+            letter-spacing: 0.03em;
+            line-height: 1.8;
+            border-left: 2px solid var(--accent);
+            padding-left: 20px;
+            max-width: 560px;
+        }
+        @media (max-width: 768px) {
+            .method-note {
+                font-size: 14px;
+                padding-left: 16px;
+                margin-top: 24px;
+            }
+        }
+
+        .case-block {
+            display: flex;
+            gap: 56px;
+            align-items: flex-start;
+            margin-top: 36px;
+        }
+        @media (max-width: 768px) {
+            .case-block {
+                flex-direction: column;
+                gap: 28px;
+                margin-top: 24px;
+            }
+        }
+        .case-visual {
+            flex: 0 0 320px;
+        }
+        @media (max-width: 768px) {
+            .case-visual {
+                flex: 0 0 auto;
+                width: 100%;
+                max-width: 320px;
+            }
+        }
+        .case-content {
+            flex: 1 1 auto;
+        }
+        .case-content h4 {
+            font-size: 20px;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            margin-bottom: 8px;
+        }
+        .case-section-label {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            color: var(--text-primary);
+            margin-top: 16px;
+            margin-bottom: 4px;
+        }
+        .case-content p,
+        .case-content li {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 6px;
+        }
+        .case-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .case-content ul li {
+            padding-left: 16px;
+            position: relative;
+        }
+        .case-content ul li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: #c5c0b8;
+        }
+        .case-highlight {
+            font-style: italic;
+            color: var(--accent-deep);
+            font-size: 14px;
+            letter-spacing: 0.03em;
+            border-left: 2px solid var(--accent);
+            padding-left: 16px;
+            margin-top: 12px;
+        }
+
+        .case-img-placeholder {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            background-color: #ede9e4;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            margin-bottom: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+        .case-img-caption {
+            font-size: 11px;
+            color: var(--text-light);
+            letter-spacing: 0.03em;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .article-links {
+            margin-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .article-link-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 10px 0;
+            border-bottom: 0.5px solid #e8e4df;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: color 0.2s;
+            font-size: 14px;
+            letter-spacing: 0.03em;
+        }
+        .article-link-item:last-child {
+            border-bottom: none;
+        }
+        .article-link-item:hover {
+            color: var(--accent);
+        }
+        .article-title {
+            font-weight: 500;
+            margin-right: 16px;
+        }
+        .article-stats {
+            font-size: 12px;
+            color: var(--text-light);
+            white-space: nowrap;
+            letter-spacing: 0.03em;
+        }
+        @media (max-width: 768px) {
+            .article-link-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 2px;
+            }
+            .article-stats {
+                white-space: normal;
+            }
+        }
+
+        .capability-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 36px;
+        }
+        @media (max-width: 768px) {
+            .capability-grid {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+        }
+        .capability-item h5 {
+            font-size: 16px;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            margin-bottom: 8px;
+        }
+        .capability-item p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 14px;
+        }
+        .capability-visuals {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .cap-img-sm {
+            width: 80px;
+            height: 100px;
+            background-color: #ede9e4;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .cap-img-lg {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: #ede9e4;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            margin-top: 8px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin-top: 32px;
+            -webkit-overflow-scrolling: touch;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            letter-spacing: 0.03em;
+            min-width: 600px;
+        }
+        table thead th {
+            font-weight: 500;
+            text-align: left;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-primary);
+            font-size: 12px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        table tbody td {
+            padding: 14px 16px;
+            border-bottom: 0.5px solid #ece9e4;
+            color: var(--text-secondary);
+            vertical-align: top;
+            line-height: 1.7;
+        }
+        table tbody tr:last-child td {
+            border-bottom: 1px solid var(--border);
+        }
+        @media (max-width: 768px) {
+            .table-wrap {
+                margin-top: 20px;
+            }
+            table {
+                min-width: 540px;
+                font-size: 13px;
+            }
+            table thead th,
+            table tbody td {
+                padding: 10px 12px;
+            }
+        }
+
+        .quote-block {
+            margin-top: 32px;
+            border-left: 2px solid var(--accent);
+            padding-left: 24px;
+        }
+        .quote-block p {
+            font-size: 16px;
+            line-height: 1.9;
+            color: var(--text-primary);
+            letter-spacing: 0.03em;
+            margin-bottom: 14px;
+            max-width: 620px;
+        }
+        @media (max-width: 768px) {
+            .quote-block p {
+                font-size: 15px;
+                padding-left: 0;
+            }
+            .quote-block {
+                padding-left: 16px;
+            }
+        }
+
+        .footer {
+            padding: 60px 0;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-light);
+            letter-spacing: 0.05em;
+            border-top: 0.5px solid #e0dcd6;
+            margin-top: 40px;
+        }
+        .footer span {
+            color: var(--accent);
+        }
+
+        .accent-line {
+            width: 40px;
+            height: 2px;
+            background: var(--accent);
+            margin-bottom: 24px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-mark">Qiang Fangyuan</div>
+
+    <!-- 第一屏：首页 -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-text">
+                <div class="accent-line fade-in"></div>
+                <h1 class="hero-name fade-in delay-1">强方圆</h1>
+                <p class="hero-subtitle fade-in delay-2">Brand Content / Content Marketing</p>
+                <p class="hero-role fade-in delay-3">品牌营销内容实习生</p>
+                <p class="hero-intro fade-in delay-3">"通过文字、影像和项目实践，记录人与品牌之间产生连接的瞬间。"</p>
+                <ul class="hero-tags fade-in delay-4">
+                    <li>24级汉语言文学专业</li>
+                    <li>公众号内容创作经验</li>
+                    <li>活动策划执行经验</li>
+                    <li>Canva / 剪映 / ChatGPT等工具内容制作能力</li>
+                </ul>
+            </div>
+            <div class="hero-visual fade-in delay-2">
+                <div class="photo-placeholder" style="background-image: url('./hero-photo.jpg');">
+                    <div class="subtle-line"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- 第二屏：我的内容方法 -->
+    <section class="section" id="method">
+        <div class="container">
+            <p class="section-label fade-in">Content Approach</p>
+            <h2 class="section-title fade-in delay-1">我如何把一次经历转化为内容</h2>
+            <div class="method-flow fade-in delay-2">
+                <div class="method-step"><div class="step-num">01</div><div class="step-text">真实经历</div></div>
+                <div class="method-arrow">→</div>
+                <div class="method-step"><div class="step-num">02</div><div class="step-text">发现用户情绪需求</div></div>
+                <div class="method-arrow">→</div>
+                <div class="method-step"><div class="step-num">03</div><div class="step-text">提炼核心主题</div></div>
+                <div class="method-arrow">→</div>
+                <div class="method-step"><div class="step-num">04</div><div class="step-text">完成标题、文案、视觉表达</div></div>
+                <div class="method-arrow">→</div>
+                <div class="method-step"><div class="step-num">05</div><div class="step-text">形成传播内容</div></div>
+            </div>
+            <p class="method-note fade-in delay-3">品牌内容不是简单介绍产品，而是找到用户愿意产生共鸣的理由。</p>
+        </div>
+    </section>
+
+    <hr class="divider-thin">
+
+    <!-- 第三屏：核心案例1 -->
+    <section class="section" id="case1">
+        <div class="container">
+            <p class="section-label fade-in">Core Case 01</p>
+            <h2 class="section-title fade-in delay-1">支教项目公众号内容运营</h2>
+            <div class="case-block">
+                <div class="case-visual fade-in delay-2">
+                    <div class="case-img-placeholder" style="background-image: url('./case1-cover.jpg');"></div>
+                    <p class="case-img-caption">▲ 推文封面 ·《翻山越岭，只为与你共度一夏》</p>
+
+                    <div class="article-links">
+                        <a href="https://mp.weixin.qq.com/s/ajPv-425NFIGOpGwCLSjcQ" target="_blank" rel="noopener noreferrer" class="article-link-item">
+                            <span class="article-title">招募推送(文案)</span>
+                            <span class="article-stats">阅读 2,023 · 点赞 40</span>
+                        </a>
+                        <a href="https://mp.weixin.qq.com/s/6tEjZMWbVYv2ffBJp8aAeQ" target="_blank" rel="noopener noreferrer" class="article-link-item">
+                            <span class="article-title">正式第一篇(文案)</span>
+                            <span class="article-stats">阅读 1,771 · 点赞 161</span>
+                        </a>
+                        <a href="https://mp.weixin.qq.com/s/h15RvpidGmMaQAYYeuxOHA" target="_blank" rel="noopener noreferrer" class="article-link-item">
+                            <span class="article-title">第二篇(文案+合作排版)</span>
+                            <span class="article-stats">阅读 997 · 点赞 100</span>
+                        </a>
+                        <a href="https://mp.weixin.qq.com/s/9CPRqpcIw6mpw_lNHRzX3w" target="_blank" rel="noopener noreferrer" class="article-link-item">
+                            <span class="article-title">第三篇(独立全流程)</span>
+                            <span class="article-stats">阅读 607 · 点赞 31</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="case-content fade-in delay-3">
+                    <h4>背景</h4>
+                    <p>参与贵州支教项目，需要通过公众号内容记录项目过程，同时帮助项目获得更多关注与传播。</p>
+                    <p class="case-section-label">遇到的问题</p>
+                    <p>支教活动容易变成流水账记录，缺少情绪和记忆点。</p>
+                    <p class="case-section-label">我负责的工作</p>
+                    <ul>
+                        <li>参与选题策划，确定内容角度</li>
+                        <li>独立完成推文标题设计</li>
+                        <li>撰写文章主体内容</li>
+                        <li>进行图文排版与视觉优化</li>
+                        <li>根据活动节点设计内容发布节奏</li>
+                    </ul>
+                    <p class="case-section-label">解决方式</p>
+                    <p>通过人物、场景和情绪线索组织内容，而不是简单罗列活动流程。将26小时绿皮火车、跨越地域到达山区的经历，转化为"奔赴"的情绪表达。</p>
+                    <p class="case-highlight">标题：《翻山越岭，只为与你共度一夏》<br>——将长途跋涉转化为情感叙事。</p>
+                    <p class="case-section-label">沉淀能力</p>
+                    <p>故事提炼能力 · 用户情绪洞察 · 长图文内容策划能力 · 品牌叙事能力</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="divider-thin">
+
+    <!-- 第四屏：核心案例2 -->
+    <section class="section" id="case2">
+        <div class="container">
+            <p class="section-label fade-in">Core Case 02</p>
+            <h2 class="section-title fade-in delay-1">用户体验与活动内容实践</h2>
+            <div class="case-block">
+                <div class="case-visual fade-in delay-2">
+                    <div class="case-img-placeholder" style="background-image: url('./case2-activity.jpg');"></div>
+                    <p class="case-img-caption">▲ 活动记录素材</p>
+                </div>
+                <div class="case-content fade-in delay-3">
+                    <h4>背景</h4>
+                    <p>参与儿童户外研学活动执行，需要兼顾活动体验设计、现场安全管理，以及与家长的有效沟通。</p>
+                    <p class="case-section-label">我负责的工作</p>
+                    <ul>
+                        <li>活动流程协助设计</li>
+                        <li>现场执行与节奏把控</li>
+                        <li>家长沟通与反馈收集</li>
+                        <li>记录活动素材用于后续传播</li>
+                    </ul>
+                    <p class="case-section-label">遇到的问题</p>
+                    <p>儿童活动参与度存在明显差异，部分孩子投入，部分孩子游离在外。</p>
+                    <p class="case-section-label">解决方式</p>
+                    <p>设计分组互动机制和即时奖励反馈方式，将孩子按兴趣倾向分组，设置小组任务与个人挑战，有效提高了整体参与积极性。</p>
+                    <p class="case-section-label">沉淀能力</p>
+                    <p>用户需求观察 · 活动策划执行 · 项目落地能力 · 用户沟通能力</p>
+                    <p class="case-section-label" style="color:var(--accent);">对应岗位能力</p>
+                    <p>活动策划、项目执行、用户运营</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="divider-thin">
+
+    <!-- 第五屏：内容创作能力展示 -->
+    <section class="section" id="capabilities">
+        <div class="container">
+            <p class="section-label fade-in">Content Creation</p>
+            <h2 class="section-title fade-in delay-1">内容创作能力展示</h2>
+            <p class="section-desc fade-in delay-1">持续进行生活观察和内容表达，而非单一的平台运营。</p>
+            <div class="capability-grid fade-in delay-2">
+                <div class="capability-item">
+                    <h5>图文内容</h5>
+                    <p>支教推文、朋友圈长文、生活观察记录——通过文字捕捉场景中的情绪线索。</p>
+                    <div class="capability-visuals">
+                        <div class="cap-img-sm" style="background-image: url('./content-text1.jpg');"></div>
+                        <div class="cap-img-sm" style="background-image: url('./content-text2.jpg');"></div>
+                        <div class="cap-img-sm" style="background-image: url('./content-text3.jpg');"></div>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <h5>视觉设计</h5>
+                    <p>能够根据内容主题匹配视觉表达，使用Canva完成海报、封面与图文排版。</p>
+                    <div class="capability-visuals">
+                        <div class="cap-img-sm" style="background-image: url('./design-poster.jpg');"></div>
+                        <div class="cap-img-sm" style="background-image: url('./design-cover.jpg');"></div>
+                        <div class="cap-img-sm" style="background-image: url('./design-event.jpg');"></div>
+                    </div>
+                </div>
+                <div class="capability-item">
+                    <h5>视频内容</h5>
+                    <p>具备短视频脚本构思和基础剪辑能力，使用剪映完成活动记录与内容剪辑。</p>
+                    <div class="cap-img-lg" style="background-image: url('./video-preview.jpg');"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="divider-thin">
+
+    <!-- 第六屏：可迁移能力 -->
+    <section class="section" id="transferable">
+        <div class="container">
+            <p class="section-label fade-in">Transferable Skills</p>
+            <h2 class="section-title fade-in delay-1">可迁移能力</h2>
+            <div class="table-wrap fade-in delay-2">
+                <table>
+                    <thead>
+                        <tr><th>经历</th><th>解决的问题</th><th>沉淀能力</th><th>对岗位价值</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>公众号内容运营</td><td>解决"活动如何被讲述"</td><td>内容策划、品牌叙事</td><td>产品推文、品牌传播</td></tr>
+                        <tr><td>活动执行</td><td>解决"用户如何获得良好体验"</td><td>项目执行、用户沟通</td><td>活动营销</td></tr>
+                        <tr><td>视觉制作</td><td>解决"内容如何被看见"</td><td>图文设计</td><td>海报、封面、多媒体内容</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- 第七屏：为什么适合 -->
+    <section class="section" id="why">
+        <div class="container">
+            <p class="section-label fade-in">Why This Role</p>
+            <h2 class="section-title fade-in delay-1">为什么适合品牌营销内容岗位</h2>
+            <div class="quote-block fade-in delay-2">
+                <p>"我的优势不是单一的平台运营经验，而是能够从真实场景中发现内容价值，并通过文字、视觉和项目执行完成表达。"</p>
+                <p>"汉语言文学训练让我关注表达逻辑，项目经历让我理解用户体验，工具实践让我具备内容落地能力。"</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>强方圆 &nbsp;·&nbsp; Brand Content Portfolio &nbsp;·&nbsp; <span>持续成长中的内容创作者</span></p>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px 0px -40px 0px',
+                threshold: 0.08
+            };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(el => observer.observe(el));
+            window.addEventListener('load', () => {
+                fadeElements.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight && rect.bottom > 0) {
+                        el.classList.add('visible');
+                        observer.unobserve(el);
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
