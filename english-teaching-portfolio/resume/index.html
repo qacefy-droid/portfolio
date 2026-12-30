@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>强方圆 · 高中英语教学实习简历</title>
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    background: #e9ede9;
+    color: #1d2b25;
+    font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 9.7pt;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .page {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    margin: 14px auto;
+    padding: 11mm 13mm 7mm;
+    background: #ffffff;
+    box-shadow: 0 8px 28px rgba(25, 46, 37, .14);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .page::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2.2mm;
+    background: #173e32;
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8mm;
+    padding-top: 1mm;
+  }
+  .head-main { min-width: 0; }
+  .name-row { display: flex; align-items: baseline; gap: 5mm; flex-wrap: wrap; }
+  h1 {
+    margin: 0;
+    font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    font-size: 26pt;
+    line-height: 1.05;
+    letter-spacing: .12em;
+    font-weight: 700;
+    color: #123a2d;
+  }
+  .intent {
+    font-size: 9.9pt;
+    font-weight: 600;
+    color: #1e5744;
+    letter-spacing: .02em;
+    white-space: nowrap;
+  }
+  .tagline {
+    margin: 1.6mm 0 0;
+    font-size: 9.3pt;
+    color: #5a6d62;
+    letter-spacing: .02em;
+  }
+  .contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: .7mm;
+    padding-top: 1.4mm;
+    font-size: 9.5pt;
+    line-height: 1.35;
+    color: #34493e;
+    white-space: nowrap;
+  }
+  .contact a:first-child { font-weight: 600; color: #1b2d24; font-size: 9.8pt; }
+  .rule {
+    position: relative;
+    height: 1px;
+    background: #d8e3da;
+    margin: 3.8mm 0 4.2mm;
+    flex: 0 0 auto;
+  }
+  .rule::before {
+    content: "";
+    position: absolute;
+    left: 0; top: -1px;
+    width: 30mm; height: 2px;
+    background: #1e5744;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: 58mm minmax(0, 1fr);
+    column-gap: 7mm;
+    flex: 1;
+    min-height: 0;
+  }
+  .side {
+    padding-right: 5.5mm;
+    border-right: 1px solid #e2ebe3;
+    font-size: 9.3pt;
+    line-height: 1.58;
+  }
+  .main { min-width: 0; }
+  .sec { margin: 0 0 3.5mm; }
+  .sec:last-child { margin-bottom: 0; }
+  h2 {
+    margin: 0 0 1.8mm;
+    padding-bottom: 1.1mm;
+    border-bottom: 1px solid #dfe9e1;
+    font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    font-size: 10.3pt;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: .09em;
+    color: #174435;
+  }
+  .side h2 { font-size: 10pt; margin-bottom: 1.6mm; }
+  .edu strong {
+    display: block;
+    font-size: 10.1pt;
+    color: #1c2e25;
+    line-height: 1.4;
+  }
+  .edu span { display: block; color: #465a4f; margin-top: .5mm; }
+  .certs { list-style: none; margin: 0; padding: 0; }
+  .certs li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 2mm;
+    padding: .55mm 0;
+    border-bottom: 1px dotted #e0e9e2;
+  }
+  .certs li:last-child { border-bottom: 0; }
+  .certs span { color: #5f7167; }
+  .certs b { font-weight: 600; color: #1c4b39; text-align: right; font-size: 9.1pt; }
+  .practice { margin-bottom: 2.2mm; }
+  .practice:last-child { margin-bottom: 0; }
+  .practice strong { display: block; color: #263a2f; font-size: 9.4pt; line-height: 1.45; }
+  .practice .meta { display: block; color: #73847a; font-size: 8.6pt; margin: .2mm 0 .7mm; }
+  .practice p { margin: 0; color: #44574c; font-size: 8.95pt; line-height: 1.52; }
+  .tags { display: flex; flex-wrap: wrap; gap: 1.2mm; margin: 0 0 2.4mm; }
+  .tags span {
+    display: inline-block;
+    padding: .75mm 1.7mm;
+    border: 1px solid #d6e4d8;
+    background: #f7faf7;
+    color: #1e5744;
+    font-size: 8.4pt;
+    line-height: 1.2;
+    letter-spacing: .02em;
+  }
+  .belief {
+    margin: 0;
+    padding-left: 2.2mm;
+    border-left: 2px solid #b9cfbe;
+    color: #5c6f64;
+    font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    font-size: 9pt;
+    line-height: 1.65;
+  }
+  .profile { margin: 0; color: #34473c; text-align: justify; }
+  .job { margin: 0; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 5mm; }
+  .job-title { font-weight: 700; color: #1c2e25; font-size: 10.2pt; }
+  .job-date { white-space: nowrap; color: #486054; font-size: 9pt; font-weight: 600; }
+  .job-sub { color: #667a6e; font-size: 9pt; margin: .8mm 0 1.3mm; }
+  ul.bullets { margin: 0; padding-left: 3.6mm; }
+  ul.bullets li { margin: 0 0 1mm; padding-left: .3mm; color: #35483d; line-height: 1.55; }
+  ul.bullets li::marker { color: #1e5744; }
+  ul.bullets li:last-child { margin-bottom: 0; }
+  .case { margin-bottom: 2.4mm; }
+  .case:last-child { margin-bottom: 0; }
+  .case-title { margin: 0 0 1.1mm; color: #1b4e3b; font-weight: 700; font-size: 9.7pt; line-height: 1.5; }
+  .case-grid {
+    display: grid;
+    grid-template-columns: 12mm minmax(0, 1fr);
+    column-gap: 1.8mm;
+    row-gap: .7mm;
+    margin: 0;
+    font-size: 9.3pt;
+    line-height: 1.55;
+  }
+  .case-grid dt { color: #1e5744; font-weight: 600; }
+  .case-grid dd { margin: 0; color: #3c5044; }
+  .ai { margin: 0; color: #35483d; }
+  .habit { margin: 1.6mm 0 0; color: #3c5044; font-size: 9.2pt; line-height: 1.55; }
+  .habit strong { color: #1e5744; font-weight: 600; }
+  .qr {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 4.5mm;
+    margin-top: 4.2mm;
+    padding: 3.6mm 4mm;
+    background: #f4f8f4;
+    border-top: 1.6px solid #1e5744;
+    border-bottom: 1px solid #dbe7dd;
+  }
+  .qr-box {
+    flex: 0 0 24mm;
+    width: 24mm;
+    height: 24mm;
+    padding: 1mm;
+    background: #ffffff;
+    border: 1px solid #dce7de;
+  }
+  .qr-box img { display: block; width: 100%; height: 100%; }
+  .qr-text { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: .35mm; }
+  .qr-kicker { font-size: 7.8pt; letter-spacing: .14em; color: #5f7668; line-height: 1.3; }
+  .qr-text strong {
+    font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    font-size: 11pt;
+    line-height: 1.35;
+    letter-spacing: .02em;
+    color: #163d2f;
+  }
+  .qr-sub { font-size: 8.5pt; color: #51675b; line-height: 1.35; }
+  .qr-url { font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 7.1pt; color: #6c7f73; line-height: 1.4; letter-spacing: -.01em; }
+  .qr-hint {
+    flex: 0 0 auto;
+    text-align: right;
+    font-size: 8pt;
+    line-height: 1.55;
+    color: #1e5744;
+    font-weight: 600;
+    letter-spacing: .04em;
+  }
+  @media print {
+    html, body { background: #ffffff; }
+    .page { margin: 0; box-shadow: none; }
+  }
+  @media screen and (max-width: 760px) {
+    body { background: #ffffff; }
+    .page { width: 100%; height: auto; margin: 0; padding: 20px 16px 22px; box-shadow: none; overflow: visible; }
+    .head { flex-direction: column; gap: 3mm; }
+    .contact { align-items: flex-start; flex-direction: row; flex-wrap: wrap; gap: 1mm 4mm; padding-top: 0; }
+    .rule { margin: 4mm 0; }
+    .cols { display: block; }
+    .side { padding-right: 0; border-right: 0; margin-bottom: 5mm; }
+    .main .sec { margin-bottom: 4.5mm; }
+    .qr { margin-top: 2mm; flex-wrap: wrap; gap: 3mm; }
+    .qr-hint { display: none; }
+    .qr-text strong { font-size: 10pt; }
+    .qr-url { word-break: break-all; }
+    .job-head { flex-direction: column; gap: .3mm; }
+  }
+</style>
+</head>
+<body>
+<main class="page" aria-label="强方圆的高中英语教学实习简历">
+  <header class="head">
+    <div class="head-main">
+      <div class="name-row">
+        <h1>强方圆</h1>
+        <span class="intent">高中英语教学助理 / 英语学科实习生</span>
+      </div>
+      <p class="tagline">从学习者视角出发，把真实学情转化为可操作的教学设计</p>
+    </div>
+    <div class="contact" aria-label="联系方式">
+      <a href="tel:15968109630">15968109630</a>
+      <a href="mailto:2849762983@qq.com">2849762983@qq.com</a>
+      <span>杭州 · 可稳定出勤</span>
+    </div>
+  </header>
+
+  <div class="rule" aria-hidden="true"></div>
+
+  <div class="cols">
+    <aside class="side">
+      <section class="sec">
+        <h2>教育背景</h2>
+        <div class="edu">
+          <strong>浙江工业大学</strong>
+          <span>汉语言文学（主修）· 英语（辅修）</span>
+          <span>本科在读</span>
+        </div>
+      </section>
+
+      <section class="sec">
+        <h2>语言能力与证书</h2>
+        <ul class="certs">
+          <li><span>CET-4</span><b>624</b></li>
+          <li><span>CET-6</span><b>530</b></li>
+          <li><span>普通话</span><b>二级甲等</b></li>
+          <li><span>教资 · 科目三</span><b>已通过</b></li>
+          <li><span>IELTS</span><b>备考中</b></li>
+          <li><span>外教社杯</span><b>省二 &amp; 最佳案例奖</b></li>
+        </ul>
+      </section>
+
+      <section class="sec">
+        <h2>其他教学实践</h2>
+        <div class="practice">
+          <strong>贵州山区暑期公益支教｜副队长</strong>
+          <span class="meta">2025.07—2025.08 · 三周支教</span>
+          <p>参与英语课程设计与实施；独立设计“认识自己的身体”户外活动课，将身体部位、方向指令与肢体律动、游戏结合；负责舞蹈课程组织及文艺汇演节目编排。</p>
+        </div>
+        <div class="practice">
+          <strong>杭州多所小学｜英语绘本课教师</strong>
+          <span class="meta">2024—2025 · 小学 1—6 年级</span>
+          <p>运用故事情境、角色扮演、动作模仿及互动问答组织英语绘本阅读课堂，并根据学生年龄与英语基础调整教学内容与互动难度。</p>
+        </div>
+      </section>
+
+      <section class="sec">
+        <h2>教学关注</h2>
+        <div class="tags">
+          <span>学情诊断</span><span>教考结合</span><span>语篇分析</span><span>互动资源</span>
+        </div>
+        <p class="belief">先看见学生卡在哪里，再决定教什么、怎么教。</p>
+      </section>
+    </aside>
+
+    <div class="main">
+      <section class="sec">
+        <h2>个人简介</h2>
+        <p class="profile">有完整的高中英语学习与应试经历，2024 年起持续家教，现独立辅导两名高三、一名初三学生。注重教考结合，从真实错误追溯知识缺口与思维障碍，再设计讲解、训练与迁移；用 AI 辅助真题研究、教案与资源开发。</p>
+      </section>
+
+      <section class="sec">
+        <h2>家教经历</h2>
+        <div class="job">
+          <div class="job-head">
+            <span class="job-title">初高中英语家教｜个性化教学与高考备考</span>
+            <span class="job-date">2024 年至今</span>
+          </div>
+          <div class="job-sub">覆盖初一至高三｜目前持续辅导两名高三学生、一名初三学生</div>
+          <ul class="bullets">
+            <li>独立负责学情分析、备课、课堂讲解、练习设计与课后反馈，根据学生的知识基础、学习习惯和阶段性目标调整教学内容。</li>
+            <li>围绕高考英语阅读理解、完形填空、语法填空、非谓语动词、长难句分析及写作开展专题教学，将知识讲解与真题应用结合。</li>
+            <li>暑假为一名高三学生开展 9 次系统辅导，完成 6 个阅读理解专题，以及完形填空、非谓语动词和基础句法训练；针对长难句理解困难，从基本句式、句子成分及非谓语动词入手，帮助学生建立句子分析能力，<strong>阅读错误率明显降低</strong>。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="sec">
+        <h2>教学设计与教研实践</h2>
+        <div class="case">
+          <p class="case-title">长难句分析专题｜从阅读障碍反推基础语法</p>
+          <dl class="case-grid">
+            <dt>问题</dt><dd>学生在阅读中无法准确识别句子主干，长难句理解和信息提取受到影响。</dd>
+            <dt>诊断</dt><dd>基本句式、谓语与非谓语区分、逻辑主被动关系及从句结构理解不够扎实。</dd>
+            <dt>调整</dt><dd>从简单句结构和句子成分入手，逐步建立谓语/非谓语判断意识，讲解逻辑主被动，并联系复合句与从句简化。</dd>
+            <dt>迁移</dt><dd>将语法知识重新放回高考阅读语篇，在真实语境中检验句子分析与阅读能力。</dd>
+          </dl>
+        </div>
+        <div class="case">
+          <p class="case-title">以写作为导向的主题词汇教学设计</p>
+          <dl class="case-grid">
+            <dt>任务</dt><dd>以校园环保演讲稿等真实写作任务为终点，明确交际目的与输出要求。</dd>
+            <dt>组织</dt><dd>按 Problem / Cause / Solution / Appeal 等语义功能整理主题词块。</dd>
+            <dt>联系</dt><dd>将词汇、固定搭配与句式绑定到具体表达功能，而非孤立记忆。</dd>
+            <dt>迁移</dt><dd>通过语篇填空、句型训练与独立写作，让学生按表达目的选用语言。</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="sec">
+        <h2>AI 辅助教学与资源开发</h2>
+        <p class="ai">运用 AI 辅助教学资料分析、真题研究、教案细化及针对性练习设计，并对生成内容做筛选、修订与教学适配。尝试开发高中英语语法填空、阅读专题、主题词汇等互动教学网页，将知识讲解与自主训练结合。</p>
+      </section>
+    </div>
+  </div>
+
+  <footer class="qr">
+    <div class="qr-box">
+      <img src="data:image/png;base64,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" alt="指向高中英语教学设计与互动资源作品集的二维码" width="1200" height="1200">
+    </div>
+    <div class="qr-text">
+      <span class="qr-kicker">作品集 · TEACHING PORTFOLIO</span>
+      <strong>高中英语教学设计与互动资源作品集</strong>
+      <span class="qr-sub">阅读理解 · 以写作为导向的主题词汇 · 非谓语递进式课程</span>
+      <span class="qr-url">qacefy-droid.github.io/portfolio/english-teaching-portfolio/</span>
+    </div>
+    <span class="qr-hint">微信 / 浏览器<br>扫码查看</span>
+  </footer>
+</main>
+</body>
+</html>
