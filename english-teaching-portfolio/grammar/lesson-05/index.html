@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>从句简化判断树 · 交互训练系统</title>
+    <style>
+        :root {
+            --bg: #f6f7f9;
+            --card-bg: #ffffff;
+            --text: #2c3e50;
+            --text-secondary: #5a6c7d;
+            --primary: #4A90D9;
+            --primary-dark: #357ABD;
+            --success: #27ae60;
+            --error: #e74c3c;
+            --warning: #f39c12;
+            --border: #e0e4e8;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.10);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: 0.2s ease;
+            --font-mono: 'SF Mono', 'Cascadia Code', 'Consolas', 'Monaco', monospace;
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ─── Header ──────────────────── */
+        .header {
+            background: #1a1f2b;
+            color: #fff;
+            padding: 0 24px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.20);
+        }
+        .header .logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.02em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .header .logo .icon {
+            width: 34px;
+            height: 34px;
+            background: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        .header .save-badge {
+            font-size: 0.8rem;
+            background: #ffffff18;
+            padding: 6px 14px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+        .header .save-badge.saved {
+            background: #27ae6040;
+            color: #a0f0c0;
+        }
+        .header .save-badge .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #f39c12;
+            animation: pulse-dot 1.5s infinite;
+        }
+        .header .save-badge.saved .dot {
+            background: #27ae60;
+            animation: none;
+        }
+        @keyframes pulse-dot {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        /* ─── Main Layout ────────────── */
+        .main-container {
+            display: flex;
+            flex: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            gap: 0;
+        }
+
+        /* ─── Sidebar ────────────────── */
+        .sidebar {
+            width: 260px;
+            min-width: 260px;
+            background: #fff;
+            border-right: 1px solid var(--border);
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+            position: sticky;
+            top: 56px;
+            height: calc(100vh - 56px);
+            overflow-y: auto;
+            z-index: 50;
+        }
+        .sidebar .nav-section {
+            padding: 0 16px;
+            margin-bottom: 8px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #8899aa;
+            font-weight: 600;
+        }
+        .sidebar .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 20px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            font-size: 0.9rem;
+            color: var(--text);
+            border-radius: 0;
+            transition: var(--transition);
+            position: relative;
+            font-family: var(--font-sans);
+        }
+        .sidebar .nav-item:hover {
+            background: #f4f6f9;
+        }
+        .sidebar .nav-item.active {
+            background: #eef4fb;
+            color: var(--primary);
+            font-weight: 600;
+            border-right: 3px solid var(--primary);
+        }
+        .sidebar .nav-item .badge {
+            margin-left: auto;
+            background: #e74c3c;
+            color: #fff;
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+        .sidebar .nav-item .badge.done {
+            background: #27ae60;
+        }
+        .sidebar .progress-bar-wrap {
+            margin: 16px 20px;
+            background: #e9ecf0;
+            border-radius: 6px;
+            height: 6px;
+            overflow: hidden;
+        }
+        .sidebar .progress-bar-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 6px;
+            transition: width 0.4s ease;
+        }
+        .sidebar .progress-text {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        /* ─── Content Area ───────────── */
+        .content-area {
+            flex: 1;
+            padding: 28px 32px;
+            overflow-y: auto;
+            max-height: calc(100vh - 56px);
+        }
+        .content-area .page {
+            display: none;
+        }
+        .content-area .page.active {
+            display: block;
+        }
+
+        /* ─── Cards ──────────────────── */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+        .card h2 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            color: #1a1f2b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card h3 {
+            font-size: 1.05rem;
+            margin: 16px 0 8px;
+            color: #2c3e50;
+        }
+        .card p {
+            margin: 6px 0;
+            color: var(--text-secondary);
+        }
+
+        /* ─── Decision Tree ─────────── */
+        .tree-box {
+            background: #1a1f2b;
+            color: #c8d6e5;
+            font-family: var(--font-mono);
+            padding: 20px 24px;
+            border-radius: var(--radius-sm);
+            white-space: pre;
+            line-height: 1.5;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            margin: 12px 0;
+            border: 1px solid #2d3540;
+        }
+        .tree-box .highlight {
+            color: #ffd54f;
+            font-weight: 700;
+        }
+        .tree-box .key {
+            color: #4fc3f7;
+        }
+
+        /* ─── Tables ─────────────────── */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 0.9rem;
+        }
+        table th,
+        table td {
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            text-align: left;
+        }
+        table th {
+            background: #f4f6f9;
+            font-weight: 600;
+            color: #1a1f2b;
+        }
+        table tr:nth-child(even) td {
+            background: #fafbfc;
+        }
+
+        /* ─── Buttons ────────────────── */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: var(--transition);
+            font-family: var(--font-sans);
+            text-decoration: none;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+        .btn-outline {
+            background: #fff;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        .btn-outline:hover {
+            background: #eef4fb;
+        }
+        .btn-danger {
+            background: #fff;
+            color: var(--error);
+            border: 2px solid var(--error);
+        }
+        .btn-danger:hover {
+            background: #fef5f5;
+        }
+        .btn-sm {
+            padding: 6px 14px;
+            font-size: 0.8rem;
+            border-radius: 6px;
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        /* ─── Interactive: Clickable Sentence ─── */
+        .clickable-sentence {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            padding: 16px;
+            background: #fafbfc;
+            border-radius: var(--radius-sm);
+            border: 2px dashed var(--border);
+            margin: 12px 0;
+            user-select: none;
+        }
+        .clickable-sentence .chunk {
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            background: #fff;
+            font-family: var(--font-sans);
+        }
+        .clickable-sentence .chunk:hover {
+            border-color: #b0c4d8;
+            background: #f0f4f8;
+        }
+        .clickable-sentence .chunk.selected-correct {
+            border-color: #27ae60 !important;
+            background: #eafaf1 !important;
+            color: #1e7e34 !important;
+            font-weight: 700;
+            animation: correct-pulse 0.5s ease;
+        }
+        .clickable-sentence .chunk.selected-wrong {
+            border-color: #e74c3c !important;
+            background: #fef0f0 !important;
+            color: #c0392b !important;
+            animation: shake 0.4s ease;
+        }
+        .clickable-sentence .chunk.hint-highlight {
+            border-color: #f39c12 !important;
+            background: #fffdf5 !important;
+        }
+        @keyframes correct-pulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.04);
+            }
+        }
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(-6px);
+            }
+            75% {
+                transform: translateX(6px);
+            }
+        }
+
+        /* ─── Options / Radio ────────── */
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 12px 0;
+        }
+        .option-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 18px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            background: #fff;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            font-family: var(--font-sans);
+            text-align: left;
+        }
+        .option-btn:hover {
+            border-color: #b0c4d8;
+            background: #f9fafb;
+        }
+        .option-btn.selected {
+            border-color: var(--primary);
+            background: #eef4fb;
+            font-weight: 600;
+        }
+        .option-btn.correct {
+            border-color: #27ae60 !important;
+            background: #eafaf1 !important;
+            color: #1e7e34 !important;
+        }
+        .option-btn.wrong {
+            border-color: #e74c3c !important;
+            background: #fef0f0 !important;
+            color: #c0392b !important;
+        }
+        .option-btn .letter {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #f0f4f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        /* ─── Input ──────────────────── */
+        .text-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-family: var(--font-mono);
+            transition: var(--transition);
+            resize: vertical;
+            min-height: 48px;
+        }
+        .text-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px #4a90d920;
+        }
+
+        /* ─── Feedback Box ──────────── */
+        .feedback-box {
+            padding: 16px 20px;
+            border-radius: var(--radius-sm);
+            margin: 12px 0;
+            display: none;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            animation: fadeIn 0.3s ease;
+        }
+        .feedback-box.show {
+            display: block;
+        }
+        .feedback-box.success {
+            background: #eafaf1;
+            border-left: 4px solid #27ae60;
+            color: #1e7e34;
+        }
+        .feedback-box.error {
+            background: #fef0f0;
+            border-left: 4px solid #e74c3c;
+            color: #c0392b;
+        }
+        .feedback-box.warning {
+            background: #fffdf5;
+            border-left: 4px solid #f39c12;
+            color: #8a6d14;
+        }
+        .feedback-box .diag-label {
+            display: inline-block;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-right: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .diag-label.l1 {
+            background: #fdf0ed;
+            color: #c0392b;
+        }
+        .diag-label.l2 {
+            background: #fff8e7;
+            color: #8a6d14;
+        }
+        .diag-label.l3 {
+            background: #fef0f0;
+            color: #a71d2a;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ─── Score Display ──────────── */
+        .score-bar {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            align-items: center;
+            padding: 12px 0;
+        }
+        .score-item {
+            background: #f4f6f9;
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .score-item.good {
+            background: #eafaf1;
+            color: #1e7e34;
+        }
+        .score-item.bad {
+            background: #fef0f0;
+            color: #c0392b;
+        }
+
+        /* ─── Modal ──────────────────── */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.2s ease;
+        }
+        .modal {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 28px 32px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+        }
+        .modal h3 {
+            margin-bottom: 12px;
+        }
+        .modal .close-btn {
+            float: right;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #8899aa;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+        .modal .close-btn:hover {
+            background: #f4f6f9;
+        }
+
+        /* ─── Report Text ────────────── */
+        .report-content {
+            background: #fafbfc;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+            line-height: 1.5;
+        }
+
+        /* ─── Responsive ─────────────── */
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 100%;
+                min-width: auto;
+                height: auto;
+                position: static;
+                flex-direction: row;
+                flex-wrap: wrap;
+                padding: 8px;
+                gap: 4px;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+            .sidebar .nav-item {
+                width: auto;
+                flex: 1;
+                min-width: 80px;
+                justify-content: center;
+                padding: 8px 10px;
+                font-size: 0.75rem;
+                border-radius: 8px;
+            }
+            .sidebar .nav-item.active {
+                border-right: none;
+                border-bottom: 3px solid var(--primary);
+            }
+            .sidebar .nav-section {
+                display: none;
+            }
+            .sidebar .progress-bar-wrap,
+            .sidebar .progress-text {
+                display: none;
+            }
+            .main-container {
+                flex-direction: column;
+            }
+            .content-area {
+                max-height: none;
+                padding: 16px;
+            }
+        }
+        @media (max-width: 600px) {
+            .header {
+                padding: 0 12px;
+                height: 48px;
+                font-size: 0.85rem;
+            }
+            .header .logo {
+                font-size: 0.9rem;
+            }
+            .clickable-sentence {
+                font-size: 0.9rem;
+                gap: 3px;
+                padding: 10px;
+            }
+            .clickable-sentence .chunk {
+                padding: 4px 8px;
+                font-size: 0.8rem;
+            }
+            .card {
+                padding: 16px;
+            }
+        }
+        /* ─── Print ──────────────────── */
+        @media print {
+            .sidebar,
+            .header,
+            .btn,
+            .nav-item,
+            .modal-overlay {
+                display: none !important;
+            }
+            .content-area {
+                max-height: none;
+                overflow: visible;
+            }
+            .card {
+                box-shadow: none;
+                border: 1px solid #ccc;
+                break-inside: avoid;
+            }
+        }
+    </style>
+
+<style id="pf-style">
+  .pf-bar{box-sizing:border-box;height:46px;display:flex;align-items:center;gap:14px;padding:0 22px;background:#fbfaf6;border-bottom:1px solid #dce4da;color:#1b2923;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;line-height:1.4;letter-spacing:.01em;position:relative;z-index:2147483000;text-align:left}
+  .pf-bar *{box-sizing:border-box}
+  .pf-bar a{text-decoration:none;color:inherit}
+  .pf-home{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;color:#1e5744!important;font-weight:600;white-space:nowrap}
+  .pf-home:hover{color:#12382c!important}
+  .pf-arrow{font-family:"Noto Serif SC",serif;font-size:15px;line-height:1}
+  .pf-sep{color:#b4c1b6;flex:0 0 auto}
+  .pf-crumb{min-width:0;display:flex;align-items:center;gap:7px;color:#6b7b71;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pf-now{color:#26382f;font-weight:500;overflow:hidden;text-overflow:ellipsis}
+  .pf-links{margin-left:auto;display:flex;align-items:center;gap:16px;flex:0 0 auto;font-size:12px}
+  .pf-links a{color:#2e705a;border-bottom:1px solid transparent;padding-bottom:2px;white-space:nowrap}
+  .pf-links a:hover{border-color:#2e705a}
+  .pf-step{display:inline-flex;align-items:center;gap:4px;background:#eef4ef;border:1px solid #d6e2d7;border-radius:2px;padding:4px 9px!important;color:#1e5744!important}
+  .pf-step:hover{background:#e3eee5}
+  .pf-float{position:fixed;left:16px;bottom:16px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;background:#1e5744;color:#fff!important;text-decoration:none;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;line-height:1;letter-spacing:.04em;padding:9px 12px;border-radius:999px;box-shadow:0 8px 22px rgba(17,48,36,.24);transition:background .2s ease,transform .2s ease}
+  .pf-float:hover{background:#163f31;transform:translateY(-1px)}
+  .pf-float span{font-family:"Noto Serif SC",serif;font-size:14px;line-height:1}
+  
+  @media(max-width:760px){
+    .pf-bar{height:44px;padding:0 14px;gap:10px;font-size:12px}
+    
+    .pf-sep,.pf-crumb .pf-section{display:none}
+    .pf-links{gap:8px;font-size:11px}
+    .pf-links .pf-topic{display:none}
+    .pf-float{left:10px;bottom:10px;padding:8px 10px;font-size:11px}
+  }
+  @media print{
+    .pf-bar,.pf-float{display:none!important}
+    
+  }
+</style>
+</head>
+<body>
+<div class="pf-bar" role="navigation" aria-label="作品集导航"><a class="pf-home" href="../../index.html"><span class="pf-arrow" aria-hidden="true">←</span><span>作品集</span></a><span class="pf-sep" aria-hidden="true">/</span><span class="pf-crumb"><span class="pf-section">03 · 非谓语课程</span><span class="pf-now">L05 · 从句简化判断树</span></span><span class="pf-links"><a class="pf-topic" href="../../reading/index.html">阅读</a><a class="pf-topic" href="../../vocabulary/index.html">词汇</a><a class="pf-topic" href="../../grammar/index.html">非谓语</a><a class="pf-step" href="../lesson-04/index.html">← 上一课</a><a class="pf-step" href="../lesson-06/index.html">下一课 →</a></span></div>
+<a class="pf-float" href="../../index.html" aria-label="返回作品集首页"><span aria-hidden="true">↖</span>作品集</a>
+
+    <!-- ═══════════ HEADER ═══════════ -->
+    <header class="header">
+        <div class="logo">
+            <span class="icon">🌳</span> 从句简化判断树 · 交互训练系统
+        </div>
+        <div class="save-badge" id="saveBadge" title="自动保存状态">
+            <span class="dot"></span> <span id="saveLabel">自动保存中</span>
+        </div>
+    </header>
+
+    <!-- ═══════════ MAIN LAYOUT ═══════════ -->
+    <div class="main-container">
+
+        <!-- ─── SIDEBAR ─────────────── -->
+        <nav class="sidebar" id="sidebar">
+            <div class="nav-section">📚 学习与训练</div>
+            <button class="nav-item active" data-page="learn" onclick="switchPage('learn')">📖 学习资料</button>
+            <button class="nav-item" data-page="train-step0" onclick="switchPage('train-step0')">🎯 Step 0 圈结构</button>
+            <button class="nav-item" data-page="train-judge" onclick="switchPage('train-judge')">🔍 判断类型题</button>
+            <button class="nav-item" data-page="train-convert" onclick="switchPage('train-convert')">✏️ 转换训练</button>
+            <button class="nav-item" data-page="train-restore" onclick="switchPage('train-restore')">🔄 还原训练</button>
+            <button class="nav-item" data-page="review" onclick="switchPage('review')">📝 错题本 <span class="badge" id="reviewBadge" style="display:none;">0</span></button>
+            <button class="nav-item" data-page="report" onclick="switchPage('report')">📊 报告导出</button>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar" style="width:0%;"></div></div>
+            <div class="progress-text" id="progressText">总进度 0%</div>
+        </nav>
+
+        <!-- ─── CONTENT AREA ────────── -->
+        <main class="content-area" id="contentArea">
+
+            <!-- ╔══════════════════════════════════════════╗ -->
+            <!-- ║  PAGE: 学习资料                          ║ -->
+            <!-- ╚══════════════════════════════════════════╝ -->
+            <div class="page active" id="page-learn">
+                <div class="card">
+                    <h2>🌳 从句简化判断树 · 终稿版（第八版）</h2>
+                    <p><strong>教学定位：</strong>承接"非谓语主动表被动"专题后的第二次句法课</p>
+                    <p><strong>核心目标：</strong>建立"先判断描述对象，再决定处理方式"的考场决策系统</p>
+                    <p><strong>判断口诀：</strong><em>先看描述啥，动作看主语，状态删系表；目的to，太长it，一件事what。</em></p>
+                </div>
+
+                <div class="card">
+                    <h2>📋 总地图——考场路径</h2>
+                    <div class="tree-box">
+                        <span class="highlight">看到复杂结构</span>
+                        ↓
+                        <span class="key">第一判断：它描述什么？</span>
+                        ↓
+                        ┌─ <span class="highlight">描述动作</span>
+                        │   ↓
+                        │   修饰动作（状语）→ 看主语
+                        │   ├ 主语相同 → doing/done
+                        │   └ 主语不同 → with/独立主格
+                        │
+                        │   修饰名词（定语）→ 看动作关系
+                        │   ├ 主动进行 → doing
+                        │   ├ 被动完成 → done
+                        │   └ 未来目的 → to do（了解）
+                        │
+                        └─ <span class="highlight">描述状态</span>
+                        ↓
+                        修饰名词的状态
+                        → 去掉关系词和系动词
+                        → 保留形容词/介词短语
+
+                        <span class="key">【了解出口】</span>
+                        目的 → to do / 头重 → it / 一件事 → what/that
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>🔑 核心规则：be后面是什么？</h2>
+                    <table>
+                        <thead>
+                            <tr><th>be + 结构</th><th>性质</th><th>处理方式</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>be + doing</strong>（现在分词）</td><td>动作</td><td>按动作规则处理（去掉关系词，保留doing）</td></tr>
+                            <tr><td><strong>be + done</strong>（动词过去分词）</td><td>动作结果</td><td>按动作规则处理（去掉关系词，保留done）</td></tr>
+                            <tr><td><strong>be + 形容词/介词短语</strong></td><td>✅ 状态</td><td>状态压缩（去掉关系词和系动词，保留形容词/介词短语）</td></tr>
+                        </tbody>
+                    </table>
+                    <p style="margin-top:10px;font-size:0.85rem;color:var(--text-secondary);">
+                        ⚠ <strong>注意：</strong>过去分词不能只看形式，要看功能。如 <code>closed</code> 在"The door which is closed"中常表"关闭着的状态"，接近形容词；而 <code>built</code> 在"The house which was built in 2020"中表"被建造"的动作结果。判断标准：<em>不要看长相，看功能。</em>
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h2>⚠ 边界意识：为什么有时不改？</h2>
+                    <p><strong>例1：</strong>The girl <em>who won the first prize last year</em> is my classmate. → <strong>不建议压缩</strong></p>
+                    <p style="margin-left:16px;color:var(--text-secondary);">原因：加入 last year 后，结果时间明确，doing会改变时间关系，强调已完成的特定结果。</p>
+                    <p><strong>例2：</strong>The boy <em>who is clever</em> solved the puzzle quickly. → <strong>不建议压缩</strong></p>
+                    <p style="margin-left:16px;color:var(--text-secondary);">原因：单个形容词后置不自然。记忆规则：<strong>短形容词靠前，长形容词短语靠后。</strong></p>
+                    <p style="margin-top:8px;"><strong>原则：</strong>转换是为了简洁和准确，不是见到从句就必须简化。</p>
+                </div>
+            </div>
+
+            <!-- ╔══════════════════════════════════════════╗ -->
+            <!-- ║  PAGE: Step 0 圈核心结构                ║ -->
+            <!-- ╚══════════════════════════════════════════╝ -->
+            <div class="page" id="page-train-step0">
+                <div class="card">
+                    <h2>🎯 Step 0：圈核心结构</h2>
+                    <p><strong>训练目标：</strong>真实考试最大问题不是不会规则，而是<em>不知道该分析哪个部分</em>。点击句子中需要压缩/还原的核心结构。</p>
+                    <div class="score-bar">
+                        <span class="score-item">📋 题目 <span id="step0-current">1</span>/<span id="step0-total">8</span></span>
+                        <span class="score-item good">✅ <span id="step0-correct">0</span></span>
+                        <span class="score-item bad">❌ <span id="step0-wrong">0</span></span>
+                    </div>
+                </div>
+                <div class="card" id="step0-question-card">
+                    <p style="font-weight:600;margin-bottom:8px;">👇 请点击下面句子中<strong>需要压缩/还原的核心结构</strong>：</p>
+                    <div class="clickable-sentence" id="step0-sentence"></div>
+                    <div class="feedback-box" id="step0-feedback"></div>
+                    <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
+                        <button class="btn btn-primary" id="step0-next-btn" disabled onclick="nextStep0Question()">下一题 ▶</button>
+                        <button class="btn btn-outline btn-sm" onclick="resetStep0()">🔄 重做本组</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ╔══════════════════════════════════════════╗ -->
+            <!-- ║  PAGE: 判断类型题                       ║ -->
+            <!-- ╚══════════════════════════════════════════╝ -->
+            <div class="page" id="page-train-judge">
+                <div class="card">
+                    <h2>🔍 判断类型题（第一层作业）</h2>
+                    <p>判断属于：A.动作压缩（删主语） B.动作压缩（留主语） C.定语状态压缩 D.其他句式转换 E.不建议简化</p>
+                    <div class="score-bar">
+                        <span class="score-item">📋 <span id="judge-current">1</span>/10</span>
+                        <span class="score-item good">✅ <span id="judge-correct">0</span></span>
+                        <span class="score-item bad">❌ <span id="judge-wrong">0</span></span>
+                    </div>
+                </div>
+                <div class="card" id="judge-question-card">
+                    <p style="font-weight:600;" id="judge-sentence"></p>
+                    <div class="options-group" id="judge-options"></div>
+                    <div class="feedback-box" id="judge-feedback"></div>
+                    <button class="btn btn-primary" id="judge-next-btn" disabled onclick="nextJudgeQuestion()">下一题 ▶</button>
+                </div>
+            </div>
+
+            <!-- ╔══════════════════════════════════════════╗ -->
+            <!-- ║  PAGE: 转换训练                         ║ -->
+            <!-- ╚══════════════════════════════════════════╝ -->
+            <div class="page" id="page-train-convert">
+                <div class="card">
+                    <h2>✏️ 转换训练（第二层作业）</h2>
+                    <p>将下列句子进行从句简化转换，在输入框中输入你的答案。</p>
+                    <div class="score-bar">
+                        <span class="score-item">📋 <span id="convert-current">1</span>/5</span>
+                        <span class="score-item good">✅ <span id="convert-correct">0</span></span>
+                    </div>
+                </div>
+                <div class="card" id="convert-question-card">
+                    <p style="font-weight:600;" id="convert-sentence"></p>
+                    <input type="text" class="text-input" id="convert-input" placeholder="输入转换后的句子...">
+                    <button class="btn btn-primary" style="margin-top:8px;" onclick="checkConvertAnswer()">✅ 提交</button>
+                    <div class="feedback-box" id="convert-feedback"></div>
+                    <button class="btn btn-outline btn-sm" id="convert-next-btn" disabled onclick="nextConvertQuestion()">下一题 ▶</button>
+                </div>
+            </div>
+
+            <!-- ╔══════════════════════════════════════════╗ -->
+            <!-- ║  PAGE: 还原训练                         ║ -->
+            <!-- ╚══════════════════════════════════════════╝ -->
+            <div class="page" id="page-train-restore">
+                <div class="card">
+                    <h2>🔄 还原训练（第三层作业）</h2>
+                    <p>将下列简化后的句子还原为完整从句形式。</p>
+                    <div class="score-bar">
+                        <span class="score-item">📋 <span id="restore-current">1</span>/5</span>
+                        <span class="score-item good">✅ <span id="restore-correct">0</span></span>
+                    </div>
+                </div>
+                <div class="card" id="restore-question-card">
+                    <p style="font-weight:600;" id="restore-sentence"></p>
+                    <input type="text" class="text-input" id="restore-input" placeholder="输入还原后的句子...">
+                    <button class="btn btn-primary" style="margin-top:8px;" onclick="checkRestoreAnswer()">✅ 提交</button>
+                    <div class="feedback-box" id="restore-feedback"></div>
+                    <button class="btn btn-outline btn-sm" id="restore-next-btn" disabled onclick="nextRestoreQuestion()">下一题 ▶</button>
+                </div>
+            </div>
+
+            <!-- ╔══════════════════════════════════════════╗ -->
+            <!-- ║  PAGE: 错题本                           ║ -->
+            <!-- ╚══════════════════════════════════════════╝ -->
+            <div class="page" id="page-review">
+                <div class="card">
+                    <h2>📝 错题本</h2>
+                    <p>这里记录你在训练中答错的题目，包含详细诊断信息。</p>
+                    <button class="btn btn-danger btn-sm" style="margin-bottom:12px;" onclick="clearReviewBook()">🗑 清空错题本</button>
+                    <button class="btn btn-outline btn-sm" style="margin-bottom:12px;margin-left:8px;" onclick="exportReviewBook()">📥 导出错题报告</button>
+                    <div id="review-list">
+                        <p style="color:var(--text-secondary);">暂无错题，继续保持！🎉</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ╔══════════════════════════════════════════╗ -->
+            <!-- ║  PAGE: 报告导出                         ║ -->
+            <!-- ╚══════════════════════════════════════════╝ -->
+            <div class="page" id="page-report">
+                <div class="card">
+                    <h2>📊 综合报告与导出</h2>
+                    <p>查看整体训练统计，导出详细错题报告。</p>
+                    <div class="score-bar" id="report-stats">
+                        <span class="score-item">📋 总答题: <strong id="stat-total">0</strong></span>
+                        <span class="score-item good">✅ 正确: <strong id="stat-correct">0</strong></span>
+                        <span class="score-item bad">❌ 错误: <strong id="stat-wrong">0</strong></span>
+                        <span class="score-item">📊 正确率: <strong id="stat-rate">0%</strong></span>
+                    </div>
+                    <button class="btn btn-primary" onclick="exportFullReport()">📥 导出完整报告（TXT）</button>
+                    <button class="btn btn-outline btn-sm" style="margin-left:8px;" onclick="window.print()">🖨 打印报告</button>
+                    <div class="report-content" id="report-preview" style="margin-top:16px;">
+                        点击"导出完整报告"查看预览...
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ═══════════ MODAL (通用弹窗) ═══════════ -->
+    <div class="modal-overlay" id="modalOverlay" style="display:none;" onclick="closeModal(event)">
+        <div class="modal" id="modalBox">
+            <button class="close-btn" onclick="closeModalDirect()">✕</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // ═══════════════════════════════════════════
+        //  全局状态管理 + localStorage 自动保存
+        // ═══════════════════════════════════════════
+        const STORAGE_KEY = 'clause_simplify_progress_v8';
+        const DEBOUNCE_MS = 800;
+
+        let appState = {
+            // Step 0 圈结构
+            step0Index: 0,
+            step0Correct: 0,
+            step0Wrong: 0,
+            step0Completed: [], // 已完成题目索引
+            // 判断类型题
+            judgeIndex: 0,
+            judgeCorrect: 0,
+            judgeWrong: 0,
+            judgeCompleted: [],
+            // 转换训练
+            convertIndex: 0,
+            convertCorrect: 0,
+            convertCompleted: [],
+            // 还原训练
+            restoreIndex: 0,
+            restoreCorrect: 0,
+            restoreCompleted: [],
+            // 错题本
+            reviewBook: [], // {type, question, userAnswer, correctAnswer, diagnosis, timestamp}
+            // 总计
+            totalAnswered: 0,
+            totalCorrect: 0,
+        };
+
+        function saveState() {
+            const toSave = { ...appState };
+            // 不保存过大的reviewBook中的冗余（保留最近200条）
+            if (toSave.reviewBook && toSave.reviewBook.length > 200) {
+                toSave.reviewBook = toSave.reviewBook.slice(-200);
+            }
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+            updateSaveBadge(true);
+            // 2秒后恢复常态
+            clearTimeout(window._saveTimeout);
+            window._saveTimeout = setTimeout(() => updateSaveBadge(false), 2000);
+        }
+
+        function loadState() {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+                try {
+                    const saved = JSON.parse(raw);
+                    appState = { ...appState, ...saved };
+                    return true;
+                } catch (e) {
+                    console.warn('状态恢复失败，使用默认状态');
+                }
+            }
+            return false;
+        }
+
+        function updateSaveBadge(justSaved) {
+            const badge = document.getElementById('saveBadge');
+            const label = document.getElementById('saveLabel');
+            if (justSaved) {
+                badge.classList.add('saved');
+                label.textContent = '已保存';
+            } else {
+                badge.classList.remove('saved');
+                label.textContent = '自动保存中';
+            }
+        }
+
+        // 页面关闭/隐藏时保存
+        window.addEventListener('beforeunload', () => {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            }
+        });
+        // 定期保存（每30秒）
+        setInterval(() => {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        }, 30000);
+
+        // ═══════════════════════════════════════════
+        //  题目数据
+        // ═══════════════════════════════════════════
+
+        // ── Step 0 圈结构题目 ──
+        const step0Questions = [{
+            id: 's0_01',
+            sentence: 'Students who are interested in English can join the club.',
+            chunks: ['Students', 'who are interested in English', 'can join', 'the club.'],
+            correctChunkIndex: 1,
+            coreLabel: 'who are interested in English',
+            hint: '找修饰Students的定语从句部分',
+            diagnosis_wrong: { level: 'L1', type: '结构定位错误',
+                msg: '你点击的部分不是需要压缩的核心结构。需要分析的是修饰<strong>Students</strong>的定语从句部分——即关系词引导的系表结构。' }
+        }, {
+            id: 's0_02',
+            sentence: 'The book which is on the desk is mine.',
+            chunks: ['The book', 'which is on the desk', 'is mine.'],
+            correctChunkIndex: 1,
+            coreLabel: 'which is on the desk',
+            hint: '找修饰The book的定语从句',
+            diagnosis_wrong: { level: 'L1', type: '结构定位错误',
+                msg: '这不是核心结构。请找到修饰<strong>The book</strong>的定语从句——包含关系词和系动词的部分。' }
+        }, {
+            id: 's0_03',
+            sentence: 'The house which was built in 2020 is now for sale.',
+            chunks: ['The house', 'which was built in 2020', 'is now for sale.'],
+            correctChunkIndex: 1,
+            coreLabel: 'which was built in 2020',
+            hint: '找修饰The house的定语从句（动作结果）',
+            diagnosis_wrong: { level: 'L1', type: '结构定位错误',
+                msg: '请找到修饰<strong>The house</strong>的定语从句。built是动作结果，但仍属于定语从句压缩的范畴。' }
+        }, {
+            id: 's0_04',
+            sentence: 'Weather permitting, we will go hiking.',
+            chunks: ['Weather permitting,', 'we will go', 'hiking.'],
+            correctChunkIndex: 0,
+            coreLabel: 'Weather permitting',
+            hint: '这是独立主格结构，找前面的分词短语',
+            diagnosis_wrong: { level: 'L1', type: '结构定位错误',
+                msg: '这是一个独立主格结构。<strong>Weather permitting</strong>是条件状语，需要还原为"If weather permits"。' }
+        }, {
+            id: 's0_05',
+            sentence: 'The students eager to learn will succeed.',
+            chunks: ['The students', 'eager to learn', 'will succeed.'],
+            correctChunkIndex: 1,
+            coreLabel: 'eager to learn',
+            hint: '这是状态压缩后的形容词短语，修饰students',
+            diagnosis_wrong: { level: 'L1', type: '结构定位错误',
+                msg: '请找到修饰<strong>The students</strong>的后置形容词短语。<code>eager to learn</code>是完整形容词短语，可还原为"who are eager to learn"。' }
+        }, {
+            id: 's0_06',
+            sentence: 'The ancient temple, previously unknown to the outside world, has attracted many archaeologists.',
+            chunks: ['The ancient temple,', 'previously unknown to the outside world,', 'has attracted',
+                'many archaeologists.'
+            ],
+            correctChunkIndex: 1,
+            coreLabel: 'previously unknown to the outside world',
+            hint: '找逗号中间的状态描述',
+            diagnosis_wrong: { level: 'L1', type: '结构定位错误',
+                msg: '请找到逗号中间的状态描述部分。<code>previously unknown to the outside world</code>是形容词短语，可还原为"which was previously unknown..."。' }
+        }, {
+            id: 's0_07',
+            sentence: 'He hurried to the station to catch the train.',
+            chunks: ['He hurried', 'to the station', 'to catch the train.'],
+            correctChunkIndex: 2,
+            coreLabel: 'to catch the train',
+            hint: '找表示目的的不定式短语',
+            diagnosis_wrong: { level: 'L1', type: '结构定位错误',
+                msg: '请找到表示<strong>目的</strong>的不定式短语。<code>to catch the train</code>可还原为"because he wanted to catch the train"。' }
+        }, {
+            id: 's0_08',
+            sentence: 'With the homework finished, he went out.',
+            chunks: ['With the homework finished,', 'he went out.'],
+            correctChunkIndex: 0,
+            coreLabel: 'With the homework finished',
+            hint: '这是with结构，找前面的介词短语',
+            diagnosis_wrong: { level: 'L1', type: '结构定位错误',
+                msg: '这是<strong>with结构</strong>。<code>With the homework finished</code>可还原为"After the homework was finished"。' }
+        }];
+
+        // ── 判断类型题（10题）──
+        const judgeQuestions = [
+            { id: 'j01', sentence: 'When she heard the news, she burst into tears.', answer: 'A',
+                explanation: '动作压缩（删主语）。主从句主语相同(she)，heard是动作，压缩为Hearing...' },
+            { id: 'j02', sentence: 'The man who is in the black coat is my uncle.', answer: 'C',
+                explanation: '定语状态压缩。who is + 介词短语(in the black coat)，去掉关系词和系动词。' },
+            { id: 'j03', sentence: 'If time allows, we will visit the museum.', answer: 'B',
+                explanation: '动作压缩（留主语）。主从句主语不同(time vs we)，保留主语→Time allowing...' },
+            { id: 'j04', sentence: 'He got up early to catch the first bus.', answer: 'D',
+                explanation: '其他句式转换。to catch是不定式表目的，不是非谓语压缩。' },
+            { id: 'j05', sentence: 'The girl who won the first prize last year is my classmate.', answer: 'E',
+                explanation: '不建议简化。last year使结果时间明确，doing会改变时间关系，强调已完成的特定结果。' },
+            { id: 'j06', sentence: 'The students who are in the classroom should keep quiet.', answer: 'C',
+                explanation: '定语状态压缩。who are + 介词短语(in the classroom)，去掉关系词和系动词。' },
+            { id: 'j07', sentence: 'It is necessary that we should arrive on time.', answer: 'D',
+                explanation: '其他句式转换。it形式主语，属于"头重→it"的转换出口。' },
+            { id: 'j08', sentence: 'What he told me turned out to be false.', answer: 'D',
+                explanation: '其他句式转换。what引导的名词性从句，属于"一件事→what/that"的转换出口。' },
+            { id: 'j09', sentence: 'The boy who is good at math solved the puzzle quickly.', answer: 'C',
+                explanation: '定语状态压缩。who is + 形容词短语(good at math)，可后置修饰名词。' },
+            { id: 'j10', sentence: 'With the sun setting, we headed back home.', answer: 'B',
+                explanation: '动作压缩（留主语）。with结构，主语不同(sun vs we)，保留主语。' },
+        ];
+
+        // ── 转换训练（5题）──
+        const convertQuestions = [
+            { id: 'c01', sentence: 'The man who is responsible for the project is on leave.',
+                answer: 'The man responsible for the project is on leave.',
+                acceptAnswers: ['The man responsible for the project is on leave.',
+                    'The man responsible for the project is on leave'
+                ], diagnosis: '状态压缩：去掉who is，保留形容词短语responsible for the project。' },
+            { id: 'c02', sentence: 'He saved money. He wanted to buy a car.', answer: 'He saved money to buy a car.',
+                acceptAnswers: ['He saved money to buy a car.', 'He saved money to buy a car'], diagnosis: '目的转换：用to do合并两个句子，表示目的。' },
+            { id: 'c03', sentence: 'The meeting which is scheduled for Monday has been postponed.',
+                answer: 'The meeting scheduled for Monday has been postponed.',
+                acceptAnswers: ['The meeting scheduled for Monday has been postponed.',
+                    'The meeting scheduled for Monday has been postponed'
+                ], diagnosis: '动作结果作定语：scheduled是过去分词，按动作规则去掉which is。' },
+            { id: 'c04', sentence: 'When the homework was finished, he went out.',
+                answer: 'With the homework finished, he went out.',
+                acceptAnswers: ['With the homework finished, he went out.',
+                    'The homework finished, he went out.', 'With the homework finished he went out.',
+                    'The homework finished he went out.'
+                ], diagnosis: '动作压缩（留主语）：主语不同，用with结构或独立主格。' },
+            { id: 'c05', sentence: 'To learn a foreign language well takes time.',
+                answer: 'It takes time to learn a foreign language well.',
+                acceptAnswers: ['It takes time to learn a foreign language well.',
+                    'It takes time to learn a foreign language well'
+                ], diagnosis: '头重→it：不定式主语过长，用it作形式主语。' },
+        ];
+
+        // ── 还原训练（5题）──
+        const restoreQuestions = [
+            { id: 'r01', sentence: 'Weather permitting, the match will start at 3 p.m.',
+                answer: 'If the weather permits, the match will start at 3 p.m.',
+                acceptAnswers: ['If weather permits, the match will start at 3 p.m.',
+                    'If the weather permits, the match will start at 3 p.m.',
+                    'If the weather permits, the match will start at 3 p.m'
+                ], diagnosis: '独立主格还原：Weather permitting → If the weather permits。' },
+            { id: 'r02', sentence: 'Given more time, I could do it better.',
+                answer: 'If I were given more time, I could do it better.',
+                acceptAnswers: ['If I were given more time, I could do it better.',
+                    'If I was given more time, I could do it better.',
+                    'If I were given more time, I could do it better'
+                ], diagnosis: '过去分词状语还原：Given more time → If I were given more time。' },
+            { id: 'r03', sentence: 'The book written by Mo Yan is worth reading.',
+                answer: 'The book which was written by Mo Yan is worth reading.',
+                acceptAnswers: ['The book which was written by Mo Yan is worth reading.',
+                    'The book that was written by Mo Yan is worth reading.',
+                    'The book which was written by Mo Yan is worth reading'
+                ], diagnosis: '过去分词定语还原：written by Mo Yan → which was written by Mo Yan。' },
+            { id: 'r04', sentence: 'It is important to protect the environment.',
+                answer: 'To protect the environment is important.',
+                acceptAnswers: ['To protect the environment is important.',
+                    'To protect the environment is important'
+                ], diagnosis: 'it形式主语还原：将真正主语to protect...放回句首。' },
+            { id: 'r05', sentence: "With her eyes fixed on the screen, she didn't notice me.",
+                answer: "Because her eyes were fixed on the screen, she didn't notice me.",
+                acceptAnswers: [
+                    "Because her eyes were fixed on the screen, she didn't notice me.",
+                    "Because her eyes were fixed on the screen, she didn't notice me",
+                    "As her eyes were fixed on the screen, she didn't notice me.",
+                    "Since her eyes were fixed on the screen, she didn't notice me."
+                ], diagnosis: 'with结构还原：With her eyes fixed → Because her eyes were fixed。' },
+        ];
+
+        // ═══════════════════════════════════════════
+        //  页面切换
+        // ═══════════════════════════════════════════
+        function switchPage(pageName) {
+            // 更新侧边栏active
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            const navItem = document.querySelector(`.nav-item[data-page="${pageName}"]`);
+            if (navItem) navItem.classList.add('active');
+
+            // 更新内容区
+            document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+            const pageEl = document.getElementById('page-' + pageName);
+            if (pageEl) pageEl.classList.add('active');
+
+            // 初始化各页面
+            if (pageName === 'train-step0') renderStep0Question();
+            if (pageName === 'train-judge') renderJudgeQuestion();
+            if (pageName === 'train-convert') renderConvertQuestion();
+            if (pageName === 'train-restore') renderRestoreQuestion();
+            if (pageName === 'review') renderReviewBook();
+            if (pageName === 'report') renderReport();
+
+            updateAllProgress();
+            saveState();
+        }
+
+        // ═══════════════════════════════════════════
+        //  STEP 0: 圈核心结构
+        // ═══════════════════════════════════════════
+        let step0Answered = false;
+
+        function renderStep0Question() {
+            step0Answered = false;
+            const q = step0Questions[appState.step0Index];
+            if (!q) {
+                document.getElementById('step0-question-card').innerHTML =
+                    '<p style="text-align:center;padding:40px;color:#27ae60;font-weight:700;">🎉 本组训练已完成！<br><button class="btn btn-primary" style="margin-top:12px;" onclick="resetStep0()">🔄 重新训练</button></p>';
+                document.getElementById('step0-current').textContent = step0Questions.length;
+                document.getElementById('step0-total').textContent = step0Questions.length;
+                return;
+            }
+            document.getElementById('step0-current').textContent = appState.step0Index + 1;
+            document.getElementById('step0-total').textContent = step0Questions.length;
+            document.getElementById('step0-correct').textContent = appState.step0Correct;
+            document.getElementById('step0-wrong').textContent = appState.step0Wrong;
+            document.getElementById('step0-next-btn').disabled = true;
+            document.getElementById('step0-feedback').classList.remove('show', 'success', 'error', 'warning');
+
+            const container = document.getElementById('step0-sentence');
+            container.innerHTML = '';
+            q.chunks.forEach((chunk, i) => {
+                const span = document.createElement('span');
+                span.className = 'chunk';
+                span.textContent = chunk;
+                span.dataset.index = i;
+                span.addEventListener('click', () => handleStep0Click(i, span, q));
+                container.appendChild(span);
+            });
+        }
+
+        function handleStep0Click(chunkIndex, spanEl, question) {
+            if (step0Answered) return;
+            step0Answered = true;
+            const allChunks = document.querySelectorAll('#step0-sentence .chunk');
+            const fb = document.getElementById('step0-feedback');
+
+            if (chunkIndex === question.correctChunkIndex) {
+                // 正确
+                spanEl.classList.add('selected-correct');
+                fb.className = 'feedback-box show success';
+                fb.innerHTML = `✅ <strong>正确！</strong>核心结构是 <code>${question.coreLabel}</code>。`;
+                appState.step0Correct++;
+                appState.totalCorrect++;
+                appState.totalAnswered++;
+                if (!appState.step0Completed.includes(appState.step0Index)) {
+                    appState.step0Completed.push(appState.step0Index);
+                }
+            } else {
+                // 错误
+                spanEl.classList.add('selected-wrong');
+                // 高亮正确答案
+                allChunks[question.correctChunkIndex].classList.add('hint-highlight');
+                fb.className = 'feedback-box show error';
+                const diag = question.diagnosis_wrong;
+                fb.innerHTML =
+                    `<span class="diag-label ${diag.level.toLowerCase()}">${diag.level} · ${diag.type}</span> ${diag.msg}`;
+                appState.step0Wrong++;
+                appState.totalAnswered++;
+                // 加入错题本
+                addToReviewBook('step0-圈结构', question.sentence, `点击了"${question.chunks[chunkIndex]}"`,
+                    question.coreLabel, diag);
+            }
+            document.getElementById('step0-next-btn').disabled = false;
+            document.getElementById('step0-correct').textContent = appState.step0Correct;
+            document.getElementById('step0-wrong').textContent = appState.step0Wrong;
+            updateAllProgress();
+            saveState();
+        }
+
+        function nextStep0Question() {
+            appState.step0Index++;
+            if (appState.step0Index >= step0Questions.length) {
+                appState.step0Index = step0Questions.length; // 标记完成
+            }
+            renderStep0Question();
+            updateAllProgress();
+            saveState();
+        }
+
+        function resetStep0() {
+            appState.step0Index = 0;
+            appState.step0Correct = 0;
+            appState.step0Wrong = 0;
+            appState.step0Completed = [];
+            step0Answered = false;
+            renderStep0Question();
+            updateAllProgress();
+            saveState();
+        }
+
+        // ═══════════════════════════════════════════
+        //  判断类型题
+        // ═══════════════════════════════════════════
+        let judgeAnswered = false;
+
+        function renderJudgeQuestion() {
+            judgeAnswered = false;
+            const idx = appState.judgeIndex;
+            if (idx >= judgeQuestions.length) {
+                document.getElementById('judge-question-card').innerHTML =
+                    '<p style="text-align:center;padding:40px;color:#27ae60;font-weight:700;">🎉 判断类型题全部完成！<br><button class="btn btn-primary" style="margin-top:12px;" onclick="resetJudge()">🔄 重新训练</button></p>';
+                document.getElementById('judge-current').textContent = judgeQuestions.length;
+                return;
+            }
+            const q = judgeQuestions[idx];
+            document.getElementById('judge-current').textContent = idx + 1;
+            document.getElementById('judge-correct').textContent = appState.judgeCorrect;
+            document.getElementById('judge-wrong').textContent = appState.judgeWrong;
+            document.getElementById('judge-sentence').textContent = q.sentence;
+            document.getElementById('judge-next-btn').disabled = true;
+            document.getElementById('judge-feedback').classList.remove('show', 'success', 'error', 'warning');
+
+            const optionsContainer = document.getElementById('judge-options');
+            const labels = ['A', 'B', 'C', 'D', 'E'];
+            const descs = [
+                '动作压缩（删主语）',
+                '动作压缩（留主语）',
+                '定语状态压缩',
+                '其他句式转换（不是非谓语压缩）',
+                '不建议简化'
+            ];
+            optionsContainer.innerHTML = '';
+            labels.forEach((letter, i) => {
+                const btn = document.createElement('div');
+                btn.className = 'option-btn';
+                btn.innerHTML = `<span class="letter">${letter}</span> ${descs[i]}`;
+                btn.addEventListener('click', () => handleJudgeSelect(letter, btn, q, optionsContainer));
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function handleJudgeSelect(selectedLetter, btnEl, question, container) {
+            if (judgeAnswered) return;
+            judgeAnswered = true;
+            const fb = document.getElementById('judge-feedback');
+            const allBtns = container.querySelectorAll('.option-btn');
+
+            if (selectedLetter === question.answer) {
+                btnEl.classList.add('correct');
+                fb.className = 'feedback-box show success';
+                fb.innerHTML = `✅ <strong>正确！</strong>${question.explanation}`;
+                appState.judgeCorrect++;
+                appState.totalCorrect++;
+                appState.totalAnswered++;
+                if (!appState.judgeCompleted.includes(appState.judgeIndex)) {
+                    appState.judgeCompleted.push(appState.judgeIndex);
+                }
+            } else {
+                btnEl.classList.add('wrong');
+                // 高亮正确答案
+                allBtns.forEach(b => {
+                    if (b.querySelector('.letter').textContent === question.answer) b.classList.add(
+                        'correct');
+                });
+                fb.className = 'feedback-box show error';
+                const diagLevel = (selectedLetter === 'A' && question.answer === 'C') ? 'L2' : 'L2';
+                const diagType = (selectedLetter === 'A' && question.answer === 'C') ? '动作关系混淆' : '规则应用错误';
+                fb.innerHTML =
+                    `<span class="diag-label ${diagLevel.toLowerCase()}">${diagLevel} · ${diagType}</span> 你的选择：<strong>${selectedLetter}</strong>，正确答案：<strong>${question.answer}</strong>。${question.explanation}`;
+                appState.judgeWrong++;
+                appState.totalAnswered++;
+                addToReviewBook('判断类型题', question.sentence, selectedLetter, question.answer, {
+                    level: diagLevel,
+                    type: diagType,
+                    msg: question.explanation
+                });
+            }
+            document.getElementById('judge-next-btn').disabled = false;
+            document.getElementById('judge-correct').textContent = appState.judgeCorrect;
+            document.getElementById('judge-wrong').textContent = appState.judgeWrong;
+            updateAllProgress();
+            saveState();
+        }
+
+        function nextJudgeQuestion() {
+            appState.judgeIndex++;
+            if (appState.judgeIndex >= judgeQuestions.length) {
+                appState.judgeIndex = judgeQuestions.length;
+            }
+            renderJudgeQuestion();
+            updateAllProgress();
+            saveState();
+        }
+
+        function resetJudge() {
+            appState.judgeIndex = 0;
+            appState.judgeCorrect = 0;
+            appState.judgeWrong = 0;
+            appState.judgeCompleted = [];
+            judgeAnswered = false;
+            renderJudgeQuestion();
+            updateAllProgress();
+            saveState();
+        }
+
+        // ═══════════════════════════════════════════
+        //  转换训练
+        // ═══════════════════════════════════════════
+        let convertAnswered = false;
+
+        function renderConvertQuestion() {
+            convertAnswered = false;
+            const idx = appState.convertIndex;
+            if (idx >= convertQuestions.length) {
+                document.getElementById('convert-question-card').innerHTML =
+                    '<p style="text-align:center;padding:40px;color:#27ae60;font-weight:700;">🎉 转换训练全部完成！<br><button class="btn btn-primary" style="margin-top:12px;" onclick="resetConvert()">🔄 重新训练</button></p>';
+                document.getElementById('convert-current').textContent = convertQuestions.length;
+                return;
+            }
+            const q = convertQuestions[idx];
+            document.getElementById('convert-current').textContent = idx + 1;
+            document.getElementById('convert-correct').textContent = appState.convertCorrect;
+            document.getElementById('convert-sentence').textContent = '👉 ' + q.sentence;
+            document.getElementById('convert-input').value = '';
+            document.getElementById('convert-input').disabled = false;
+            document.getElementById('convert-next-btn').disabled = true;
+            document.getElementById('convert-feedback').classList.remove('show', 'success', 'error', 'warning');
+            document.getElementById('convert-input').focus();
+        }
+
+        function checkConvertAnswer() {
+            if (convertAnswered) return;
+            const idx = appState.convertIndex;
+            if (idx >= convertQuestions.length) return;
+            const q = convertQuestions[idx];
+            const userAnswer = document.getElementById('convert-input').value.trim();
+            const fb = document.getElementById('convert-feedback');
+            convertAnswered = true;
+
+            const isCorrect = q.acceptAnswers.some(a => a.toLowerCase().replace(/\s+/g, ' ') === userAnswer
+                .toLowerCase().replace(/\s+/g, ' '));
+
+            if (isCorrect) {
+                fb.className = 'feedback-box show success';
+                fb.innerHTML = `✅ <strong>正确！</strong>${q.diagnosis}`;
+                appState.convertCorrect++;
+                appState.totalCorrect++;
+                appState.totalAnswered++;
+                if (!appState.convertCompleted.includes(idx)) appState.convertCompleted.push(idx);
+            } else {
+                fb.className = 'feedback-box show error';
+                fb.innerHTML =
+                    `<span class="diag-label l2">L2 · 规则应用</span> 参考答案：<code>${q.answer}</code><br>${q.diagnosis}<br><small>你的答案：${userAnswer || '(空)'}</small>`;
+                appState.totalAnswered++;
+                addToReviewBook('转换训练', q.sentence, userAnswer || '(空)', q.answer, { level: 'L2',
+                    type: '规则应用', msg: q.diagnosis });
+            }
+            document.getElementById('convert-input').disabled = true;
+            document.getElementById('convert-next-btn').disabled = false;
+            document.getElementById('convert-correct').textContent = appState.convertCorrect;
+            updateAllProgress();
+            saveState();
+        }
+
+        function nextConvertQuestion() {
+            appState.convertIndex++;
+            if (appState.convertIndex >= convertQuestions.length) {
+                appState.convertIndex = convertQuestions.length;
+            }
+            convertAnswered = false;
+            renderConvertQuestion();
+            updateAllProgress();
+            saveState();
+        }
+
+        function resetConvert() {
+            appState.convertIndex = 0;
+            appState.convertCorrect = 0;
+            appState.convertCompleted = [];
+            convertAnswered = false;
+            renderConvertQuestion();
+            updateAllProgress();
+            saveState();
+        }
+
+        // ═══════════════════════════════════════════
+        //  还原训练
+        // ═══════════════════════════════════════════
+        let restoreAnswered = false;
+
+        function renderRestoreQuestion() {
+            restoreAnswered = false;
+            const idx = appState.restoreIndex;
+            if (idx >= restoreQuestions.length) {
+                document.getElementById('restore-question-card').innerHTML =
+                    '<p style="text-align:center;padding:40px;color:#27ae60;font-weight:700;">🎉 还原训练全部完成！<br><button class="btn btn-primary" style="margin-top:12px;" onclick="resetRestore()">🔄 重新训练</button></p>';
+                document.getElementById('restore-current').textContent = restoreQuestions.length;
+                return;
+            }
+            const q = restoreQuestions[idx];
+            document.getElementById('restore-current').textContent = idx + 1;
+            document.getElementById('restore-correct').textContent = appState.restoreCorrect;
+            document.getElementById('restore-sentence').textContent = '👉 ' + q.sentence;
+            document.getElementById('restore-input').value = '';
+            document.getElementById('restore-input').disabled = false;
+            document.getElementById('restore-next-btn').disabled = true;
+            document.getElementById('restore-feedback').classList.remove('show', 'success', 'error', 'warning');
+            document.getElementById('restore-input').focus();
+        }
+
+        function checkRestoreAnswer() {
+            if (restoreAnswered) return;
+            const idx = appState.restoreIndex;
+            if (idx >= restoreQuestions.length) return;
+            const q = restoreQuestions[idx];
+            const userAnswer = document.getElementById('restore-input').value.trim();
+            const fb = document.getElementById('restore-feedback');
+            restoreAnswered = true;
+
+            const isCorrect = q.acceptAnswers.some(a => a.toLowerCase().replace(/\s+/g, ' ') === userAnswer
+                .toLowerCase().replace(/\s+/g, ' '));
+
+            if (isCorrect) {
+                fb.className = 'feedback-box show success';
+                fb.innerHTML = `✅ <strong>正确！</strong>${q.diagnosis}`;
+                appState.restoreCorrect++;
+                appState.totalCorrect++;
+                appState.totalAnswered++;
+                if (!appState.restoreCompleted.includes(idx)) appState.restoreCompleted.push(idx);
+            } else {
+                fb.className = 'feedback-box show error';
+                fb.innerHTML =
+                    `<span class="diag-label l2">L2 · 还原规则</span> 参考答案：<code>${q.answer}</code><br>${q.diagnosis}<br><small>你的答案：${userAnswer || '(空)'}</small>`;
+                appState.totalAnswered++;
+                addToReviewBook('还原训练', q.sentence, userAnswer || '(空)', q.answer, { level: 'L2', type: '还原规则',
+                    msg: q.diagnosis });
+            }
+            document.getElementById('restore-input').disabled = true;
+            document.getElementById('restore-next-btn').disabled = false;
+            document.getElementById('restore-correct').textContent = appState.restoreCorrect;
+            updateAllProgress();
+            saveState();
+        }
+
+        function nextRestoreQuestion() {
+            appState.restoreIndex++;
+            if (appState.restoreIndex >= restoreQuestions.length) {
+                appState.restoreIndex = restoreQuestions.length;
+            }
+            restoreAnswered = false;
+            renderRestoreQuestion();
+            updateAllProgress();
+            saveState();
+        }
+
+        function resetRestore() {
+            appState.restoreIndex = 0;
+            appState.restoreCorrect = 0;
+            appState.restoreCompleted = [];
+            restoreAnswered = false;
+            renderRestoreQuestion();
+            updateAllProgress();
+            saveState();
+        }
+
+        // ═══════════════════════════════════════════
+        //  错题本
+        // ═══════════════════════════════════════════
+        function addToReviewBook(type, question, userAnswer, correctAnswer, diagnosis) {
+            appState.reviewBook.push({
+                type,
+                question,
+                userAnswer,
+                correctAnswer,
+                diagnosis,
+                timestamp: new Date().toISOString()
+            });
+            saveState();
+            updateReviewBadge();
+        }
+
+        function renderReviewBook() {
+            const container = document.getElementById('review-list');
+            if (appState.reviewBook.length === 0) {
+                container.innerHTML = '<p style="color:var(--text-secondary);">暂无错题，继续保持！🎉</p>';
+            } else {
+                let html = '';
+                appState.reviewBook.slice().reverse().forEach((entry, i) => {
+                    const diag = entry.diagnosis || {};
+                    html += `
+                <div class="card" style="margin-bottom:10px;padding:16px;">
+                  <p><strong>#${appState.reviewBook.length - i}</strong> | ${entry.type} | <small>${new Date(entry.timestamp).toLocaleString()}</small></p>
+                  <p><strong>题目：</strong>${entry.question}</p>
+                  <p><strong>你的答案：</strong><span style="color:#e74c3c;">${entry.userAnswer}</span></p>
+                  <p><strong>正确答案：</strong><span style="color:#27ae60;">${entry.correctAnswer}</span></p>
+                  <p><span class="diag-label ${(diag.level||'L2').toLowerCase()}">${diag.level||'L2'} · ${diag.type||'规则错误'}</span> ${diag.msg||''}</p>
+                </div>`;
+                });
+                container.innerHTML = html;
+            }
+            updateReviewBadge();
+        }
+
+        function clearReviewBook() {
+            if (confirm('确定清空所有错题记录吗？此操作不可恢复。')) {
+                appState.reviewBook = [];
+                saveState();
+                renderReviewBook();
+                updateReviewBadge();
+            }
+        }
+
+        function exportReviewBook() {
+            if (appState.reviewBook.length === 0) {
+                alert('暂无错题可导出。');
+                return;
+            }
+            let report = '══════════════════════════\n';
+            report += '  从句简化 · 错题报告\n';
+            report += '  导出时间：' + new Date().toLocaleString() + '\n';
+            report += '══════════════════════════\n\n';
+            report += `共 ${appState.reviewBook.length} 道错题\n\n`;
+            appState.reviewBook.forEach((entry, i) => {
+                const diag = entry.diagnosis || {};
+                report += `【错题 #${i+1}】${entry.type}\n`;
+                report += `  题目：${entry.question}\n`;
+                report += `  你的答案：${entry.userAnswer}\n`;
+                report += `  正确答案：${entry.correctAnswer}\n`;
+                report += `  诊断：[${diag.level||'L2'}] ${diag.type||'规则错误'} - ${diag.msg||''}\n`;
+                report += `  时间：${new Date(entry.timestamp).toLocaleString()}\n\n`;
+            });
+            downloadTextFile(report, '从句简化_错题报告_' + new Date().toISOString().slice(0, 10) + '.txt');
+        }
+
+        function updateReviewBadge() {
+            const badge = document.getElementById('reviewBadge');
+            const count = appState.reviewBook.length;
+            if (count > 0) {
+                badge.style.display = 'inline-block';
+                badge.textContent = count;
+                if (count === 0) badge.classList.add('done');
+                else badge.classList.remove('done');
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        // ═══════════════════════════════════════════
+        //  报告
+        // ═══════════════════════════════════════════
+        function renderReport() {
+            const totalQ = step0Questions.length + judgeQuestions.length + convertQuestions.length + restoreQuestions
+            .length;
+            const answered = appState.totalAnswered;
+            const correct = appState.totalCorrect;
+            const wrong = answered - correct;
+            const rate = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+            document.getElementById('stat-total').textContent = answered + ' / ' + totalQ;
+            document.getElementById('stat-correct').textContent = correct;
+            document.getElementById('stat-wrong').textContent = wrong;
+            document.getElementById('stat-rate').textContent = rate + '%';
+            document.getElementById('report-preview').textContent = '点击"导出完整报告"查看预览...';
+        }
+
+        function exportFullReport() {
+            const totalQ = step0Questions.length + judgeQuestions.length + convertQuestions.length + restoreQuestions
+            .length;
+            const answered = appState.totalAnswered;
+            const correct = appState.totalCorrect;
+            const wrong = answered - correct;
+            const rate = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+
+            let report = '══════════════════════════════════\n';
+            report += '  从句简化判断树 · 综合训练报告\n';
+            report += '  导出时间：' + new Date().toLocaleString() + '\n';
+            report += '══════════════════════════════════\n\n';
+            report += '【总体统计】\n';
+            report += `  总题量：${totalQ}\n`;
+            report += `  已答题：${answered}\n`;
+            report += `  正确：${correct}\n`;
+            report += `  错误：${wrong}\n`;
+            report += `  正确率：${rate}%\n\n`;
+            report += '【分模块进度】\n';
+            report += `  Step 0 圈结构：${appState.step0Completed.length} / ${step0Questions.length}（正确${appState.step0Correct}）\n`;
+            report += `  判断类型题：${appState.judgeCompleted.length} / ${judgeQuestions.length}（正确${appState.judgeCorrect}）\n`;
+            report += `  转换训练：${appState.convertCompleted.length} / ${convertQuestions.length}（正确${appState.convertCorrect}）\n`;
+            report += `  还原训练：${appState.restoreCompleted.length} / ${restoreQuestions.length}（正确${appState.restoreCorrect}）\n\n`;
+            if (appState.reviewBook.length > 0) {
+                report += '【错题记录】\n';
+                appState.reviewBook.forEach((entry, i) => {
+                    const diag = entry.diagnosis || {};
+                    report += `  #${i+1} [${entry.type}] ${entry.question}\n`;
+                    report += `    你的答案：${entry.userAnswer}\n`;
+                    report += `    正确答案：${entry.correctAnswer}\n`;
+                    report += `    诊断：${diag.level||'L2'} ${diag.type||''} - ${diag.msg||''}\n\n`;
+                });
+            } else {
+                report += '【错题记录】暂无错题 🎉\n';
+            }
+            report += '\n══════════════════════════════════\n';
+            report += '  判断口诀：先看描述啥，动作看主语，\n';
+            report += '  状态删系表；目的to，太长it，一件事what。\n';
+            report += '══════════════════════════════════\n';
+
+            document.getElementById('report-preview').textContent = report;
+            downloadTextFile(report, '从句简化_综合报告_' + new Date().toISOString().slice(0, 10) + '.txt');
+        }
+
+        function downloadTextFile(content, filename) {
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // ═══════════════════════════════════════════
+        //  进度更新
+        // ═══════════════════════════════════════════
+        function updateAllProgress() {
+            const totalQ = step0Questions.length + judgeQuestions.length + convertQuestions.length + restoreQuestions
+            .length;
+            const completed =
+                appState.step0Completed.length +
+                appState.judgeCompleted.length +
+                appState.convertCompleted.length +
+                appState.restoreCompleted.length;
+            const pct = totalQ > 0 ? Math.round((completed / totalQ) * 100) : 0;
+            document.getElementById('progressBar').style.width = pct + '%';
+            document.getElementById('progressText').textContent = '总进度 ' + pct + '%（' + completed + '/' + totalQ + '）';
+            updateReviewBadge();
+        }
+
+        // ═══════════════════════════════════════════
+        //  Modal
+        // ═══════════════════════════════════════════
+        function showModal(contentHTML) {
+            document.getElementById('modalContent').innerHTML = contentHTML;
+            document.getElementById('modalOverlay').style.display = 'flex';
+        }
+
+        function closeModal(e) {
+            if (e.target === document.getElementById('modalOverlay')) {
+                document.getElementById('modalOverlay').style.display = 'none';
+            }
+        }
+
+        function closeModalDirect() {
+            document.getElementById('modalOverlay').style.display = 'none';
+        }
+
+        // ═══════════════════════════════════════════
+        //  键盘快捷键
+        // ═══════════════════════════════════════════
+        document.addEventListener('keydown', (e) => {
+            // 在转换/还原页面，Enter提交
+            if (e.key === 'Enter' && !e.shiftKey) {
+                const activePage = document.querySelector('.page.active');
+                if (activePage) {
+                    const pageId = activePage.id;
+                    if (pageId === 'page-train-convert' && !convertAnswered && appState.convertIndex <
+                        convertQuestions.length) {
+                        e.preventDefault();
+                        checkConvertAnswer();
+                    }
+                    if (pageId === 'page-train-restore' && !restoreAnswered && appState.restoreIndex <
+                        restoreQuestions.length) {
+                        e.preventDefault();
+                        checkRestoreAnswer();
+                    }
+                }
+            }
+            // 右箭头 → 下一题
+            if (e.key === 'ArrowRight' && !e.ctrlKey && !e.metaKey) {
+                const activePage = document.querySelector('.page.active');
+                if (activePage) {
+                    const pageId = activePage.id;
+                    if (pageId === 'page-train-step0' && step0Answered) { e.preventDefault();
+                        nextStep0Question(); }
+                    if (pageId === 'page-train-judge' && judgeAnswered) { e.preventDefault();
+                        nextJudgeQuestion(); }
+                    if (pageId === 'page-train-convert' && convertAnswered) { e.preventDefault();
+                        nextConvertQuestion(); }
+                    if (pageId === 'page-train-restore' && restoreAnswered) { e.preventDefault();
+                        nextRestoreQuestion(); }
+                }
+            }
+        });
+
+        // ═══════════════════════════════════════════
+        //  初始化
+        // ═══════════════════════════════════════════
+        function init() {
+            const restored = loadState();
+            if (restored) {
+                updateSaveBadge(true);
+                setTimeout(() => updateSaveBadge(false), 2000);
+            }
+            updateAllProgress();
+            updateReviewBadge();
+            // 默认显示学习资料页
+            switchPage('learn');
+            // 如果有保存的进度且未完成，提示
+            if (restored && appState.totalAnswered > 0) {
+                const totalQ = step0Questions.length + judgeQuestions.length + convertQuestions.length +
+                    restoreQuestions.length;
+                const completed =
+                    appState.step0Completed.length +
+                    appState.judgeCompleted.length +
+                    appState.convertCompleted.length +
+                    appState.restoreCompleted.length;
+                if (completed < totalQ) {
+                    setTimeout(() => {
+                        const pct = Math.round((completed / totalQ) * 100);
+                        showModal(
+                            `<h3>👋 欢迎回来！</h3><p>检测到您之前的训练进度：<strong>${pct}%</strong>（${completed}/${totalQ}题已完成）。</p><p>错题本中有 <strong>${appState.reviewBook.length}</strong> 道错题。</p><p>您可以继续训练或查看错题本。</p><button class="btn btn-primary" onclick="closeModalDirect()">继续</button>`
+                            );
+                    }, 500);
+                }
+            }
+        }
+
+        init();
+        console.log('🌳 从句简化判断树 · 交互训练系统已就绪');
+        console.log('📋 总题量：' + (step0Questions.length + judgeQuestions.length + convertQuestions.length +
+            restoreQuestions.length) + ' 题');
+        console.log('💾 自动保存：每30秒 + 页面切换 + 答题后 + 关闭页面时');
+        console.log('⌨ 快捷键：Enter提交答案 | → 下一题');
+    </script>
+</body>
+</html>

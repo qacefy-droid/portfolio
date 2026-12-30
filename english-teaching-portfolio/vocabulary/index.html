@@ -1,0 +1,2205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low-carbon Campus · 从词块到写作</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#f4f8f4;--card:#ffffff;--ink:#1f2d24;--muted:#6b7f70;
+  --green:#2f6b4a;--green2:#3f8a5f;--soft:#e9f2ea;--soft2:#f7fbf7;
+  --line:#dce8de;--amber:#b7791f;--red:#b3453a;--blue:#3a6ea5;--radius:14px;
+}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.65;font-size:15px;
+  -webkit-text-size-adjust:100%;
+}
+h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:700}
+p{margin:0 0 10px}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:none;background:none;color:inherit}
+select,textarea,input{font-family:inherit;font-size:inherit;color:inherit}
+
+/* ---------- 顶部栏 ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);padding:10px 20px 8px;backdrop-filter:blur(8px)}
+.tb-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;max-width:1160px;margin:0 auto}
+.brand{display:flex;gap:11px;align-items:center;min-width:0}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#4b9a6c,#2b6244);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:.5px;flex:0 0 auto}
+.brand h1{font-size:15.5px;font-weight:700}
+.brand-sub{font-size:12px;color:var(--muted);margin:0}
+.tb-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.modeswitch{display:inline-flex;background:var(--soft);border-radius:999px;padding:3px;border:1px solid var(--line)}
+.modeswitch button{padding:5px 13px;border-radius:999px;font-size:13px;color:#4a5c50;font-weight:600}
+.modeswitch button.active{background:var(--green);color:#fff;box-shadow:0 1px 3px rgba(47,107,74,.3)}
+.ghost{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-size:13px;color:#4a5c50;font-weight:600}
+.ghost:hover{border-color:#b9d0bd;background:var(--soft2)}
+.ghost.danger{color:var(--red);border-color:#efd9d6}
+.ghost.danger:hover{background:#fdf3f2}
+.saved-tip{font-size:12px;color:var(--muted);min-width:104px;text-align:right}
+.tb-row.second{margin-top:9px;gap:16px;align-items:center}
+.progress{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.bar{width:132px;height:7px;border-radius:99px;background:#e3ece5;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4b9a6c,#2f6b4a);border-radius:99px;transition:width .35s ease}
+.progress span{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
+.navchips{display:flex;flex-wrap:wrap;gap:6px;row-gap:6px;padding-bottom:2px;flex:1 1 auto;min-width:0}
+.navchip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#4a5c50;font-size:12.5px;white-space:nowrap;font-weight:600}
+.navchip:hover{border-color:#b9d0bd}
+.navchip.active{background:var(--green);border-color:var(--green);color:#fff}
+.navchip .dot{width:6px;height:6px;border-radius:50%;background:#d3e1d6;display:inline-block}
+.navchip.done .dot{background:#57a878}
+.navchip.active .dot{background:#cbe8d5}
+.navchip.locked{opacity:.5;cursor:not-allowed}
+.navchip .err{background:#fdecec;color:var(--red);border-radius:6px;padding:0 4px;font-size:10.5px;line-height:1.5}
+
+/* ---------- 版心 ---------- */
+.wrap{max-width:1080px;margin:0 auto;padding:26px 20px 70px}
+.mod{display:none;animation:fade .25s ease}
+.mod.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.mod-head{margin-bottom:16px}
+.mod-no{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green2);background:var(--soft);padding:3px 9px;border-radius:6px;margin-bottom:8px}
+.mod-head h2{font-size:23px;letter-spacing:-.2px}
+.mod-sub{color:var(--muted);font-size:13.5px;margin:6px 0 0}
+
+.tnote{display:none;border-left:3px solid #cfa85f;background:#fdf8ee;color:#6b5324;padding:10px 14px;border-radius:0 10px 10px 0;font-size:13.5px;margin:0 0 16px}
+body.teacher .tnote{display:block}
+body.teacher .tnote::before{content:"教师提示 · ";font-weight:700}
+.only-teacher{display:none}
+body.teacher .only-teacher{display:block}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-bottom:16px;box-shadow:0 1px 2px rgba(31,45,36,.04)}
+.card h3{font-size:16.5px;margin-bottom:4px}
+.card .lead{color:var(--muted);font-size:13px;margin:0 0 14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spacer{flex:1 1 auto}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+hr.sep{border:none;border-top:1px dashed var(--line);margin:16px 0}
+
+/* ---------- 按钮 ---------- */
+.btn{background:var(--green);color:#fff;border-radius:10px;padding:9px 18px;font-weight:600;font-size:14px;transition:background .15s}
+.btn:hover{background:#275a3e}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.alt{background:#fff;color:var(--green);border:1px solid #c3d8c9}
+.btn.alt:hover{background:var(--soft)}
+.btn.sm{padding:6px 13px;font-size:13px;border-radius:8px}
+.btn.ghostbtn{background:#fff;border:1px solid var(--line);color:#5a6d60}
+.btn.ghostbtn:hover{background:var(--soft2)}
+
+/* ---------- 真题 ---------- */
+.exam{background:var(--soft2);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.exam .exam-tag{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:12px;color:var(--muted);margin-bottom:10px}
+.exam .en{color:#4a5c50;font-size:13.5px;margin-top:8px}
+.optlist{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-size:14px;transition:all .15s;width:100%}
+.opt:hover{border-color:#a9c8b2;background:var(--soft2)}
+.opt .k{font-weight:700;color:var(--muted);flex:0 0 18px}
+.opt.sel{border-color:var(--green2);background:var(--soft);box-shadow:inset 0 0 0 1px var(--green2)}
+.opt.ok{border-color:#58a878;background:#eef8f1}
+.opt.bad{border-color:#d99b93;background:#fdf3f2}
+.opt .tick{margin-left:auto;font-size:12px;font-weight:700}
+
+/* ---------- 单词卡 ---------- */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:#fff;text-align:left;transition:all .15s;position:relative;min-height:76px;width:100%}
+.vcard:hover{border-color:#a9c8b2;box-shadow:0 3px 10px rgba(47,107,74,.08)}
+.vcard .w{font-size:17px;font-weight:700;letter-spacing:-.2px;color:#22392c}
+.vcard .cn{font-size:12.5px;color:var(--muted);margin-top:1px}
+.vcard .ch{font-size:12.5px;color:var(--green);margin-top:6px;display:none}
+.vcard .ex{font-size:12px;color:#5a6d60;margin-top:5px;display:none;line-height:1.5}
+.vcard.open{background:var(--soft2);border-color:#b7d3bf}
+.vcard.open .ch,.vcard.open .ex{display:block}
+.vcard::after{content:"+";position:absolute;right:11px;top:9px;color:#a9bdb0;font-weight:700}
+.vcard.open::after{content:"−"}
+.vcard .seen{position:absolute;right:10px;bottom:8px;font-size:10.5px;color:#57a878;font-weight:700}
+
+/* ---------- 通用题 ---------- */
+.q{border-top:1px solid var(--line);padding:14px 0}
+.q:first-child{border-top:none;padding-top:0}
+.q .qh{display:flex;gap:9px;align-items:baseline;margin-bottom:8px}
+.q .qn{font-size:12px;font-weight:700;color:#fff;background:#b9cbbf;border-radius:6px;padding:1px 7px;flex:0 0 auto}
+.q .qt{font-size:14.5px;font-weight:600}
+.q .qcn{font-size:13px;color:var(--muted);font-weight:400;display:block;margin-top:2px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt-pill{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 12px;font-size:13.5px;text-align:left}
+.opt-pill:hover{border-color:#a9c8b2;background:var(--soft2)}
+.opt-pill.sel{border-color:var(--green2);background:var(--soft);font-weight:600}
+.opt-pill.ok{border-color:#58a878;background:#eef8f1}
+.opt-pill.bad{border-color:#d99b93;background:#fdf3f2}
+.opt-pill.miss{border-color:#e0b552;background:#fdf8e9}
+.fb{margin-top:9px;font-size:13px;border-radius:9px;padding:8px 12px;display:none}
+.fb.show{display:block}
+.fb.ok{background:#eef8f1;color:#2c6b45;border:1px solid #cfe7d7}
+.fb.bad{background:#fdf3f2;color:#8f3d33;border:1px solid #f0d6d1}
+.fb.info{background:#f3f7fc;color:#2f5578;border:1px solid #dbe6f2}
+.fb b{font-weight:700}
+.badge{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:1px 6px;margin-right:4px}
+.b-P{background:#fbe9e7;color:#a3463a}
+.b-S{background:#e6f3ea;color:#2c6b45}
+.b-A{background:#e7eff8;color:#2f5578}
+
+/* ---------- 分类 ---------- */
+.buckets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.bucket{border:1.5px dashed #c6d8cb;border-radius:12px;background:var(--soft2);padding:12px;min-height:150px;transition:all .15s}
+.bucket.over{border-color:var(--green2);background:#eaf5ec;box-shadow:inset 0 0 0 2px #cfe7d7}
+.bucket h4{font-size:14px;display:flex;align-items:center;gap:6px;margin-bottom:2px}
+.bucket .hint{font-size:11.5px;color:var(--muted);margin-bottom:9px}
+.bucket .drop{display:flex;flex-direction:column;gap:6px;min-height:70px}
+.chunkchip{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:13px;color:#2b3d31;box-shadow:0 1px 1px rgba(0,0,0,.03);transition:all .12s}
+.chunkchip:hover{border-color:#a9c8b2;transform:translateY(-1px)}
+.chunkchip.sel{border-color:var(--green);box-shadow:0 0 0 2px #cfe7d7;background:var(--soft)}
+.chunkchip.ok{border-color:#8ec6a4;background:#f1faf3}
+.chunkchip.bad{border-color:#d99b93;background:#fdf3f2}
+.chunkchip.drag{opacity:.45}
+.pool{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px;display:flex;flex-wrap:wrap;gap:8px;min-height:70px}
+.pool-title{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+
+/* ---------- 模块 7 开放产出 ---------- */
+.t7bank{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.t7col{border:1px solid var(--line);border-radius:12px;background:#fff;padding:11px}
+.t7col .chunkchip{display:block;width:100%;text-align:left;margin:0 0 7px;line-height:1.45}
+.t7col .chunkchip small{display:block;font-weight:400;color:var(--muted);font-size:11.5px;margin-top:2px}
+.t7col .chunkchip:hover small{color:#4a6a55}
+.t7cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.t7cmp .box{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfdfb;font-size:13.5px;line-height:1.8}
+.newtag{display:inline-block;margin-left:6px;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.04em;color:#2f6b4a;background:#e6f3ea;border-radius:4px;padding:0 4px;vertical-align:1px}
+#m7-target{display:inline-block;margin-left:8px;border-bottom:1px dashed #c6d8cb}
+#m7 textarea{min-height:76px;width:100%}
+@media (max-width:860px){.t7bank{grid-template-columns:1fr}.t7cmp{grid-template-columns:1fr}}
+
+/* ---------- 连线/配对 ---------- */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px}
+.mitem{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 11px;font-size:13.5px;text-align:left;margin-bottom:8px;width:100%;display:flex;gap:8px;align-items:center}
+.mitem:hover{border-color:#a9c8b2}
+.mitem.sel{border-color:var(--green);background:var(--soft);box-shadow:0 0 0 2px #cfe7d7}
+.mitem.paired{border-color:#8ec6a4;background:#f5fbf6;color:#3c6b4f}
+.mitem.bad{border-color:#d99b93;background:#fdf3f2}
+.mitem .lk{font-size:11px;font-weight:700;color:#fff;background:#b9cbbf;border-radius:5px;padding:0 6px}
+
+/* ---------- 填空 ---------- */
+.passage{font-size:15px;line-height:1.95;color:#243029;letter-spacing:.1px}
+.passage p{margin:0 0 12px}
+.bl{border:none;border-bottom:1.6px dashed #9dc0a9;background:transparent;min-width:96px;padding:0 6px 1px;font-size:14.5px;color:var(--green);font-weight:600;display:inline-block;text-align:center;vertical-align:baseline;transition:all .12s;cursor:pointer}
+.bl:hover{background:#f0f8f2;border-radius:4px}
+.bl.active{border-bottom-color:var(--green);background:#e6f3ea;box-shadow:0 3px 0 -1px #b7d3bf}
+.bl.ok{color:#2c6b45;border-bottom-color:#58a878;background:#eef8f1}
+.bl.bad{color:var(--red);border-bottom-color:#d99b93;background:#fdf3f2}
+.bl.empty{color:#b3c2b7}
+.bl.empty{background:#f5faf6;border:1px dashed #bcd4c3;border-radius:6px;color:#b3c2b7;min-height:22px}
+.bl.empty:hover{background:#eaf5ec;border-color:#8ec6a4}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.bankchip{border:1px solid #cfe0d4;background:#fff;border-radius:8px;padding:6px 11px;font-size:13px;color:#2b3d31}
+.bankchip:hover{border-color:var(--green2);background:var(--soft2)}
+.bankchip.used{opacity:.35;text-decoration:line-through;pointer-events:none}
+.hot{border-bottom:2px solid #a8cbb5;background:#f0f8f2;border-radius:3px;padding:0 2px;cursor:pointer;transition:all .15s}
+.hot:hover{background:#dcefe2}
+.hot.found{background:#cfe7d7;border-bottom-color:#3f8a5f}
+.foundlist{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.fcol{border:1px solid var(--line);border-radius:11px;padding:10px;background:var(--soft2);min-height:90px}
+.fcol h5{margin:0 0 7px;font-size:12.5px;color:var(--muted);font-weight:700}
+.fcol .fc{display:block;font-size:12.5px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:5px 8px;margin-bottom:5px;line-height:1.45}
+
+/* ---------- 句型 ---------- */
+.pattern{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px;background:#fff}
+.pattern .ptitle{font-size:15.5px;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.pattern .ptag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:5px;margin-right:3px}
+.pex{background:var(--soft2);border-left:3px solid #b7d3bf;padding:9px 13px;border-radius:0 8px 8px 0;font-size:14px;margin:8px 0;color:#2b3d31}
+.pstruct{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;background:#eef4ef;color:#2c5940;padding:7px 11px;border-radius:8px;display:inline-block;margin:4px 0}
+.pfunc{font-size:13px;color:var(--muted);margin:6px 0}
+.breakdown{font-size:13px;color:#41544a;margin:8px 0 0}
+.breakdown li{margin-bottom:3px}
+.ansline{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:flex-start}
+.ansline textarea{flex:1 1 320px;min-height:52px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;resize:vertical;line-height:1.6;background:#fff}
+.ansline textarea:focus{outline:none;border-color:#8ec6a4;box-shadow:0 0 0 3px #e8f4ec}
+.hints{font-size:12.5px;color:#5a6d60;margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+.hints .h{border:1px dashed #c6d8cb;border-radius:6px;padding:1px 7px;background:#fafdfa}
+.crit{list-style:none;padding:0;margin:6px 0 0;font-size:13px}
+.crit li{display:flex;gap:7px;align-items:flex-start;margin-bottom:2px}
+.crit .ic{font-weight:700;flex:0 0 14px}
+.crit .pass{color:#2c6b45}
+.crit .fail{color:var(--red)}
+
+/* ---------- 写作 ---------- */
+textarea.essay{width:100%;min-height:300px;border:1px solid var(--line);border-radius:11px;padding:14px 16px;line-height:2;font-size:14.5px;resize:vertical;background:#fff}
+textarea.essay:focus{outline:none;border-color:#8ec6a4;box-shadow:0 0 0 3px #e8f4ec}
+.wc{font-size:12.5px;color:var(--muted)}
+.wc b{color:var(--green);font-size:14px}
+.checklist{list-style:none;padding:0;margin:0}
+.checklist li{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.checklist li:last-child{border-bottom:none}
+.checklist input{margin-top:4px;accent-color:#3f8a5f;width:16px;height:16px}
+.model{font-size:14px;line-height:2.05;background:var(--soft2);border:1px solid var(--line);border-radius:11px;padding:16px 18px}
+.model p{margin:0 0 10px}
+.hl-P{border-bottom:2px solid #e2a49b;background:#fdf0ee}
+.hl-S{border-bottom:2px solid #8ec6a4;background:#eef8f1}
+.hl-A{border-bottom:2px solid #a9c2de;background:#eef4fb}
+.hl-G{border-bottom:2px solid #d9c07a;background:#fdf8e9;font-weight:600}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:#4a5c50;margin-bottom:10px}
+.legend i{display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:4px;vertical-align:middle}
+
+/* ---------- 报告 ---------- */
+table.rep{width:100%;border-collapse:collapse;font-size:13.5px}
+table.rep th,table.rep td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+table.rep th{font-size:12px;color:var(--muted);font-weight:700;background:var(--soft2);white-space:nowrap}
+table.rep td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--soft2);border:1px solid var(--line);border-radius:11px;padding:12px 14px}
+.stat .k{font-size:12px;color:var(--muted);font-weight:600}
+.stat .v{font-size:22px;font-weight:700;color:var(--green);letter-spacing:-.5px}
+.stat .v small{font-size:12px;color:var(--muted);font-weight:600}
+.lvl{display:inline-block;font-size:11.5px;font-weight:700;border-radius:5px;padding:1px 7px}
+.l0{background:#eef0ee;color:#7b8a80}.l1{background:#e9eff8;color:#3a5f8a}.l2{background:#e7f4ec;color:#2c6b45}
+.l3{background:#dfeee4;color:#255a3b}.l4{background:#2f6b4a;color:#fff}
+.empty-note{color:var(--muted);font-size:13px;padding:10px 0}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);background:#22392c;color:#fff;padding:10px 18px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;transition:all .25s;z-index:99;box-shadow:0 8px 26px rgba(0,0,0,.18);max-width:80vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes flashpulse{0%{box-shadow:0 0 0 0 rgba(179,69,58,.35)}70%{box-shadow:0 0 0 9px rgba(179,69,58,0)}100%{box-shadow:0 0 0 0 rgba(179,69,58,0)}}
+.flash{animation:flashpulse 1.1s ease 2;border-radius:10px}
+
+.footer{max-width:1080px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:12px;text-align:center}
+
+@media (max-width:860px){
+  .buckets{grid-template-columns:1fr}
+  .foundlist{grid-template-columns:1fr}
+  .match{grid-template-columns:1fr;gap:0}
+  .wrap{padding:18px 14px 60px}
+  .brand h1{font-size:14px}
+  .bar{width:88px}
+  .mod-head h2{font-size:20px}
+  .navchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+}
+@media print{
+  .topbar,.footer,.toast,.no-print{display:none!important}
+  .mod{display:none}
+  .mod.active{display:block}
+  .card{break-inside:avoid;box-shadow:none}
+  body{background:#fff}
+}
+</style>
+
+<style id="pf-style">
+  .pf-bar{box-sizing:border-box;height:46px;display:flex;align-items:center;gap:14px;padding:0 22px;background:#fbfaf6;border-bottom:1px solid #dce4da;color:#1b2923;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;line-height:1.4;letter-spacing:.01em;position:relative;z-index:2147483000;text-align:left}
+  .pf-bar *{box-sizing:border-box}
+  .pf-bar a{text-decoration:none;color:inherit}
+  .pf-home{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;color:#1e5744!important;font-weight:600;white-space:nowrap}
+  .pf-home:hover{color:#12382c!important}
+  .pf-arrow{font-family:"Noto Serif SC",serif;font-size:15px;line-height:1}
+  .pf-sep{color:#b4c1b6;flex:0 0 auto}
+  .pf-crumb{min-width:0;display:flex;align-items:center;gap:7px;color:#6b7b71;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pf-now{color:#26382f;font-weight:500;overflow:hidden;text-overflow:ellipsis}
+  .pf-links{margin-left:auto;display:flex;align-items:center;gap:16px;flex:0 0 auto;font-size:12px}
+  .pf-links a{color:#2e705a;border-bottom:1px solid transparent;padding-bottom:2px;white-space:nowrap}
+  .pf-links a:hover{border-color:#2e705a}
+  .pf-step{display:inline-flex;align-items:center;gap:4px;background:#eef4ef;border:1px solid #d6e2d7;border-radius:2px;padding:4px 9px!important;color:#1e5744!important}
+  .pf-step:hover{background:#e3eee5}
+  .pf-float{position:fixed;left:16px;bottom:16px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;background:#1e5744;color:#fff!important;text-decoration:none;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;line-height:1;letter-spacing:.04em;padding:9px 12px;border-radius:999px;box-shadow:0 8px 22px rgba(17,48,36,.24);transition:background .2s ease,transform .2s ease}
+  .pf-float:hover{background:#163f31;transform:translateY(-1px)}
+  .pf-float span{font-family:"Noto Serif SC",serif;font-size:14px;line-height:1}
+  
+  @media(max-width:760px){
+    .pf-bar{height:44px;padding:0 14px;gap:10px;font-size:12px}
+    
+    .pf-sep,.pf-crumb .pf-section{display:none}
+    .pf-links{gap:8px;font-size:11px}
+    .pf-links .pf-topic{display:none}
+    .pf-float{left:10px;bottom:10px;padding:8px 10px;font-size:11px}
+  }
+  @media print{
+    .pf-bar,.pf-float{display:none!important}
+    
+  }
+</style>
+</head>
+<body>
+<div class="pf-bar" role="navigation" aria-label="作品集导航"><a class="pf-home" href="../index.html"><span class="pf-arrow" aria-hidden="true">←</span><span>作品集</span></a><span class="pf-sep" aria-hidden="true">/</span><span class="pf-crumb"><span class="pf-section">02 · 词汇教学</span><span class="pf-now">Low-carbon Campus · 从词块到写作</span></span><span class="pf-links"><a class="pf-topic" href="../reading/index.html">阅读</a><a class="pf-topic" href="../vocabulary/index.html">词汇</a><a class="pf-topic" href="../grammar/index.html">非谓语</a></span></div>
+<a class="pf-float" href="../index.html" aria-label="返回作品集首页"><span aria-hidden="true">↖</span>作品集</a>
+
+<header class="topbar">
+  <div class="tb-row">
+    <div class="brand">
+      <div class="logo">LC</div>
+      <div>
+        <h1>Low-carbon Campus: Vocabulary to Writing</h1>
+        <p class="brand-sub">Learn chunks in context. Think through language. Write with confidence.</p>
+      </div>
+    </div>
+    <div class="tb-actions">
+      <div class="modeswitch" id="modeswitch">
+        <button data-mode="student" class="active">学生模式</button>
+        <button data-mode="teacher">教师模式</button>
+      </div>
+      <span class="saved-tip" id="saved-tip"></span>
+      <button class="ghost" id="btn-print">打印当前页</button>
+      <button class="ghost danger" id="btn-clear">清除记录</button>
+    </div>
+  </div>
+  <div class="tb-row second">
+    <div class="progress"><div class="bar"><i id="progress-fill"></i></div><span id="progress-text">0 / 9</span></div>
+    <nav class="navchips" id="navchips"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="mod" id="mod-m1" data-mod="m1">
+    <div class="mod-head">
+      <span class="mod-no">Module 1</span>
+      <h2>The Task: What will you write?</h2>
+      <p class="mod-sub">2024 Tianjin · A speech on a low-carbon campus</p>
+    </div>
+    <div class="tnote">不要让学生现在就写作文。只回答三个中文问题，明确今天的最终产出是一篇演讲稿，而不是背单词。</div>
+    <div id="m1" class="mount"></div>
+  </section>
+
+  <section class="mod" id="mod-m2" data-mod="m2">
+    <div class="mod-head">
+      <span class="mod-no">Module 2</span>
+      <h2>Word to Chunk: Learn chunks, not words</h2>
+      <p class="mod-sub">Don't just learn words. Learn chunks.</p>
+    </div>
+    <div class="tnote">先点开卡片看词块（不计分），再进入两轮回忆。学生说不出英文时，允许回到卡片区看一眼，但要求合上后再答。</div>
+    <div id="m2" class="mount"></div>
+  </section>
+
+  <section class="mod" id="mod-m3" data-mod="m3">
+    <div class="mod-head">
+      <span class="mod-no">Module 3</span>
+      <h2>Chunk Classification: What do I want to express?</h2>
+      <p class="mod-sub">Problem / Solution / Appeal — from words to functions</p>
+    </div>
+    <div class="tnote">分类只在建立初步的功能假设，不是绝对真理。提醒学生：同一个词块在不同语境里功能可能变化，真正的判断要靠后面的语篇。</div>
+    <div id="m3" class="mount"></div>
+  </section>
+
+  <section class="mod" id="mod-m4" data-mod="m4">
+    <div class="mod-head">
+      <span class="mod-no">Module 4</span>
+      <h2>Problem–Solution: A solution must answer a problem</h2>
+      <p class="mod-sub">A good solution should solve a real problem.</p>
+    </div>
+    <div class="tnote">配对完成后一定追问：为什么“食物浪费 → 关灯”不行？引导学生说出“措施要针对同一个问题”。</div>
+    <div id="m4" class="mount"></div>
+  </section>
+
+  <section class="mod" id="mod-m5" data-mod="m5">
+    <div class="mod-head">
+      <span class="mod-no">Module 5</span>
+      <h2>Context Cloze: Check it in a text</h2>
+      <p class="mod-sub">Low-Carbon Living Starts with Us</p>
+    </div>
+    <div class="tnote">先填空，再逐段理解，最后才归纳结构。不要在阅读前就告诉学生“这篇文章是 PSA 结构”。</div>
+    <div id="m5" class="mount"></div>
+  </section>
+
+  <section class="mod" id="mod-m6" data-mod="m6">
+    <div class="mod-head">
+      <span class="mod-no">Module 6</span>
+      <h2>Sentence Patterns: Form serves function</h2>
+      <p class="mod-sub">with structure · By doing · Only when inversion</p>
+    </div>
+    <div class="tnote">每个句型只做两个仿写：第一个带讲解，第二个独立完成。不要额外加题，避免机械刷题。判题看结构，不只看关键词。</div>
+    <div id="m6" class="mount"></div>
+  </section>
+
+  <section class="mod" id="mod-m7" data-mod="m7">
+    <div class="mod-head">
+      <span class="mod-no">Module 7</span>
+      <h2>Guided Transfer: Say it your way</h2>
+      <p class="mod-sub">Your campus, your scene, your voice.</p>
+    </div>
+    <div class="tnote">这一关不是第 6 关的重复：词块菜单里加了新词块，句子没有唯一答案，只给场景任务和“别人怎么写”作参照。结构自检只提示“还能补什么”，不打对错；最后连成段落，由你或学生自己判断好不好。</div>
+    <div id="m7" class="mount"></div>
+  </section>
+
+  <section class="mod" id="mod-m8" data-mod="m8">
+    <div class="mod-head">
+      <span class="mod-no">Module 8</span>
+      <h2>Independent Writing: Your turn</h2>
+      <p class="mod-sub">Write the 2024 Tianjin speech.</p>
+    </div>
+    <div class="tnote">此时撤除所有词块与句型提示，只留中文规划卡。学生写完后先自查清单，再对照范文标注，不要要求全文背诵。</div>
+    <div id="m8" class="mount"></div>
+  </section>
+
+  <section class="mod" id="mod-m9" data-mod="m9">
+    <div class="mod-head">
+      <span class="mod-no">Module 9</span>
+      <h2>Learning Report</h2>
+      <p class="mod-sub">What the data can and cannot tell you.</p>
+    </div>
+    <div class="tnote">报告只记录本页的作答。判断掌握要看学生能否在新的、没有提示的情境里主动调用词块。</div>
+    <div id="m9" class="mount"></div>
+  </section>
+
+</main>
+
+<footer class="footer">Low-carbon Campus Vocabulary &amp; Writing Workshop · 单文件离线版，数据保存在本机浏览器</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   DATA · 全部教学内容预置在本地，不依赖任何外部接口
+   ========================================================= */
+
+const NAV = [
+  {id:'m1', label:'The Task'},
+  {id:'m2', label:'Word to Chunk'},
+  {id:'m3', label:'Chunk Classification'},
+  {id:'m4', label:'Problem–Solution'},
+  {id:'m5', label:'Context Cloze'},
+  {id:'m6', label:'Sentence Patterns'},
+  {id:'m7', label:'Guided Transfer'},
+  {id:'m8', label:'Independent Writing'},
+  {id:'m9', label:'Learning Report'}
+];
+
+const EXAM = {
+  tag: '2024 · Tianjin · Writing task',
+  prompt: 'Suppose you are Li Jin, a student of Chenguang Middle School. Your school is going to hold an English speech contest on the theme “Low-carbon Campus, Starting with Me”. You want to sign up. Write a speech based on the following points:',
+  points: [
+    '1. Point out the phenomena on campus that do not agree with the low-carbon idea;',
+    '2. Suggest starting with the small things around us;',
+    '3. Call on everyone to take action.'
+  ],
+  note: 'Reference word: low-carbon campus. The beginning and the end have been given and are not counted in the total. No less than 100 words.',
+  mission: 'Today’s mission: learn how to describe problems, suggest solutions and make an appeal.'
+};
+
+/* ---------- Module 1：三个英文问题（多选） ---------- */
+const M1_QUESTIONS = [
+  {
+    id:'q1',
+    q:'Which of these are wasteful habits on campus?',
+    sub:'Choose all that apply.',
+    opts:[
+      {t:'Lights and air conditioners are left on in an empty classroom.', ok:true},
+      {t:'Computers and projectors are left on standby all day.', ok:true},
+      {t:'A lot of food is thrown away in the canteen.', ok:true},
+      {t:'Students have a PE lesson on the playground.', ok:false}
+    ],
+    why:'A, B and C all describe resources being wasted — good material for the “problem” part. A PE lesson has nothing to do with a low-carbon campus.'
+  },
+  {
+    id:'q2',
+    q:'Which of these count as “small things around us”?',
+    sub:'Choose all that apply.',
+    opts:[
+      {t:'Turning off lights and air conditioners when you leave.', ok:true},
+      {t:'Printing on both sides and using the back of every page.', ok:true},
+      {t:'Bringing your own bottle and using fewer disposable items.', ok:true},
+      {t:'Asking the school to move all lessons online.', ok:false}
+    ],
+    why:'A, B and C are small, checkable actions students can really do. Moving all lessons online is not a small thing, and it does not solve the problem.'
+  },
+  {
+    id:'q3',
+    q:'How should you call on others to act?',
+    sub:'Choose all that apply.',
+    opts:[
+      {t:'Point out everyone’s responsibility and encourage a start today.', ok:true},
+      {t:'Explain that “one person’s effort is too small” is a false belief.', ok:true},
+      {t:'Stress that real change comes only when everyone acts together.', ok:true},
+      {t:'Criticise students for being careless and warn them to behave.', ok:false}
+    ],
+    why:'An appeal works through encouragement plus a clear sense of responsibility. Criticism and warnings make listeners resist, and they do not fit the purpose of a speech.'
+  }
+];
+
+/* ---------- Module 2：14 个核心词 ---------- */
+const VOCAB = [
+  {id:'urge', w:'urge', cn:'敦促；呼吁', chunk:'urge sb. to do sth.', chunkCn:'敦促某人做某事',
+   ex:'I urge you to start with one small change today.'},
+  {id:'false', w:'false', cn:'错误的', chunk:'false belief', chunkCn:'错误的观念',
+   ex:'Let’s abandon the false belief that one person’s actions are too small to matter.'},
+  {id:'standby', w:'stand-by', cn:'待机（状态）', chunk:'devices left on standby', chunkCn:'处于待机状态的设备',
+   ex:'Some people leave electronic devices left on standby all day.'},
+  {id:'sustainable', w:'sustainable', cn:'可持续的', chunk:'sustainable lifestyle', chunkCn:'可持续的生活方式',
+   ex:'A sustainable lifestyle is about making better use of what we have.'},
+  {id:'renewable', w:'renewable', cn:'可再生的', chunk:'renewable energy', chunkCn:'可再生能源',
+   ex:'Where possible, we can choose electricity generated from renewable energy.'},
+  {id:'reusable', w:'reusable', cn:'可重复使用的', chunk:'reusable items', chunkCn:'可重复使用的物品',
+   ex:'Reusable bags and bottles can replace disposable ones.'},
+  {id:'disposable', w:'disposable', cn:'一次性的', chunk:'disposable items', chunkCn:'一次性用品',
+   ex:'Disposable items are used for a few minutes and then thrown away.'},
+  {id:'leave', w:'leave', cn:'使处于（某状态）', chunk:'leave the lights on', chunkCn:'让灯一直开着',
+   ex:'Some students leave the lights on when they leave the classroom.'},
+  {id:'waste', w:'waste', cn:'浪费', chunk:'waste electricity', chunkCn:'浪费电',
+   ex:'Leaving devices on standby wastes electricity.'},
+  {id:'switch', w:'switch', cn:'（开关）切换', chunk:'switch off unnecessary lights', chunkCn:'关掉不必要的灯',
+   ex:'By switching off unnecessary lights, we can save energy.'},
+  {id:'unplug', w:'unplug', cn:'拔掉（插头）', chunk:'unplug unused chargers', chunkCn:'拔掉不用的充电器',
+   ex:'Unplug unused chargers after your devices are fully charged.'},
+  {id:'leftover', w:'leftover', cn:'剩饭；剩余物', chunk:'make good use of leftovers', chunkCn:'合理利用剩饭剩菜',
+   ex:'Planning our meals carefully and making good use of leftovers can reduce food waste.'},
+  {id:'emission', w:'emission', cn:'排放（物）', chunk:'increase carbon emissions', chunkCn:'增加碳排放',
+   ex:'Such habits waste resources and increase carbon emissions.'},
+  {id:'responsibility', w:'responsibility', cn:'责任', chunk:'take responsibility for the environment', chunkCn:'对环境承担责任',
+   ex:'Only when each of us takes responsibility for the environment can we make a difference.'}
+];
+
+/* 中文 → 英文词块 */
+const RECALL = [
+  {id:'r1', cn:'处于待机状态的设备', a:'devices left on standby',
+   opts:['devices left on standby','devices left on the desk','devices turned off completely','devices used for a few minutes']},
+  {id:'r2', cn:'一次性用品', a:'disposable items',
+   opts:['disposable items','reusable items','unnecessary items','second-hand items']},
+  {id:'r3', cn:'可重复使用的物品', a:'reusable items',
+   opts:['reusable items','renewable items','recycled energy','disposable bags']},
+  {id:'r4', cn:'拔掉不用的充电器', a:'unplug unused chargers',
+   opts:['unplug unused chargers','switch off unused chargers','unplug all the computers','charge unused devices']},
+  {id:'r5', cn:'合理利用剩饭剩菜', a:'make good use of leftovers',
+   opts:['make good use of leftovers','throw away leftovers','cook more food for leftovers','use disposable plates']},
+  {id:'r6', cn:'关掉不必要的灯', a:'switch off unnecessary lights',
+   opts:['switch off unnecessary lights','turn on unnecessary lights','switch off all the lights in the building','leave unnecessary lights on']},
+  {id:'r7', cn:'可持续的生活方式', a:'sustainable lifestyle',
+   opts:['sustainable lifestyle','renewable lifestyle','reusable lifestyle','sustainable development']},
+  {id:'r8', cn:'敦促某人做某事', a:'urge sb. to do sth.',
+   opts:['urge sb. to do sth.','encourage sb. doing sth.','make sb. to do sth.','urge sb. doing sth.']}
+];
+
+/* 单词 → 词块 */
+const WORDCHUNK = [
+  {id:'w1', w:'leave', a:'leave the lights on', opts:['leave the lights on','leave the classroom early','leave the lights off']},
+  {id:'w2', w:'waste', a:'waste electricity', opts:['waste electricity','waste time to study','waste of the energy']},
+  {id:'w3', w:'emission', a:'increase carbon emissions', opts:['increase carbon emissions','increase carbon dioxide','reduce the emissions of water']},
+  {id:'w4', w:'responsibility', a:'take responsibility for the environment', opts:['take responsibility for the environment','take responsibility of the environment','make responsibility for the environment']},
+  {id:'w5', w:'renewable', a:'renewable energy', opts:['renewable energy','renewable lifestyle','reusable energy']},
+  {id:'w6', w:'false', a:'false belief', opts:['false belief','false habit','false action']}
+];
+
+/* ---------- Module 3：分类 ---------- */
+const CATS = {
+  P:{key:'P', name:'Problem', cn:'哪里存在问题？', color:'#a3463a'},
+  S:{key:'S', name:'Solution', cn:'我们可以做什么？', color:'#2c6b45'},
+  A:{key:'A', name:'Appeal', cn:'怎样号召大家行动？', color:'#2f5578'}
+};
+
+const CHUNKS = [
+  {id:'c1', t:'leave the lights on', cat:'P',
+   why:'它描述“灯一直开着”这个已经发生的不良现象，属于 Problem。它没有提出任何解决办法，也没有要求别人行动。'},
+  {id:'c2', t:'switch off unnecessary lights', cat:'S',
+   why:'这是一个具体、可执行的行动，用来解决“灯一直开着”，属于 Solution。它没有描述现象，也不是在号召。'},
+  {id:'c3', t:'urge sb. to do sth.', cat:'A',
+   why:'urge 是“敦促某人做某事”，作用在读者身上，属于 Appeal。它本身不是现象，也不是具体措施。'},
+  {id:'c4', t:'devices left on standby', cat:'P',
+   why:'它描述设备“处于待机状态”这一事实，属于 Problem。注意 left on standby 是过去分词短语，补充说明状态。'},
+  {id:'c5', t:'unplug unused chargers', cat:'S',
+   why:'“拔掉不用的充电器”是一个动作，属于 Solution。它对应的问题正是“设备一直插着电”。'},
+  {id:'c6', t:'abandon the false belief', cat:'A',
+   why:'“抛弃错误观念”是在改变读者的想法，为行动扫清心理障碍，属于 Appeal。'},
+  {id:'c7', t:'disposable items', cat:'P',
+   why:'它只是一个名词短语，指“一次性用品”；放进句子里描述“大量使用一次性用品”，才成为 Problem。'},
+  {id:'c8', t:'make good use of leftovers', cat:'S',
+   why:'“合理利用剩饭剩菜”是解决食物浪费的具体做法，属于 Solution。'},
+  {id:'c9', t:'start with one small change', cat:'A',
+   why:'它是在鼓励读者“从一个小改变开始”，落点在推动行动，属于 Appeal。'},
+  {id:'c10', t:'food is thrown away', cat:'P',
+   why:'被动语态描述“食物被扔掉”的现状，属于 Problem。'},
+  {id:'c11', t:'replace disposable items with reusable ones', cat:'S',
+   why:'“用可重复使用的物品替换一次性用品”是可执行的替代方案，属于 Solution。'},
+  {id:'c12', t:'encourage others to act', cat:'A',
+   why:'“鼓励他人行动”直接面向读者和身边的人，属于 Appeal。'},
+  {id:'c13', t:'waste electricity', cat:'P',
+   why:'“浪费电”是正在发生的问题。它只是现象，没有说明怎么解决。'},
+  {id:'c14', t:'choose renewable energy', cat:'S',
+   why:'“选择可再生能源”是一个具体选择，属于 Solution。'}
+];
+
+const CLS_FILL = [
+  {id:'f1', q:'When I describe a problem, I can talk about ______.', cn:'描述问题时，我谈的是……',
+   opts:['浪费、污染和不良习惯','具体的行动及其效果','承担责任、改变习惯'], a:0,
+   why:'Problem 描述的是“已经发生的不良现象”，所以是浪费、污染、不良习惯。'},
+  {id:'f2', q:'When I suggest a solution, I should explain ______.', cn:'提出措施时，我要说明……',
+   opts:['具体的行动及其效果','人们的责任和态度','过去的经历和感受'], a:0,
+   why:'Solution 要说清“做什么 + 有什么用”，行动和效果要对应。'},
+  {id:'f3', q:'When I make an appeal, I should encourage people to ______.', cn:'发出号召时，我要鼓励人们……',
+   opts:['承担责任、改变习惯、采取行动','分析问题的历史原因','背诵环保口号'], a:0,
+   why:'Appeal 的落点是让读者愿意行动，所以是承担责任、改变习惯、采取行动。'}
+];
+
+/* ---------- Module 4：问题—措施配对 ---------- */
+const MATCH = {
+  left:[
+    {id:'A', t:'leave the lights on'},
+    {id:'B', t:'devices left on standby'},
+    {id:'C', t:'food is thrown away'},
+    {id:'D', t:'disposable items are widely used'}
+  ],
+  right:[
+    {id:'1', t:'make good use of leftovers'},
+    {id:'2', t:'unplug unused chargers'},
+    {id:'3', t:'replace them with reusable items'},
+    {id:'4', t:'switch off unnecessary lights'}
+  ],
+  answer:{A:'4', B:'2', C:'1', D:'3'},
+  why:{
+    A:'灯一直开着 → 随手关灯（switch off unnecessary lights）。',
+    B:'设备待机 → 拔掉不用的充电器（unplug unused chargers）。',
+    C:'食物被倒掉 → 合理利用剩饭剩菜（make good use of leftovers）。',
+    D:'一次性用品泛滥 → 用可重复使用的物品替换（replace them with reusable items）。'
+  }
+};
+
+const COUNTER = {
+  q:'Problem: Food waste.　Solution: Switch off classroom lights.',
+  opts:[{t:'合理，都是环保行动', ok:false},{t:'不合理，措施没有回应问题', ok:true}],
+  why:'关灯确实能省电，但它解决不了“食物浪费”。A good solution should respond to the specific problem. 措施必须回应同一个问题。'
+};
+
+/* ---------- Module 5：语篇 ---------- */
+const CLOZE_PARAS = [
+  'Look around our homes, and you will find that many of our daily habits are far from sustainable. Some people leave their homes with the lights still on and electronic devices {{b1}}. Food is often thrown away, and {{b2}} are used for just a few minutes before ending up in the bin.',
+  'These habits may seem harmless, but producing the things we waste and generating the electricity we use often involve burning fossil fuels. This releases more carbon dioxide into the atmosphere and strengthens the greenhouse effect. Why, then, do we continue to waste so much?',
+  'The good news is that we can {{b3}} without making major changes to our lives. By {{b4}} unnecessary lights and {{b5}} unused chargers, we can reduce the waste of electricity. Besides, planning our meals carefully and {{b6}} can help reduce food waste. We can also replace disposable items with {{b7}}. Where possible, we can choose electricity generated from {{b8}}.',
+  'A sustainable lifestyle is not about giving up the things we need, but about making better use of them.',
+  'Dear friends, let’s abandon the {{b9}} that one person’s actions are too small to matter. I {{b10}} you to start with one small change today and encourage your family to do the same. Only when each of us turns these small actions into daily habits can we build a truly low-carbon future.'
+];
+
+const CLOZE_BLANKS = [
+  {id:'b1', a:'left on standby', cn:'处于待机状态', clue:'devices 后面用过去分词短语补充说明“被留在待机状态”，注意是 left 不是 leaving。'},
+  {id:'b2', a:'disposable items', cn:'一次性用品', clue:'后面说“用几分钟就进了垃圾桶”，指的是用完即弃的东西。'},
+  {id:'b3', a:'make a difference', cn:'带来改变；起作用', clue:'“好消息是，我们不必大改生活也能……”，这里需要一个表示“产生影响”的词块。'},
+  {id:'b4', a:'switching off', cn:'关掉（灯）', clue:'By 后面接动名词，而且要和后面的 unplugging 并列，所以用 -ing 形式。'},
+  {id:'b5', a:'unplugging', cn:'拔掉（插头）', clue:'与 switching off 并列，同样要用 -ing 形式。'},
+  {id:'b6', a:'making good use of leftovers', cn:'合理利用剩饭剩菜', clue:'and 前面是 planning our meals carefully，后面也要接 -ing 形式。'},
+  {id:'b7', a:'reusable bags and bottles', cn:'可重复使用的袋子和瓶子', clue:'与前文的 disposable items 形成对比：replace A with B。'},
+  {id:'b8', a:'renewable energy sources', cn:'可再生能源', clue:'generated from ... 说明电从哪里来。'},
+  {id:'b9', a:'false belief', cn:'错误的观念', clue:'后面的 that 从句是一个“想法”，所以这里要填“观念”。'},
+  {id:'b10', a:'urge', cn:'敦促；呼吁', clue:'I ___ you to start... 是“敦促某人做某事”的固定搭配。'}
+];
+
+const SUBQ = [
+  {id:'s1', q:'第 1 段主要写什么？', opts:['环保问题（浪费现象）','解决办法','行动倡议'], a:0,
+   why:'第 1 段列举了灯一直开着、设备待机、食物被倒掉、一次性用品，全部是现象。'},
+  {id:'s2', q:'中间部分（第 2—4 段）主要写什么？', opts:['个人感受','环保措施','活动介绍'], a:1,
+   why:'第 3 段集中给出措施：关灯、拔插头、合理利用剩饭、换可重复使用的物品、选择可再生能源。'},
+  {id:'s3', q:'最后一段主要写什么？', opts:['行动倡议','问题分析','环保知识介绍'], a:0,
+   why:'最后一段出现 abandon the false belief、I urge you、Only when...，是在号召读者行动。'}
+];
+
+const HOT_PASSAGE = [
+  'Look around our homes, and you will find that many of our daily habits are far from sustainable. Some people leave their homes with the lights still on and electronic devices <span class="hot" data-act="m5-hot" data-k="h1">left on standby</span>. Food is often thrown away, and <span class="hot" data-act="m5-hot" data-k="h2">disposable items</span> are used for just a few minutes before ending up in the bin.',
+  'These habits may seem harmless, but producing the things we waste and generating the electricity we use often involve burning fossil fuels. This releases more carbon dioxide into the atmosphere and strengthens the greenhouse effect. Why, then, do we continue to waste so much?',
+  'The good news is that we can make a difference without making major changes to our lives. By <span class="hot" data-act="m5-hot" data-k="h3">switching off unnecessary lights</span> and <span class="hot" data-act="m5-hot" data-k="h4">unplugging unused chargers</span>, we can reduce the waste of electricity. Besides, planning our meals carefully and making good use of leftovers can help reduce food waste. We can also replace disposable items with reusable bags and bottles. Where possible, we can choose electricity generated from <span class="hot" data-act="m5-hot" data-k="h5">renewable energy sources</span>.',
+  'A sustainable lifestyle is not about giving up the things we need, but about making better use of them.',
+  'Dear friends, let’s abandon the <span class="hot" data-act="m5-hot" data-k="h6">false belief</span> that one person’s actions are too small to matter. I <span class="hot" data-act="m5-hot" data-k="h7">urge</span> you to start with one small change today and encourage your family to do the same. Only when each of us turns these small actions into daily habits can we build a truly low-carbon future.'
+];
+
+const HOT_ITEMS = {
+  h1:{t:'left on standby', cat:'P', cn:'处于待机状态', note:'描述现象：设备一直待机。'},
+  h2:{t:'disposable items', cat:'P', cn:'一次性用品', note:'描述现象：一次性用品用几分钟就扔。'},
+  h3:{t:'switching off unnecessary lights', cat:'S', cn:'关掉不必要的灯', note:'具体措施，回应“灯一直开着”。'},
+  h4:{t:'unplugging unused chargers', cat:'S', cn:'拔掉不用的充电器', note:'具体措施，回应“设备待机”。'},
+  h5:{t:'renewable energy sources', cat:'S', cn:'可再生能源', note:'具体措施：选择清洁电力来源。'},
+  h6:{t:'false belief', cat:'A', cn:'错误的观念', note:'号召的第一步：先纠正想法。'},
+  h7:{t:'urge', cat:'A', cn:'敦促', note:'直接推动读者行动。'}
+};
+
+const STRUCTURE = [
+  {id:'p1', label:'第 1 段', cat:'P'},
+  {id:'p2', label:'第 2 — 4 段', cat:'S'},
+  {id:'p3', label:'第 5 段', cat:'A'}
+];
+
+/* =========================================================
+   DATA 2 · 句型、迁移、写作
+   ========================================================= */
+
+const PATTERNS = [
+  {
+    id:'with',
+    tag:'Problem', tagClass:'b-P',
+    title:'句型一 · with 复合结构：把问题写得具体',
+    ex:'Some people leave their homes with the lights still on and electronic devices left on standby.',
+    struct:'S + V + with + 名词 + 补足语',
+    func:'To describe problems in a concrete and vivid way.（具体、形象地描述问题）',
+    breakdown:[
+      'with 后面先放名词：the lights / electronic devices；',
+      '再补充它处于什么状态：still on / left on standby；',
+      '所以 with 短语 = 名词 + 状态，用来补充说明“伴随情况”。'
+    ],
+    practices:[
+      {
+        id:'wp1',
+        cn:'一些学生离开教室时，灯还亮着，电脑还处于待机状态。',
+        frame:'Some students leave the classroom with ______ and ______.',
+        hints:['the lights still on','the computers left on standby'],
+        answer:'Some students leave the classroom with the lights still on and the computers left on standby.',
+        note:'with 后面两个名词短语并列：the lights still on + the computers left on standby。',
+        rules:[
+          {label:'用了 with 引出伴随状态', test:s=>/\bwith\b/.test(s), tip:'句子里必须有 with。'},
+          {label:'写出“灯还亮着”', test:s=>/lights?\s+(are\s+)?(still\s+)?on\b/.test(s), tip:'“灯亮着”是 the lights still on，不是 the lights open。'},
+          {label:'写出“电脑处于待机状态”', test:s=>/computers?\s+(are\s+)?(left\s+)?on\s*stand-?by/.test(s), tip:'用 left on standby 表示“被留在待机状态”。'},
+          {label:'with 后没有另起完整句子', test:s=>!/with\s+(the\s+)?lights?\s+(are|is)\b/.test(s), tip:'with 后面是“名词 + 状态”，不能再加 are/is。'},
+          {label:'两个状态用 and 并列', test:s=>/\band\b/.test(s), tip:'两个状态之间要用 and 连接。'}
+        ]
+      },
+      {
+        id:'wp2',
+        cn:'有些教室里的空调一直运行着，窗户却大开着。',
+        frame:'Air conditioners keep running in some classrooms with ______.',
+        hints:['the windows wide open'],
+        answer:'Air conditioners keep running in some classrooms with the windows wide open.',
+        note:'主句已经完整，with 短语只补充“窗户大开”这个伴随状态。',
+        rules:[
+          {label:'用了 with 引出伴随状态', test:s=>/\bwith\b/.test(s), tip:'句尾需要 with 短语。'},
+          {label:'写出“窗户大开着”', test:s=>/windows?\s+(are\s+)?(wide\s+)?open\b/.test(s), tip:'“窗户大开”是 the windows wide open。'},
+          {label:'保留了主句的谓语', test:s=>/keep\s+running|are\s+running|running/.test(s), tip:'不要把主句的 keep running 丢掉。'},
+          {label:'没有把 with 写成 which', test:s=>!/which/.test(s), tip:'这里要的是 with 复合结构，不是定语从句。'}
+        ]
+      }
+    ]
+  },
+  {
+    id:'by',
+    tag:'Solution', tagClass:'b-S',
+    title:'句型二 · By doing A and doing B, we can…：行动 + 效果',
+    ex:'By switching off unnecessary lights and unplugging unused chargers, we can reduce the waste of electricity.',
+    struct:'By doing A and doing B, we can achieve C.',
+    func:'To explain how practical actions can lead to positive results.（说明行动怎样带来效果）',
+    breakdown:[
+      'By 后面接动名词，表示“通过做某事”；',
+      '两个动作用 and 并列，形式必须一致（都是 -ing）；',
+      '主句用 we can + 动词原形，说明结果。'
+    ],
+    practices:[
+      {
+        id:'bp1',
+        cn:'通过双面打印和充分利用笔记本的每一页，我们可以减少纸张浪费。',
+        frame:'By ______ and ______, we can ______.',
+        hints:['printing on both sides','making full use of every page of our notebooks','reduce paper waste'],
+        answer:'By printing on both sides and making full use of every page of our notebooks, we can reduce paper waste.',
+        note:'两个动作都是 -ing；结果是 reduce paper waste，和“纸”直接相关。',
+        rules:[
+          {label:'以 By 开头', test:s=>/^by\s/.test(s), tip:'句子要从 By 开始。'},
+          {label:'第一个动作用 -ing', test:s=>/printing\s+on\s+both\s+sides/.test(s), tip:'print 要变成 printing。'},
+          {label:'第二个动作用 -ing', test:s=>/making\s+(full\s+)?use\s+of\s+every\s+page/.test(s), tip:'make 要变成 making。'},
+          {label:'主句用 we can', test:s=>/we\s+can\b/.test(s), tip:'主句需要 we can + 动词原形。'},
+          {label:'结果与“纸”对应', test:s=>/reduce\s+(the\s+)?(paper\s+waste|waste\s+of\s+paper)/.test(s), tip:'这里的结果应该是减少纸张浪费。'}
+        ]
+      },
+      {
+        id:'bp2',
+        cn:'通过选择较小份量的食物，并在需要时再添一些，我们可以减少学校食堂的食物浪费。',
+        frame:'By ______ and ______, we can ______.',
+        hints:['choosing smaller portions','taking more when necessary','reduce food waste in the school canteen'],
+        answer:'By choosing smaller portions and taking more when necessary, we can reduce food waste in the school canteen.',
+        note:'两个动作都对应“食物浪费”，结果也必须落在食物浪费上。',
+        rules:[
+          {label:'以 By 开头', test:s=>/^by\s/.test(s), tip:'句子要从 By 开始。'},
+          {label:'第一个动作用 -ing', test:s=>/choosing\s+(a\s+)?smaller\s+portion/.test(s), tip:'choose 要变成 choosing。'},
+          {label:'第二个动作用 -ing', test:s=>/taking\s+more\s+(when|if)\s+necessary/.test(s), tip:'take 要变成 taking。'},
+          {label:'主句用 we can', test:s=>/we\s+can\b/.test(s), tip:'主句需要 we can + 动词原形。'},
+          {label:'结果落在食物浪费上', test:s=>/reduce\s+(the\s+)?food\s+waste/.test(s), tip:'结果应该是 reduce food waste。'},
+          {label:'保留了“食堂”这个场景', test:s=>/canteen/.test(s), tip:'题目要求写“学校食堂”，加上 in the school canteen。'}
+        ]
+      }
+    ]
+  },
+  {
+    id:'only',
+    tag:'Appeal', tagClass:'b-A',
+    title:'句型三 · Only when 部分倒装：让号召更有力量',
+    ex:'Only when each of us turns these small actions into daily habits can we build a truly low-carbon future.',
+    struct:'Only when + S + V, can/will + S + V.',
+    func:'To emphasize individual responsibility and motivate people to take action.（强调责任、推动行动）',
+    breakdown:[
+      'Only when 引导的从句用正常语序：each of us turns…；',
+      '主句要部分倒装：can we build…，不能说 we can build；',
+      '倒装的作用是强调“只有在这种条件下”，语气更强。'
+    ],
+    practices:[
+      {
+        id:'op1',
+        cn:'只有当我们每个人都为自己的日常行为负责时，我们才能建设一个真正的低碳校园。',
+        frame:'Only when ______ can we ______.',
+        hints:['each of us takes responsibility for our daily actions','build a truly low-carbon campus'],
+        answer:'Only when each of us takes responsibility for our daily actions can we build a truly low-carbon campus.',
+        note:'从句不倒装（each of us takes），主句倒装（can we build）。',
+        rules:[
+          {label:'以 Only when 开头', test:s=>/^only when\b/.test(s), tip:'句子必须从 Only when 开始。'},
+          {label:'从句用正常语序', test:s=>/each\s+of\s+us\s+takes?\s+responsibility|we\s+each\s+take\s+responsibility/.test(s), tip:'从句里用 each of us takes responsibility，不要倒装。'},
+          {label:'主句部分倒装', test:s=>/\b(can|will|could)\s+we\b/.test(s), tip:'主句必须倒装成 can we / will we，不能写成 we can。'},
+          {label:'写出“真正的低碳校园”', test:s=>/build\s+a\s+truly\s+low-carbon\s+campus/.test(s), tip:'注意 truly 的位置：a truly low-carbon campus。'},
+          {label:'从句没有用 do/does/did 倒装', test:s=>!/only when\s+(does|do|did)\b/.test(s), tip:'Only when 后面的从句不倒装。'}
+        ]
+      },
+      {
+        id:'op2',
+        cn:'只有当整个学校共同努力减少碳排放时，我们才能带来真正的改变。',
+        frame:'Only when ______ can we ______.',
+        hints:['the whole school works together to reduce carbon emissions','make a real difference'],
+        answer:'Only when the whole school works together to reduce carbon emissions can we make a real difference.',
+        note:'主句用 can we make，不是 we can make。',
+        rules:[
+          {label:'以 Only when 开头', test:s=>/^only when\b/.test(s), tip:'句子必须从 Only when 开始。'},
+          {label:'从句用正常语序', test:s=>/(the\s+)?whole\s+school\s+works?\s+together\s+to\s+reduce\s+carbon\s+emissions/.test(s), tip:'从句：the whole school works together to reduce carbon emissions。'},
+          {label:'主句部分倒装', test:s=>/\b(can|will|could)\s+we\b/.test(s), tip:'主句必须倒装：can we make，不能写成 we can make。'},
+          {label:'写出“真正的改变”', test:s=>/make\s+a\s+real\s+difference/.test(s), tip:'“带来真正的改变”是 make a real difference。'},
+          {label:'从句没有用 do/does/did 倒装', test:s=>!/only when\s+(does|do|did)\b/.test(s), tip:'Only when 后面的从句不倒装。'}
+        ]
+      }
+    ]
+  }
+];
+
+/* ---------- Module 7：迁移（开放产出，不是造句练习） ---------- */
+const T7_BANK = [
+  {id:'bp1', cat:'P', en:'lights left on in empty classrooms', cn:'空教室里灯还亮着'},
+  {id:'bp2', cat:'P', en:'devices left on standby', cn:'设备一直待机'},
+  {id:'bp3', cat:'P', en:'food thrown away in the canteen', cn:'食堂里被倒掉的饭菜'},
+  {id:'bp4', fresh:true, cat:'P', en:'single-use cups and boxes', cn:'一次性杯子和餐盒'},
+  {id:'bp5', fresh:true, cat:'P', en:'handouts printed but never read', cn:'印出来没人看的讲义'},
+  {id:'bp6', fresh:true, cat:'P', en:'the air conditioner on with the windows open', cn:'开着窗还开空调'},
+  {id:'bs1', cat:'S', en:'switching off what we are not using', cn:'关掉不用的东西'},
+  {id:'bs2', cat:'S', en:'unplugging chargers after class', cn:'下课后拔掉充电器'},
+  {id:'bs3', cat:'S', en:'taking only what we can finish', cn:'吃多少拿多少'},
+  {id:'bs4', fresh:true, cat:'S', en:'carrying a bottle instead of buying one', cn:'自带水杯，不买瓶装水'},
+  {id:'bs5', fresh:true, cat:'S', en:'sharing notes online instead of printing them', cn:'线上共享笔记代替打印'},
+  {id:'bs6', fresh:true, cat:'S', en:'putting leftovers in a shared fridge', cn:'剩饭放进共享冰箱'},
+  {id:'ba1', fresh:true, cat:'A', en:'small habits add up', cn:'小习惯会累积起来'},
+  {id:'ba2', fresh:true, cat:'A', en:'one person’s effort is never too small', cn:'一个人的努力从不嫌小'},
+  {id:'ba3', fresh:true, cat:'A', en:'set an example for the next class', cn:'给下一届做个样子'},
+  {id:'ba4', fresh:true, cat:'A', en:'start today, not tomorrow', cn:'从今天开始，不是明天'},
+  {id:'ba5', cat:'A', en:'make a real difference', cn:'带来真正的改变'}
+];
+
+const T7_TASKS = [
+  {id:'l1', cat:'P', label:'Problem',
+   task:'Something on your campus wasted resources this week. Describe the scene so that a reader can see it.',
+   hint:'A with-structure helps: … with the lights still on.',
+   starters:['In the reading room, …','Every evening after the last class, …'],
+   samples:[
+     'Students leave the reading room with the air conditioner running and nobody in it.',
+     'Our classroom is often left with the projector on and the windows wide open.'
+   ]},
+  {id:'l2', cat:'S', label:'Solution',
+   task:'Name one change you are really going to make this week, and what it saves.',
+   hint:'Try: By … , we can …  /  By … , I can …',
+   starters:['By … , I can …','From tomorrow, I will …'],
+   samples:[
+     'By carrying my own bottle and refusing plastic cups, I can cut down single-use waste.',
+     'By switching off the projector after each lesson, we can save a surprising amount of power.'
+   ]},
+  {id:'l3', cat:'A', label:'Appeal',
+   task:'Speak to your classmates in your own voice. Ask them for one concrete thing they can do tonight or tomorrow.',
+   hint:'Try: Only when each of us … can we …',
+   starters:['Only when …','If we …'],
+   samples:[
+     'Only when every one of us takes one small habit seriously can our campus really change.',
+     'Only when we stop waiting for someone else can we call this campus low-carbon.'
+   ]}
+];
+
+const T7_CHECKS = {
+  l1: [
+    {label:'有一个具体场景（地点或时间）', test:s=>/(classroom|reading room|canteen|dorm|lab|corridor|evening|morning|after class|every day|tonight)/.test(s)},
+    {label:'用 with 结构带出状态', test:s=>/\bwith\b[^.]{0,70}\b(on|off|running|left|open|closed|still|standby)\b/.test(s)},
+    {label:'点出了代价（浪费了什么）', test:s=>/(waste|wasted|wasting|power|electricity|energy|food|paper)/.test(s)}
+  ],
+  l2: [
+    {label:'以 By + -ing 开头', test:s=>/^by\s+\w+ing\b/.test(s)},
+    {label:'说出了能省下 / 得到什么', test:s=>/(we|i)\s+can\b/.test(s)},
+    {label:'动作是这周真能做的', test:s=>/(switch|turn|unplug|carry|take|share|reuse|print|bring|put|refuse|use)/.test(s)}
+  ],
+  l3: [
+    {label:'Only when 从句 + 主句倒装', test:s=>/^only when\b/.test(s) && /\b(can|will|could)\s+(we|our)\b/.test(s)},
+    {label:'要求了一个具体动作（今天 / 明天 / 这周）', test:s=>/(tonight|tomorrow|today|this week|start|begin|bring|switch|take|join)/.test(s)},
+    {label:'提到了“我们 / 我们的校园”', test:s=>/\b(we|us|our)\b/.test(s)}
+  ]
+};
+
+const T7_PARAS = {
+  basic:'Students leave the classroom with the lights still on. We waste a lot of food in the canteen. So I will take only what I can finish. I will also switch off the projector after class. Only when all of us start with small habits can we build a low-carbon campus.',
+  strong:'It is 9 p.m. in the reading room: three seats are empty, but the lights are still on and the air conditioner is still running. That is where our “small” waste begins. By switching off what we are not using and taking only what we can finish, we can cut the waste without giving anything up. Only when each of us starts tonight can the campus we talk about become the campus we live in.'
+};
+
+/* ---------- Module 8：写作 ---------- */
+const PLAN_CARD = [
+  {k:'Opening', v:'Greeting + who you are + the topic of a low-carbon campus'},
+  {k:'Paragraph 1', v:'Point out at least two problems on campus (what happens + what it costs)'},
+  {k:'Paragraph 2', v:'Give a solution for each problem (what to do + what it achieves)'},
+  {k:'Paragraph 3', v:'Call on students to act (correct the false belief + start small)'},
+  {k:'Closing', v:'Thank the audience'}
+];
+
+const CHECKLIST = [
+  'Does it describe at least two problems on campus?',
+  'Does it give solutions that match the problems?',
+  'Does it make an appeal for action?',
+  'Does it use at least four target chunks?',
+  'Does it use at least two target patterns (with / By doing / Only when)?',
+  'Is it about 100 words?'
+];
+
+const MODEL = [
+  {kind:'line', s:[{t:'My fellow students,'}]},
+  {kind:'p', s:[{t:'Good morning! I’m Li Jin from Chenguang Middle School. Today I’d like to talk about a low-carbon campus.'}]},
+  {kind:'p', s:[
+    {t:'Some students leave classrooms with lights still on and computers left on standby.', psa:'P', pat:'Some students leave classrooms <span class="hl-G">with lights still on and computers left on standby</span>.'},
+    {t:'Others throw away leftovers in the canteen or use disposable items instead of reusable ones.', psa:'P'},
+    {t:'Such habits waste resources and increase carbon emissions.', psa:'P'}
+  ]},
+  {kind:'p', s:[
+    {t:'By switching off lights and unplugging unused chargers, we can reduce electricity waste.', psa:'S', pat:'<span class="hl-G">By switching off lights and unplugging unused chargers, we can reduce electricity waste.</span>'},
+    {t:'We can also print on both sides, take only what we can eat and bring reusable bottles to school.', psa:'S'}
+  ]},
+  {kind:'p', s:[
+    {t:'Dear friends, I urge you to start with these small changes. Every action counts.', psa:'A'},
+    {t:'Only when each of us makes low-carbon living a daily habit can we build a truly sustainable campus.', psa:'A', pat:'<span class="hl-G">Only when each of us makes low-carbon living a daily habit can we build a truly sustainable campus.</span>'}
+  ]},
+  {kind:'line', s:[{t:'Thank you!'}]}
+];
+
+/* =========================================================
+   CORE · 状态、存储、通用工具
+   ========================================================= */
+const LS_KEY = 'lcw_state_v1';
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = s => String(s == null ? '' : s)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+function blankState() {
+  return {
+    mode: 'student',
+    module: 'm1',
+    savedAt: 0,
+    err: {},
+    m1: { ans: {}, checked: false },
+    m2: { seen: [], recall: {}, wc: {} },
+    m3: { placed: {}, attempts: 0, fill: {} },
+    m4: { pairs: {}, counter: null, done: false },
+    m5: { blanks: {}, checked: false, clozeOk: false, sub: {}, found: [], struct: {}, structOk: false },
+    m6: { ans: {}, res: {} },
+    m7: { l1: '', l2: '', l3: '', para: '', chk: {}, shown: {} },
+    m8: { draft: '', checks: [], notes: '', hl: 'none' }
+  };
+}
+let state = blankState();
+let UI = { m3sel: null, m3msg: null, m5active: null, m4left: null, m7left: null, m7rleft: null, structSel: null, m3msgFill: null };
+
+function mergeDeep(base, extra) {
+  if (!extra || typeof extra !== 'object') return base;
+  const out = Array.isArray(base) ? base.slice() : Object.assign({}, base);
+  Object.keys(extra).forEach(k => {
+    const b = base ? base[k] : undefined;
+    if (extra[k] && typeof extra[k] === 'object' && !Array.isArray(extra[k]) && b && typeof b === 'object' && !Array.isArray(b)) {
+      out[k] = mergeDeep(b, extra[k]);
+    } else {
+      out[k] = extra[k];
+    }
+  });
+  return out;
+}
+function loadState() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) state = mergeDeep(blankState(), JSON.parse(raw));
+    const ts = localStorage.getItem(LS_KEY + '_ts');
+    if (ts) state.savedAt = Number(ts) || 0;
+  } catch (e) { state = blankState(); }
+}
+function save() {
+  state.savedAt = Date.now();
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify(state));
+    localStorage.setItem(LS_KEY + '_ts', String(state.savedAt));
+  } catch (e) { /* 隐私模式下写入失败不影响本页使用 */ }
+  showSaved();
+}
+function showSaved() {
+  const el = $('#saved-tip');
+  if (!el) return;
+  if (!state.savedAt) { el.textContent = ''; return; }
+  const d = new Date(state.savedAt);
+  el.textContent = '已保存 ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+let toastTimer = null;
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+function addErr(key) {
+  if (!key) return;
+  state.err[key] = (state.err[key] || 0) + 1;
+}
+function setEq(a, b) {
+  const x = (a || []).slice().sort().join(',');
+  const y = (b || []).slice().sort().join(',');
+  return x === y;
+}
+const norm = s => String(s || '')
+  .replace(/[’‘]/g, "'").replace(/[“”]/g, '"')
+  .replace(/，/g, ',').replace(/。/g, '.').replace(/；/g, ';')
+  .replace(/\s+/g, ' ').trim()
+  .replace(/[.\s]+$/, '')
+  .toLowerCase();
+function words(s) {
+  const m = String(s || '').match(/[A-Za-z][A-Za-z'’\-]*/g);
+  return m ? m.length : 0;
+}
+function orderOf(arr, seed) {
+  let k = 0;
+  for (let i = 0; i < String(seed).length; i++) k += String(seed).charCodeAt(i);
+  k = k % arr.length;
+  return arr.slice(k).concat(arr.slice(0, k));
+}
+
+/* ---------- 完成度判定 ---------- */
+function m1AllRight() {
+  return M1_QUESTIONS.every(q => {
+    const correct = q.opts.map((o, i) => o.ok ? i : -1).filter(i => i >= 0);
+    return setEq(state.m1.ans[q.id] || [], correct);
+  });
+}
+function m2AllRight() {
+  return RECALL.every(r => state.m2.recall[r.id] && state.m2.recall[r.id].ok)
+    && WORDCHUNK.every(r => state.m2.wc[r.id] && state.m2.wc[r.id].ok);
+}
+function m3AllRight() {
+  return CHUNKS.every(c => state.m3.placed[c.id] === c.cat)
+    && CLS_FILL.every(f => { const v = state.m3.fill[f.id]; return v != null && Number(v) === f.a; });
+}
+function m4AllRight() {
+  return MATCH.left.every(l => state.m4.pairs[l.id] === MATCH.answer[l.id]) && state.m4.counter === 1;
+}
+function m5AllRight() {
+  const subsOk = SUBQ.every(q => { const v = state.m5.sub[q.id]; return v != null && Number(v) === q.a; });
+  return state.m5.clozeOk && subsOk && Object.keys(state.m5.found || {}).length >= 7 && state.m5.structOk;
+}
+function m6OkCount() {
+  return PATTERNS.reduce((n, p) => n + p.practices.filter(x => state.m6.res[x.id] && state.m6.res[x.id].ok).length, 0);
+}
+function m7Done() {
+  return T7_TASKS.every(t => words(state.m7[t.id] || '') >= 6);
+}
+function moduleDone(id) {
+  switch (id) {
+    case 'm1': return m1AllRight();
+    case 'm2': return m2AllRight();
+    case 'm3': return m3AllRight();
+    case 'm4': return m4AllRight();
+    case 'm5': return m5AllRight();
+    case 'm6': return m6OkCount() >= 4;
+    case 'm7': return m7Done();
+    case 'm8': return words(state.m8.draft) >= 80;
+    case 'm9': return moduleDone('m8');
+    default: return false;
+  }
+}
+function unlocked(id) {
+  return true;
+}
+
+/* ---------- 导航与外壳 ---------- */
+function renderNav() {
+  $('#navchips').innerHTML = NAV.map((n, i) => {
+    const done = moduleDone(n.id), lock = !unlocked(n.id), act = state.module === n.id;
+    return `<button class="navchip ${act ? 'active' : ''} ${done ? 'done' : ''} ${lock ? 'locked' : ''}" data-act="go" data-mod="${n.id}">${i + 1}. ${n.label}<span class="dot"></span></button>`;
+  }).join('');
+}
+function renderProgress() {
+  const done = NAV.filter(n => moduleDone(n.id)).length;
+  $('#progress-fill').style.width = (done / 9 * 100) + '%';
+  $('#progress-text').textContent = done + ' / 9';
+}
+function updateChrome() {
+  document.body.classList.toggle('teacher', state.mode === 'teacher');
+  $$('#modeswitch button').forEach(b => b.classList.toggle('active', b.dataset.mode === state.mode));
+  renderNav(); renderProgress(); showSaved();
+}
+function renderCurrent() {
+  const id = state.module;
+  if (id === 'm1') renderM1();
+  else if (id === 'm2') renderM2();
+  else if (id === 'm3') renderM3();
+  else if (id === 'm4') renderM4();
+  else if (id === 'm5') renderM5();
+  else if (id === 'm6') renderM6();
+  else if (id === 'm7') renderM7();
+  else if (id === 'm8') renderM8();
+  else if (id === 'm9') renderM9();
+}
+function rerender() {
+  const y = window.scrollY;
+  renderCurrent(); updateChrome();
+  window.scrollTo(0, y);
+}
+function renderAll() {
+  NAV.forEach(n => { const el = $('#mod-' + n.id); if (el) el.classList.toggle('active', n.id === state.module); });
+  updateChrome(); renderCurrent();
+}
+function navigate(id) {
+  if (!unlocked(id)) { toast('先完成前面的模块，或切到教师模式自由跳转'); return; }
+  state.module = id; save();
+  NAV.forEach(n => { const el = $('#mod-' + n.id); if (el) el.classList.toggle('active', n.id === state.module); });
+  updateChrome(); renderCurrent();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function jumpToError() {
+  setTimeout(() => {
+    const el = document.querySelector('.is-bad');
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.add('flash');
+    setTimeout(() => el.classList.remove('flash'), 2400);
+  }, 80);
+}
+
+/* =========================================================
+   Module 1 · 真题导入
+   ========================================================= */
+function renderM1() {
+  const s = state.m1;
+  const fb = q => {
+    if (!s.checked) return '';
+    const correct = q.opts.map((o, i) => o.ok ? { o, i } : null).filter(Boolean);
+    const picked = s.ans[q.id] || [];
+    const ok = setEq(picked, correct.map(x => x.i));
+    return `<div class="fb show ${ok ? 'ok' : 'bad'} ${ok ? '' : 'is-bad'}">${ok ? '<b>All correct.</b>' : '<b>Not yet.</b> Correct answers: ' + correct.map(x => 'ABCD'[x.i] + '. ' + x.o.t).join(' ') + ' '}${esc(q.why)}</div>`;
+  };
+  $('#m1').innerHTML = `
+  <div class="card">
+    <div class="exam">
+      <span class="exam-tag">${esc(EXAM.tag)}</span>
+      <p>${esc(EXAM.prompt)}</p>
+      ${EXAM.points.map(p => `<div style="font-size:14px">${esc(p)}</div>`).join('')}
+      <p class="en">${esc(EXAM.note)}</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Before you write: three questions</h3>
+    <p class="lead">Answer in English. You are not writing the whole speech yet.</p>
+    ${M1_QUESTIONS.map((q, qi) => {
+      const picked = s.ans[q.id] || [];
+      return `<div class="q" data-qwrap="${q.id}">
+        <div class="qh"><span class="qn">${qi + 1}</span><div class="qt">${esc(q.q)}<span class="qcn">${esc(q.sub)}</span></div></div>
+        <div class="optlist">${q.opts.map((o, i) => {
+          let cls = 'opt';
+          if (picked.indexOf(i) >= 0) cls += ' sel';
+          if (s.checked) { if (o.ok) cls += ' ok'; else if (picked.indexOf(i) >= 0) cls += ' bad'; }
+          const tick = s.checked ? (o.ok ? '<span class="tick">✓</span>' : (picked.indexOf(i) >= 0 ? '<span class="tick">✗</span>' : '')) : '';
+          return `<button class="${cls}" data-act="m1-opt" data-q="${q.id}" data-i="${i}"><span class="k">${'ABCD'[i]}</span><span>${esc(o.t)}</span>${tick}</button>`;
+        }).join('')}</div>
+        ${fb(q)}
+      </div>`;
+    }).join('')}
+    <div class="row" style="margin-top:16px">
+      <button class="btn" data-act="m1-check">Check my answers</button>
+      <button class="btn ghostbtn sm" data-act="m1-reset">Redo</button>
+      <span class="small muted">More than one answer is possible.</span>
+    </div>
+  </div>
+  ${s.checked ? `<div class="card"><h3>Today’s task</h3>
+    <p style="font-size:15px;color:#2c6b45;font-weight:600;margin:8px 0 4px">${esc(EXAM.mission)}</p>
+    <p class="small muted" style="margin:0">You will not memorise a word list. First you collect chunks you can actually use, then you learn how they hold a speech together.</p></div>` : ''}`;
+  if (s.checked && !m1AllRight()) jumpToError();
+}
+
+/* =========================================================
+   Module 2 · Word to Chunk
+   ========================================================= */
+function qBlock(kind, item, i, rec, total) {
+  const opts = orderOf(item.opts, item.id);
+  const picked = rec ? rec.pick : null;
+  const title = kind === 'recall'
+    ? '“' + esc(item.cn) + '” 的英文词块是：'
+    : '“' + esc(item.w) + '” 在本课的常用词块是：';
+  return `<div class="q">
+    <div class="qh"><span class="qn">${i + 1}</span><div class="qt">${title}</div></div>
+    <div class="opts">${opts.map(o => {
+      let cls = 'opt-pill';
+      if (picked === o) cls += ' sel';
+      if (rec) { if (o === item.a) cls += ' ok'; else if (picked === o) cls += ' bad'; }
+      return `<button class="${cls}" data-act="m2-${kind}" data-id="${item.id}" data-t="${esc(o)}">${esc(o)}</button>`;
+    }).join('')}</div>
+    ${rec ? `<div class="fb show ${rec.ok ? 'ok' : 'bad'} ${rec.ok ? '' : 'is-bad'}">${rec.ok ? '<b>正确。</b>' : '<b>正确表达：</b>' + esc(item.a) + '。'}${kind === 'recall' ? '记词块，不要只记单词。' : '注意搭配，不要逐字直译。'}</div>` : ''}
+  </div>`;
+}
+function renderM2() {
+  const s = state.m2;
+  const recOk = RECALL.filter(r => s.recall[r.id] && s.recall[r.id].ok).length;
+  const wcOk = WORDCHUNK.filter(r => s.wc[r.id] && s.wc[r.id].ok).length;
+  $('#m2').innerHTML = `
+  <div class="card">
+    <h3>1 · 点开卡片：单词怎样变成词块</h3>
+    <p class="lead">先看，不急着背。注意每个词后面跟着什么搭配。</p>
+    <div class="vgrid">${VOCAB.map(v => {
+      const open = s.seen.indexOf(v.id) >= 0;
+      return `<button class="vcard ${open ? 'open' : ''}" data-act="m2-card" data-id="${v.id}">
+        <div class="w">${esc(v.w)}</div>
+        <div class="cn">${esc(v.cn)}</div>
+        <div class="ch">${esc(v.chunk)}</div>
+        <div class="cn" style="color:#2c6b45">${esc(v.chunkCn)}</div>
+        <div class="ex">${esc(v.ex)}</div>
+        ${open ? '<span class="seen">已看</span>' : ''}
+      </button>`;
+    }).join('')}</div>
+    <p class="small muted" style="margin:10px 0 0">已查看 ${s.seen.length} / ${VOCAB.length}</p>
+  </div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <h3>2 · 看中文，调出英文词块</h3>
+      <button class="btn ghostbtn sm" data-act="m2-reset">重做两轮作答</button>
+    </div>
+    <p class="lead">写作时先有“想表达什么”，再去调词块。这一轮给你中文。</p>
+    ${RECALL.map((r, i) => qBlock('recall', r, i, s.recall[r.id], RECALL.length)).join('')}
+    <p class="small muted">已答对 ${recOk} / ${RECALL.length}</p>
+  </div>
+  <div class="card">
+    <h3>3 · 看单词，选词块</h3>
+    <p class="lead">单词只是零件，会搭配才算会用。</p>
+    ${WORDCHUNK.map((r, i) => qBlock('wc', r, i, s.wc[r.id], WORDCHUNK.length)).join('')}
+    <p class="small muted">已答对 ${wcOk} / ${WORDCHUNK.length}</p>
+  </div>`;
+}
+
+/* =========================================================
+   Module 3 · Chunk Classification
+   ========================================================= */
+function renderM3() {
+  const s = state.m3;
+  const placedCount = Object.keys(s.placed).length;
+  const pool = CHUNKS.filter(c => !s.placed[c.id]);
+  const msg = UI.m3msg
+    ? `<div class="fb show ${UI.m3msg.cls} ${UI.m3msg.cls === 'bad' ? 'is-bad' : ''}" style="margin-top:12px">${UI.m3msg.html}</div>`
+    : '';
+  const allPlaced = placedCount === CHUNKS.length;
+  const fillDone = CLS_FILL.every(f => s.fill[f.id] != null);
+  $('#m3').innerHTML = `
+  <div class="card">
+    <h3>三种表达功能</h3>
+    <div class="buckets" style="margin-top:8px">
+      ${Object.keys(CATS).map(k => CATS[k]).map(c => `<div style="border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:#fff">
+        <h4 style="display:flex;align-items:center;gap:7px"><span class="badge b-${c.key}">${c.key}</span><span>${c.name}</span></h4>
+        <div class="small muted">${c.cn}</div>
+      </div>`).join('')}
+    </div>
+    <p class="small muted" style="margin:10px 0 0">Problem 描述已经发生的不良现象；Solution 提出可以执行的具体行动；Appeal 推动读者承担责任、开始行动。</p>
+  </div>
+
+  <div class="card">
+    <h3>把 14 个词块放进最合适的框里</h3>
+    <p class="lead">先点词块，再点分类框；也可以直接拖拽。放错会告诉你正确答案和理由。</p>
+    <div class="pool-title">待分类 · 还剩 ${pool.length} 个</div>
+    <div class="pool" data-drop="pool">${pool.length ? pool.map(c => `<button class="chunkchip ${UI.m3sel === c.id ? 'sel' : ''}" draggable="true" data-act="m3-chip" data-id="${c.id}">${esc(c.t)}</button>`).join('') : '<span class="small muted">全部分类完成</span>'}</div>
+    <div class="buckets">
+      ${Object.keys(CATS).map(k => CATS[k]).map(c => `<div class="bucket" data-drop="cat-${c.key}" data-act="m3-drop" data-cat="${c.key}">
+        <h4><span class="badge b-${c.key}">${c.key}</span><span>${c.name}</span></h4>
+        <div class="hint">${c.cn}</div>
+        <div class="drop">${CHUNKS.filter(x => s.placed[x.id] === c.key).map(x => `<span class="chunkchip ok">${esc(x.t)}</span>`).join('')}</div>
+      </div>`).join('')}
+    </div>
+    <p class="small muted" style="margin:10px 0 0">已分类 ${placedCount} / ${CHUNKS.length}${UI.m3sel ? ' · 已选中：' + esc((CHUNKS.find(c => c.id === UI.m3sel) || {}).t || '') + '（点右侧分类框放入）' : ''}</p>
+    <div class="row" style="margin-top:14px">
+      <button class="btn ghostbtn sm" data-act="m3-reset">重做分类</button>
+      <span class="small muted">分类完成后会出现功能归纳填空</span>
+    </div>
+    ${msg}
+  </div>
+
+  ${allPlaced ? `<div class="card">
+    <h3>用一句话说清三类功能</h3>
+    <p class="lead">选一选，看看你是不是真的分清了“现象 / 行动 / 号召”。</p>
+    ${CLS_FILL.map((f, i) => {
+      const v = s.fill[f.id];
+      const answered = v != null;
+      return `<div class="q">
+        <div class="qh"><span class="qn">${i + 1}</span><div class="qt">${esc(f.q)}<span class="qcn">${esc(f.cn)}</span></div></div>
+        <div class="opts">${f.opts.map((o, oi) => {
+          let cls = 'opt-pill';
+          if (v === oi) cls += ' sel';
+          if (answered) { if (oi === f.a) cls += ' ok'; else if (v === oi) cls += ' bad'; }
+          return `<button class="${cls}" data-act="m3-fill" data-id="${f.id}" data-i="${oi}">${esc(o)}</button>`;
+        }).join('')}</div>
+        ${answered ? `<div class="fb show ${v === f.a ? 'ok' : 'bad'}">${v === f.a ? '<b>对。</b>' : '<b>再想想：</b>'}${esc(f.why)}</div>` : ''}
+      </div>`;
+    }).join('')}
+  </div>` : `<div class="card"><p class="small muted" style="margin:0">完成 14 个词块的分类后，这里会出现“归纳三类功能”的填空。</p></div>`}
+
+  ${allPlaced && fillDone ? `<div class="card" style="background:var(--soft2)">
+    <h3>小结</h3>
+    <p style="margin:6px 0"><span class="badge b-P">P</span><b>Problem = 现象</b>：描述“正在发生什么不好的事”。</p>
+    <p style="margin:6px 0"><span class="badge b-S">S</span><b>Solution = 行动</b>：说明“我们做什么、有什么用”。</p>
+    <p style="margin:6px 0"><span class="badge b-A">A</span><b>Appeal = 号召</b>：推动“别人也来做”。</p>
+    <p class="small muted" style="margin:8px 0 0">注意：分类只是初步判断。同一个词块在不同语境里功能可能变化，最终要看它在句子中做什么。</p>
+  </div>` : ''}`;
+}
+function placeChunk(cat, id) {
+  const c = CHUNKS.find(x => x.id === id);
+  if (!c || state.m3.placed[id]) return;
+  state.m3.attempts++;
+  if (c.cat === cat) {
+    state.m3.placed[id] = cat;
+    UI.m3msg = { cls: 'ok', html: `<b>${esc(c.t)}</b> 属于 <b>${c.cat} · ${CATS[c.cat].name}</b>。${esc(c.why)}` };
+    UI.m3sel = null;
+  } else {
+    addErr(c.t);
+    UI.m3msg = { cls: 'bad', html: `<b>${esc(c.t)}</b> 不是 ${CATS[cat].name}。它属于 <b>${c.cat} · ${CATS[c.cat].name}</b>。${esc(c.why)}` };
+  }
+  save(); rerender();
+  if (UI.m3msg.cls === 'bad') jumpToError();
+}
+
+/* =========================================================
+   Module 4 · Problem–Solution
+   ========================================================= */
+function renderM4() {
+  const s = state.m4;
+  const used = Object.values(s.pairs);
+  const allPaired = MATCH.left.every(l => s.pairs[l.id]);
+  const msg = UI.m4msg ? `<div class="fb show ${UI.m4msg.cls} ${UI.m4msg.cls === 'bad' ? 'is-bad' : ''}" style="margin-top:12px">${UI.m4msg.html}</div>` : '';
+  $('#m4').innerHTML = `
+  <div class="card">
+    <h3>给每个问题找到对应的措施</h3>
+    <p class="lead">先点左边的问题，再点右边的措施。配对错误会告诉你为什么。</p>
+    <div class="match">
+      <div>
+        <div class="pool-title">Problem · 问题</div>
+        ${MATCH.left.map(l => {
+          const paired = s.pairs[l.id];
+          return `<button class="mitem ${paired ? 'paired' : ''} ${UI.m4left === l.id ? 'sel' : ''}" data-act="m4-left" data-id="${l.id}">
+            <span class="lk">${l.id}</span><span>${esc(l.t)}</span>${paired ? '<span class="small" style="margin-left:auto">→ ' + paired + '</span>' : ''}
+          </button>`;
+        }).join('')}
+      </div>
+      <div>
+        <div class="pool-title">Solution · 措施</div>
+        ${MATCH.right.map(r => {
+          const isUsed = used.indexOf(r.id) >= 0;
+          return `<button class="mitem ${isUsed ? 'paired' : ''}" data-act="m4-right" data-id="${r.id}" ${isUsed ? 'disabled style="opacity:.55"' : ''}>
+            <span class="lk">${r.id}</span><span>${esc(r.t)}</span>
+          </button>`;
+        }).join('')}
+      </div>
+    </div>
+    ${msg}
+    <div class="row" style="margin-top:14px">
+      <button class="btn ghostbtn sm" data-act="m4-reset">重做配对</button>
+      <span class="small muted">已配对 ${Object.keys(s.pairs).length} / 4</span>
+    </div>
+  </div>
+  ${allPaired ? `<div class="card">
+    <h3>为什么这样配？</h3>
+    <table class="rep" style="margin-top:6px">
+      <tr><th>问题</th><th>措施</th><th>逻辑</th></tr>
+      ${MATCH.left.map(l => `<tr><td>${esc(l.t)}</td><td>${esc((MATCH.right.find(r => r.id === s.pairs[l.id]) || {}).t || '')}</td><td class="small">${esc(MATCH.why[l.id])}</td></tr>`).join('')}
+    </table>
+    <p class="small muted" style="margin:10px 0 0">注意：每一组都是“同一个对象”的“问题—措施”。</p>
+  </div>
+  <div class="card">
+    <h3>反例判断</h3>
+    <p class="lead">下面这个搭配合理吗？</p>
+    <div class="pex" style="font-size:14px">${esc(COUNTER.q)}</div>
+    <div class="opts">${COUNTER.opts.map((o, i) => {
+      let cls = 'opt-pill';
+      if (s.counter === i) cls += ' sel';
+      if (s.counter != null) { if (o.ok) cls += ' ok'; else if (s.counter === i) cls += ' bad'; }
+      return `<button class="${cls}" data-act="m4-counter" data-i="${i}">${esc(o.t)}</button>`;
+    }).join('')}</div>
+    ${s.counter != null ? `<div class="fb show ${COUNTER.opts[s.counter].ok ? 'ok' : 'bad'} ${COUNTER.opts[s.counter].ok ? '' : 'is-bad'}">${COUNTER.opts[s.counter].ok ? '<b>对。</b>' : '<b>再想想。</b>'}${esc(COUNTER.why)}</div>` : ''}
+  </div>` : `<div class="card"><p class="small muted" style="margin:0">四组配对完成后，这里会出现“反例判断”和逻辑说明。</p></div>`}`;
+}
+
+/* =========================================================
+   Module 5 · Context Cloze
+   ========================================================= */
+function clozeHtml(text) {
+  return text.replace(/\{\{(b\d+)\}\}/g, (m, id) => {
+    const idx = CLOZE_BLANKS.findIndex(b => b.id === id) + 1;
+    const b = CLOZE_BLANKS[idx - 1];
+    const val = state.m5.blanks[id] || '';
+    let cls = 'bl' + (val ? '' : ' empty');
+    if (state.m5.checked) cls += val === b.a ? ' ok' : ' bad';
+    if (UI.m5active === id) cls += ' active';
+    return `<span class="${cls} ${state.m5.checked && val !== b.a ? 'is-bad' : ''}" data-act="m5-blank" data-id="${id}"><sup style="font-size:10px;color:#9db3a3;margin-right:2px">${idx}</sup>${val ? esc(val) : '&nbsp;'}</span>`;
+  });
+}
+function renderM5() {
+  const s = state.m5;
+  const bankOrder = orderOf(CLOZE_BLANKS.map(b => b.a), 'lowcarbon-bank');
+  const used = CLOZE_BLANKS.map(b => s.blanks[b.id]).filter(Boolean);
+  const filledCount = Object.keys(s.blanks).filter(k => s.blanks[k]).length;
+  const wrong = s.checked ? CLOZE_BLANKS.filter(b => s.blanks[b.id] !== b.a) : [];
+  const subsOk = SUBQ.every(q => s.sub[q.id] != null && Number(s.sub[q.id]) === q.a);
+  const foundCount = (s.found || []).length;
+  const showAll = true;
+  const step2 = true;
+  const step3 = true;
+  const step4 = true;
+
+  $('#m5').innerHTML = `
+  <div class="card">
+    <h3>Step 1 · 语篇填空</h3>
+    <p class="lead">词库里 10 个词块各用一次。先点空格，再点词库里的词块；点已填的空格可以取消。注意形式变化（-ing、过去分词）。</p>
+    <div class="passage">${CLOZE_PARAS.map(p => `<p>${clozeHtml(p)}</p>`).join('')}</div>
+    <div class="pool-title" style="margin-top:16px">Word bank · 词库</div>
+    <div class="bank">${bankOrder.map(a => {
+      const u = used.indexOf(a) >= 0;
+      return `<button class="bankchip ${u ? 'used' : ''}" data-act="m5-bank" data-t="${esc(a)}">${esc(a)}</button>`;
+    }).join('')}</div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn" data-act="m5-check" ${s.clozeOk ? 'disabled' : ''}>检查答案</button>
+      <button class="btn ghostbtn sm" data-act="m5-reset">清空重做</button>
+      <span class="small muted">已填 ${filledCount} / 10</span>
+    </div>
+    ${s.checked ? (wrong.length === 0
+      ? `<div class="fb show ok"><b>10 个空格全部正确。</b>注意 observable 的搭配：leave ... with the lights still on / devices left on standby。</div>`
+      : `<div class="fb show bad is-bad"><b>还有 ${wrong.length} 处需要修改。</b>
+          <ul style="margin:6px 0 0;padding-left:18px">${wrong.map(b => {
+            const i = CLOZE_BLANKS.indexOf(b) + 1;
+            return `<li>第 ${i} 空：你填的是“${esc(s.blanks[b.id] || '空')}”，正确是 <b>${esc(b.a)}</b>（${esc(b.cn)}）。${esc(b.clue)}</li>`;
+          }).join('')}</ul></div>`) : ''}
+  </div>
+
+  ${step2 ? `<div class="card">
+    <h3>Step 2 · 逐段理解：这段在做什么？</h3>
+    <p class="lead">不要逐句翻译，先判断每一部分的功能。</p>
+    ${SUBQ.map((q, i) => {
+      const v = s.sub[q.id];
+      return `<div class="q">
+        <div class="qh"><span class="qn">${i + 1}</span><div class="qt">${esc(q.q)}</div></div>
+        <div class="opts">${q.opts.map((o, oi) => {
+          let cls = 'opt-pill';
+          if (v === oi) cls += ' sel';
+          if (v != null) { if (oi === q.a) cls += ' ok'; else if (v === oi) cls += ' bad'; }
+          return `<button class="${cls}" data-act="m5-sub" data-id="${q.id}" data-i="${oi}">${'ABC'[oi]}. ${esc(o)}</button>`;
+        }).join('')}</div>
+        ${v != null ? `<div class="fb show ${Number(v) === q.a ? 'ok' : 'bad'} ${Number(v) === q.a ? '' : 'is-bad'}">${Number(v) === q.a ? '<b>对。</b>' : '<b>再看一遍：</b>'}${esc(q.why)}</div>` : ''}
+      </div>`;
+    }).join('')}
+  </div>` : `<div class="card"><p class="small muted" style="margin:0">完成填空并全对后，解锁“逐段理解”。</p></div>`}
+
+  ${step3 ? `<div class="card">
+    <h3>Step 3 · 从文章里提取词块</h3>
+    <p class="lead">点亮文中 7 个目标词块，它们会自动归到 Problem / Solution / Appeal。</p>
+    <div class="passage">${HOT_PASSAGE.map(p => `<p>${p}</p>`).join('')}</div>
+    <p class="small muted">已提取 ${foundCount} / 7</p>
+    <div class="foundlist">
+      ${Object.keys(CATS).map(k => CATS[k]).map(c => `<div class="fcol">
+        <h5><span class="badge b-${c.key}">${c.key}</span>${c.name}</h5>
+        ${Object.keys(HOT_ITEMS).filter(h => HOT_ITEMS[h].cat === c.key && (s.found || []).indexOf(h) >= 0)
+          .map(h => `<span class="fc"><b>${esc(HOT_ITEMS[h].t)}</b> ${esc(HOT_ITEMS[h].cn)}<br><span class="small muted">${esc(HOT_ITEMS[h].note)}</span></span>`).join('') || '<span class="small muted">—</span>'}
+      </div>`).join('')}
+    </div>
+  </div>` : `<div class="card"><p class="small muted" style="margin:0">完成“逐段理解”后，解锁“提取词块”。</p></div>`}
+
+  ${step4 ? `<div class="card">
+    <h3>Step 4 · 这篇文章是怎么组织的？</h3>
+    <p class="lead">把三个部分放进对应的功能框里。</p>
+    <div class="pool" data-drop="pool">
+      ${STRUCTURE.filter(x => !Object.keys(s.struct).some(k => k === x.id)).map(x => `<button class="chunkchip ${UI.structSel === x.id ? 'sel' : ''}" draggable="true" data-act="st-chip" data-id="${x.id}">${esc(x.label)}</button>`).join('') || '<span class="small muted">已全部放入</span>'}
+    </div>
+    <div class="buckets">
+      ${Object.keys(CATS).map(k => CATS[k]).map(c => `<div class="bucket" data-drop="st-${c.key}" data-act="st-drop" data-cat="${c.key}">
+        <h4><span class="badge b-${c.key}">${c.key}</span><span>${c.name}</span></h4>
+        <div class="hint">${c.cn}</div>
+        <div class="drop">${STRUCTURE.filter(x => x.cat === c.key && s.struct[x.id] === c.key).map(x => `<span class="chunkchip ok">${esc(x.label)}</span>`).join('')}</div>
+      </div>`).join('')}
+    </div>
+    ${UI.stmsg ? `<div class="fb show ${UI.stmsg.cls} ${UI.stmsg.cls === 'bad' ? 'is-bad' : ''}" style="margin-top:12px">${UI.stmsg.html}</div>` : ''}
+    ${s.structOk ? `<div class="fb show ok" style="margin-top:12px"><b>Problem → Solution → Appeal。</b>这篇文章的组织方式就是 PSA：先摆现象，再给措施，最后号召行动。结构不是老师提前告诉你的，是你自己从词块和段落里读出来的。</div>` : ''}
+  </div>` : `<div class="card"><p class="small muted" style="margin:0">提取完全部词块后，解锁“结构归纳”。</p></div>`}`;
+}
+function fillBlank(text) {
+  if (state.m5.clozeOk) { toast('这一题已经全对，不用再改'); return; }
+  let target = UI.m5active;
+  if (!target) {
+    const empty = CLOZE_BLANKS.find(b => !state.m5.blanks[b.id]);
+    if (!empty) { toast('没有空格了，点一个已填的空格先清空'); return; }
+    target = empty.id;
+  }
+  state.m5.blanks[target] = text;
+  state.m5.checked = false;
+  const next = CLOZE_BLANKS.find(b => !state.m5.blanks[b.id]);
+  UI.m5active = next ? next.id : null;
+  save(); rerender();
+}
+
+/* =========================================================
+   Module 6 · Sentence Patterns
+   ========================================================= */
+function findPractice(pid) {
+  for (const p of PATTERNS) { const x = p.practices.find(q => q.id === pid); if (x) return x; }
+  return null;
+}
+function renderM6() {
+  const doneCount = PATTERNS.reduce((n, p) => n + p.practices.filter(x => state.m6.res[x.id] && state.m6.res[x.id].ok).length, 0);
+  $('#m6').innerHTML = `
+  <div class="card" style="background:var(--soft2)">
+    <h3>三个句型，三种功能</h3>
+    <p class="lead" style="margin-bottom:8px">句型不是用来背的，而是用来完成“描述问题 / 说明措施 / 发出号召”的。已通过 ${doneCount} / 6 个句子。</p>
+    <table class="rep">
+      <tr><th>语篇功能</th><th>目标句型</th><th>本课任务</th></tr>
+      <tr><td><span class="badge b-P">Problem</span></td><td>with 复合结构</td><td>描述灯光、待机设备、空调</td></tr>
+      <tr><td><span class="badge b-S">Solution</span></td><td>By doing…, we can…</td><td>减少纸张、食物浪费</td></tr>
+      <tr><td><span class="badge b-A">Appeal</span></td><td>Only when… 倒装</td><td>个人责任、集体行动</td></tr>
+    </table>
+  </div>
+  ${PATTERNS.map((p, pi) => `<div class="card">
+    <div class="ptitle"><span class="ptag ${p.tagClass}">${p.tag}</span><span>${esc(p.title)}</span></div>
+    <div class="pex">${esc(p.ex)}</div>
+    <div><span class="pstruct">${esc(p.struct)}</span></div>
+    <p class="pfunc"><b>Function：</b>${esc(p.func)}</p>
+    <ul class="breakdown">${p.breakdown.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+    <hr class="sep">
+    ${p.practices.map((q, qi) => practiceHtml(q, qi)).join('')}
+  </div>`).join('')}`;
+}
+function practiceHtml(q, qi) {
+  const ans = state.m6.ans[q.id] || '';
+  const res = state.m6.res[q.id];
+  const reveal = UI.reveal && UI.reveal[q.id];
+  let crit = '';
+  if (res) {
+    const s = norm(ans);
+    const results = q.rules.map(r => ({ label: r.label, pass: !!r.test(s), tip: r.tip }));
+    crit = `<ul class="crit ${res.ok ? '' : 'is-bad'}">${results.map(r => `<li><span class="ic ${r.pass ? 'pass' : 'fail'}">${r.pass ? '✓' : '✗'}</span><span class="${r.pass ? 'pass' : 'fail'}">${esc(r.label)}${r.pass ? '' : '<span class="small muted"> — ' + esc(r.tip || '再检查一下') + '</span>'}</span></li>`).join('')}</ul>`;
+  }
+  return `<div class="q">
+    <div class="qh"><span class="qn">练习 ${qi + 1}</span><div class="qt">${esc(q.cn)}<span class="qcn">${esc(q.frame)}</span></div></div>
+    <div class="hints">${q.hints.map(h => `<span class="h">${esc(h)}</span>`).join('')}</div>
+    <div class="ansline">
+      <textarea data-input="m6" data-pid="${q.id}" placeholder="在这里写完整句子…">${esc(ans)}</textarea>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn sm" data-act="m6-check" data-pid="${q.id}">检查</button>
+      <button class="btn ghostbtn sm" data-act="m6-reveal" data-pid="${q.id}">${reveal ? '隐藏参考答案' : '看参考答案'}</button>
+      <span class="small muted">按结构判分，不只看关键词</span>
+    </div>
+    ${crit}
+    ${reveal || (res && res.ok) ? `<div class="fb show info"><b>参考答案：</b>${esc(q.answer)}<br><span class="small">${esc(q.note)}</span></div>` : ''}
+  </div>`;
+}
+function checkPractice(pid) {
+  const q = findPractice(pid);
+  if (!q) return;
+  const s = norm(state.m6.ans[pid] || '');
+  if (!s) { toast('先写一写再检查'); return; }
+  const results = q.rules.map(r => !!r.test(s));
+  const ok = results.every(Boolean);
+  state.m6.res[pid] = { ok, pass: results.filter(Boolean).length, total: q.rules.length };
+  if (!ok) addErr(q.answer);
+  save(); rerender();
+  if (!ok) jumpToError();
+  else toast('结构正确');
+}
+
+/* =========================================================
+   Module 7 · Guided Transfer
+   ========================================================= */
+function t7Line(t) {
+  const val = state.m7[t.id] || '';
+  const chk = (state.m7.chk || {})[t.id];
+  const shown = (state.m7.shown || {})[t.id];
+  const items = chk ? T7_CHECKS[t.id].map(it => ({ label: it.label, pass: it.test(norm(val)) })) : [];
+  return `<div class="q">
+    <div class="qh"><span class="qn">${t.cat}</span><div class="qt"><span class="badge b-${t.cat}">${t.label}</span>${esc(t.task)}<span class="qcn">${esc(t.hint)}</span></div></div>
+    <div class="hints">${t.starters.map(x => `<span class="h">${esc(x)}</span>`).join('')}</div>
+    <div class="ansline"><textarea data-input="m7free" data-m7="${t.id}" placeholder="Write it your own way…">${esc(val)}</textarea></div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn sm" data-act="m7-checkline" data-id="${t.id}">看一看结构</button>
+      <button class="btn ghostbtn sm" data-act="m7-sample" data-id="${t.id}">${shown ? '收起参考' : '别人怎么写'}</button>
+      <span class="small muted" data-wc="${t.id}">${words(val)} words</span>
+    </div>
+    ${chk ? `<ul class="crit soft">${items.map(it => `<li><span class="ic ${it.pass ? 'pass' : 'fail'}">${it.pass ? '✓' : '·'}</span><span class="${it.pass ? 'pass' : 'fail'}">${esc(it.label)}</span></li>`).join('')}</ul>
+      <p class="small muted" style="margin:4px 0 0">这些不是对错判分：打点的地方只是“还可以补上”，不是“你写错了”。</p>` : ''}
+    ${shown ? `<div class="fb show info"><b>两种不同写法（都成立）：</b><br>${t.samples.map((x, i) => `${i + 1}. ${esc(x)}`).join('<br>')}<br><span class="small">借它们的词块和结构，别照抄整句。</span></div>` : ''}
+  </div>`;
+}
+
+function renderM7() {
+  const s = state.m7;
+  const heads = { P:'Problem · 描述现象', S:'Solution · 说明措施', A:'Appeal · 发出号召' };
+  $('#m7').innerHTML = `
+  <div class="card">
+    <h3>1 · 词块菜单：比第 6 关更多，也更自由</h3>
+    <p class="lead">除了本课学过的词块，这里还多了几个新的（标了 new）。点一下词块，它会插进你正在写的那一栏。用哪几个、用几个，由你决定。<span class="small muted" id="m7-target">当前插入到：第 1 句</span></p>
+    <div class="t7bank">
+      ${['P','S','A'].map(cat => `<div class="t7col"><div class="pool-title">${heads[cat]}</div>
+        ${T7_BANK.filter(c => c.cat === cat).map(c => `<button class="chunkchip" data-act="m7-chunk" data-id="${c.id}"><span>${esc(c.en)}${c.fresh ? '<em class="newtag">new</em>' : ''}</span><small>${esc(c.cn)}</small></button>`).join('')}
+      </div>`).join('')}
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>2 · 三句话，写你自己的场景</h3>
+    <p class="lead">没有唯一答案。写你真看到的事、真要做的改变、真想对同学说的话。三句都写，但不必和第 6 关的句型一模一样。</p>
+    ${T7_TASKS.map(t7Line).join('')}
+  </div>
+
+  <div class="card">
+    <h3>3 · 连成段落</h3>
+    <p class="lead">把三句接成 4—6 句的小段落，可以再加一句自己的解释。这一关没有“标准答案”，只有两种不同水平的写法供你比较。</p>
+    <div class="ansline"><textarea data-input="m7free" data-m7="para" style="min-height:150px" placeholder="Start with one of your three sentences…">${esc(s.para || '')}</textarea></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn alt" data-act="m7-uselines">用上面三句开头</button>
+      <button class="btn ghostbtn sm" data-act="m7-parasample">${UI.m7para ? '收起对比' : '看看两种写法'}</button>
+      <span class="small muted" data-wc="para">${words(s.para || '')} words</span>
+    </div>
+    ${UI.m7para ? `<div class="t7cmp" style="margin-top:12px">
+      <div class="box"><b>写法 A：够用，但像清单</b><p style="margin:8px 0 0">${esc(T7_PARAS.basic)}</p></div>
+      <div class="box"><b>写法 B：有场景、有代价、有自己的声音</b><p style="margin:8px 0 0">${esc(T7_PARAS.strong)}</p></div>
+    </div>
+    <p class="small muted" style="margin-top:10px">差别不在用了几个高级词：B 开头先给一个具体画面，中间用 By doing 把两个动作连起来，最后用 Only when 把“我们”写进去。你的版本不必写成 B，但至少要有一句让人看见画面。</p>` : ''}
+  </div>`;
+}
+
+/* =========================================================
+   Module 8 · Independent Writing
+   ========================================================= */
+function renderM8() {
+  const s = state.m8;
+  const wc = words(s.draft);
+  const showModel = !!UI.showModel;
+  const hl = s.hl || 'none';
+  let modelBody = '';
+  if (showModel) {
+    modelBody = `<div class="card">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <h3>教师范文（PDF 第 10 页）</h3>
+        <div class="row">
+          <button class="btn ghostbtn sm" data-act="m8-hl" data-hl="psa" ${hl === 'psa' ? 'style="background:#e8f4ec;border-color:#8ec6a4"' : ''}>标注 P / S / A</button>
+          <button class="btn ghostbtn sm" data-act="m8-hl" data-hl="pat" ${hl === 'pat' ? 'style="background:#e8f4ec;border-color:#8ec6a4"' : ''}>标注三种句型</button>
+          <button class="btn ghostbtn sm" data-act="m8-hl" data-hl="none">清除标注</button>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i style="background:#fdf0ee"></i>Problem</span>
+        <span><i style="background:#eef8f1"></i>Solution</span>
+        <span><i style="background:#eef4fb"></i>Appeal</span>
+        <span><i style="background:#fdf8e9"></i>目标句型</span>
+      </div>
+      <div class="model">${MODEL.map(b => `<p>${b.s.map(sen => {
+        if (hl === 'psa' && sen.psa) return `<span class="hl-${sen.psa}">${esc(sen.t)}</span> `;
+        if (hl === 'pat' && sen.pat) return sen.pat + ' ';
+        return esc(sen.t) + ' ';
+      }).join('')}</p>`).join('')}</div>
+      <p class="small muted" style="margin:10px 0 0">不要背全文。对照自己的作文看三件事：问题与措施是否一一对应；句型是否用对；号召是否落在“责任 + 行动”。</p>
+    </div>`;
+  }
+  $('#m8').innerHTML = `
+  <div class="card">
+    <h3>The task (2024 Tianjin)</h3>
+    <div class="exam" style="background:#fff">
+      <p>${esc(EXAM.prompt)}</p>
+      ${EXAM.points.map(p => `<div style="font-size:14px">${esc(p)}</div>`).join('')}
+      <p class="en">${esc(EXAM.note)}</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Planning card</h3>
+    <p class="lead">Think about the content first. Only the Chinese framework is given — no English sentences.</p>
+    <table class="rep">
+      <tr><th>Part</th><th>What you must do</th></tr>
+      ${PLAN_CARD.map(p => `<tr><td style="white-space:nowrap;font-weight:600">${esc(p.k)}</td><td>${esc(p.v)}</td></tr>`).join('')}
+    </table>
+  </div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h3>Your speech</h3>
+      <span class="wc">Words <b id="wc-num">${wc}</b> / 100</span>
+    </div>
+    <textarea class="essay" data-input="m8" placeholder="My fellow students,&#10;&#10;...">${esc(s.draft)}</textarea>
+    <div class="row" style="margin-top:12px">
+      <button class="btn alt" data-act="m8-model">${showModel ? 'Hide the model essay' : 'Finished? See the model essay'}</button>
+      <button class="btn ghostbtn sm" data-act="m8-copy-plan">Print this page</button>
+      <span class="small muted">Saved automatically in this browser</span>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Self-check</h3>
+    <ul class="checklist">
+      ${CHECKLIST.map((c, i) => `<li><input type="checkbox" data-check="${i}" ${s.checks.indexOf(i) >= 0 ? 'checked' : ''}><span>${esc(c)}</span></li>`).join('')}
+    </ul>
+  </div>
+  ${modelBody}
+  <div class="card only-teacher">
+    <h3>教师评语（手动填写）</h3>
+    <p class="lead">系统不会自动给作文打分。请在这里记录真实判断：内容是否对应、句型是否准确、词块是否被主动调用。</p>
+    <textarea class="essay" style="min-height:120px" data-input="m8notes" placeholder="例：第二段措施与问题不对应；Only when 从句未倒装；建议下次重点练 by doing 的两个动作并列。">${esc(s.notes)}</textarea>
+  </div>`;
+  const n = $('#wc-num');
+  if (n) n.style.color = wc >= 100 ? '#2c6b45' : (wc >= 80 ? '#b7791f' : '#b3453a');
+}
+
+/* =========================================================
+   Module 9 · Learning Report
+   ========================================================= */
+const CHUNK_USAGE = {
+  c1: /lights?\s+(still\s+)?on|leave\s+the\s+lights/,
+  c2: /switch(ing)?\s+off/,
+  c3: /\burge\b/,
+  c4: /stand-?by/,
+  c5: /unplug/,
+  c6: /false\s+belief/,
+  c7: /disposable/,
+  c8: /leftover/,
+  c9: /small\s+change|start\s+with/,
+  c10: /thrown?\s+away/,
+  c11: /reusable/,
+  c12: /encourage/,
+  c13: /waste\s+(electricity|energy|food)/,
+  c14: /renewable/
+};
+function computeStats() {
+  const recOk = RECALL.filter(r => state.m2.recall[r.id] && state.m2.recall[r.id].ok).length;
+  const wcOk = WORDCHUNK.filter(r => state.m2.wc[r.id] && state.m2.wc[r.id].ok).length;
+  const placed = CHUNKS.filter(c => state.m3.placed[c.id] === c.cat).length;
+  const fillOk = CLS_FILL.filter(f => Number(state.m3.fill[f.id]) === f.a).length;
+  const pairs = MATCH.left.filter(l => state.m4.pairs[l.id] === MATCH.answer[l.id]).length;
+  const blanksOk = CLOZE_BLANKS.filter(b => state.m5.blanks[b.id] === b.a).length;
+  const subsOk = SUBQ.filter(q => Number(state.m5.sub[q.id]) === q.a).length;
+  const found = (state.m5.found || []).length;
+  const patOk = PATTERNS.reduce((n, p) => n + p.practices.filter(x => state.m6.res[x.id] && state.m6.res[x.id].ok).length, 0);
+  const t7lines = T7_TASKS.filter(t => words(state.m7[t.id] || '') >= 6).length;
+  const t7para = words(state.m7.para || '');
+  const w = words(state.m8.draft);
+  return { recOk, wcOk, placed, fillOk, pairs, blanksOk, subsOk, found, patOk, t7lines, t7para, w };
+}
+function chunkLevel(c, st) {
+  const seenCard = VOCAB.some(v => v.chunk === c.t && state.m2.seen.indexOf(v.id) >= 0);
+  const placed = state.m3.placed[c.id] === c.cat;
+  let lvl = 0;
+  if (seenCard || placed || state.m3.attempts > 0) lvl = 1;
+  const rec = RECALL.concat(WORDCHUNK).find(r => r.a === c.t);
+  if (rec && state.m2.recall[rec.id] && state.m2.recall[rec.id].ok) lvl = Math.max(lvl, 2);
+  if (rec && state.m2.wc[rec.id] && state.m2.wc[rec.id].ok) lvl = Math.max(lvl, 2);
+  const inCloze = CLOZE_BLANKS.some(b => b.a === c.t || b.a.indexOf(c.t) >= 0 || c.t.indexOf(b.a) >= 0);
+  if (placed || (inCloze && state.m5.clozeOk)) lvl = Math.max(lvl, 3);
+  const outputs = [];
+  PATTERNS.forEach(p => p.practices.forEach(x => { const r = state.m6.res[x.id]; if (r && r.ok) outputs.push(state.m6.ans[x.id] || ''); }));
+  T7_TASKS.forEach(t => outputs.push(state.m7[t.id] || ''));
+  outputs.push(state.m7.para || '');
+  outputs.push(state.m8.draft || '');
+  const re = CHUNK_USAGE[c.id];
+  if (re && outputs.some(o => re.test(norm(o)))) lvl = 4;
+  return lvl;
+}
+function renderM9() {
+  const st = computeStats();
+  const errs = Object.keys(state.err).map(k => [k, state.err[k]]).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const pct = (a, b) => Math.round(a / b * 100) + '%';
+  const rows = [
+    ['词块配对（中文 → 英文）', `${st.recOk} / 8`, pct(st.recOk, 8), '模块 2 第二轮'],
+    ['单词 → 词块', `${st.wcOk} / 6`, pct(st.wcOk, 6), '模块 2 第三轮'],
+    ['词块功能分类', `${st.placed} / 14`, pct(st.placed, 14), '模块 3'],
+    ['功能归纳填空', `${st.fillOk} / 3`, pct(st.fillOk, 3), '模块 3'],
+    ['问题—措施配对', `${st.pairs} / 4`, pct(st.pairs, 4), '模块 4'],
+    ['语篇填空', `${st.blanksOk} / 10`, pct(st.blanksOk, 10), '模块 5 Step 1'],
+    ['段落功能判断', `${st.subsOk} / 3`, pct(st.subsOk, 3), '模块 5 Step 2'],
+    ['词块提取', `${st.found} / 7`, pct(st.found, 7), '模块 5 Step 3'],
+    ['段落结构归纳', state.m5.structOk ? '已完成' : '未完成', state.m5.structOk ? '100%' : '0%', '模块 5 Step 4'],
+    ['句型仿写', `${st.patOk} / 6`, pct(st.patOk, 6), '模块 6'],
+    ['迁移写作：自写三句', `${st.t7lines} / 3`, pct(st.t7lines, 3), '模块 7 Step 2'],
+    ['迁移段落字数', `${st.t7para} 词`, st.t7para >= 60 ? '已展开' : (st.t7para > 0 ? '待补充' : '未写'), '模块 7 Step 3'],
+    ['最终写作字数', `${st.w} 词`, st.w >= 100 ? '达标' : (st.w >= 80 ? '接近' : '不足'), '模块 8']
+  ];
+  const lvlName = ['0 未接触', '1 看到能理解', '2 中文能回忆', '3 语境中使用', '4 新情境迁移'];
+  $('#m9').innerHTML = `
+  <div class="card">
+    <h3>学习数据总览</h3>
+    <div class="statgrid">
+      <div class="stat"><div class="k">已完成模块</div><div class="v">${NAV.filter(n => moduleDone(n.id)).length}<small> / 9</small></div></div>
+      <div class="stat"><div class="k">语篇填空</div><div class="v">${st.blanksOk}<small> / 10</small></div></div>
+      <div class="stat"><div class="k">句型仿写通过</div><div class="v">${st.patOk}<small> / 6</small></div></div>
+      <div class="stat"><div class="k">写作词数</div><div class="v">${st.w}<small> 词</small></div></div>
+    </div>
+    <table class="rep">
+      <tr><th>项目</th><th>完成</th><th>正确率</th><th>来源</th></tr>
+      ${rows.map(r => `<tr><td>${esc(r[0])}</td><td class="num">${esc(r[1])}</td><td class="num">${esc(r[2])}</td><td class="small muted">${esc(r[3])}</td></tr>`).join('')}
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>易错词块</h3>
+    ${errs.length ? `<p class="lead">按错误次数排序。下次复习先看这些。</p>
+      <table class="rep"><tr><th>词块 / 句子</th><th>错误次数</th></tr>
+      ${errs.map(e => `<tr><td>${esc(e[0])}</td><td class="num">${e[1]}</td></tr>`).join('')}</table>`
+      : '<p class="empty-note">还没有错误记录。完成前面的练习后，这里会记录放错分类、填错空格、写错句型的项目。</p>'}
+  </div>
+
+  <div class="card">
+    <h3>词块掌握等级（系统估算）</h3>
+    <p class="lead">等级只是根据本页操作做的估算，不代表真实掌握。真正的检验是：在没有任何提示的新情境里，学生能不能自己调用。</p>
+    <table class="rep">
+      <tr><th>词块</th><th>等级</th><th>依据</th></tr>
+      ${CHUNKS.map(c => {
+        const lv = chunkLevel(c, st);
+        return `<tr><td>${esc(c.t)}</td><td><span class="lvl l${lv}">${lvlName[lv]}</span></td><td class="small muted">${lv >= 4 ? '在写作或迁移句中主动使用' : lv === 3 ? '分类正确 / 语境中使用' : lv === 2 ? '中文 → 英文答对' : lv === 1 ? '看过卡片或尝试过分类' : '本页无记录'}</td></tr>`;
+      }).join('')}
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>等级说明</h3>
+    <table class="rep">
+      <tr><th>等级</th><th>含义</th><th>怎么才算达到</th></tr>
+      <tr><td><span class="lvl l0">0</span></td><td>不认识</td><td>没有接触过</td></tr>
+      <tr><td><span class="lvl l1">1</span></td><td>看到英文能理解</td><td>看卡片时能看懂中文意思</td></tr>
+      <tr><td><span class="lvl l2">2</span></td><td>看到中文能回忆英文</td><td>中文提示下写出词块</td></tr>
+      <tr><td><span class="lvl l3">3</span></td><td>能在语境中正确使用</td><td>分类、填空、仿写正确</td></tr>
+      <tr><td><span class="lvl l4">4</span></td><td>能在新情境中主动迁移</td><td>校园情境 / 独立写作中自己用出来</td></tr>
+    </table>
+    <p class="small muted" style="margin:10px 0 0">点击过卡片不等于掌握；选择题正确也不等于能独立输出。下次课建议先用“易错词块”做中文提示默写，再检查写作中是否真的用上。</p>
+    <div class="row no-print" style="margin-top:14px">
+      <button class="btn" data-act="m9-print">打印 / 导出为 PDF</button>
+      <button class="btn ghostbtn sm" data-act="go" data-mod="m8">回到写作</button>
+    </div>
+  </div>`;
+}
+
+/* =========================================================
+   EVENTS · 统一事件委托
+   ========================================================= */
+document.addEventListener('click', function (e) {
+  const t = e.target.closest('[data-act]');
+  if (!t) return;
+  const act = t.dataset.act;
+
+  if (act === 'go') { navigate(t.dataset.mod); return; }
+
+  if (act === 'm1-opt') {
+    if (state.m1.checked) { toast('已经检查过了，点“重做”可以再选'); return; }
+    const qid = t.dataset.q, i = Number(t.dataset.i);
+    const arr = state.m1.ans[qid] || [];
+    const k = arr.indexOf(i);
+    if (k >= 0) arr.splice(k, 1); else arr.push(i);
+    state.m1.ans[qid] = arr; save(); rerender(); return;
+  }
+  if (act === 'm1-check') {
+    const empty = M1_QUESTIONS.filter(q => (state.m1.ans[q.id] || []).length === 0);
+    if (empty.length) { toast('每一题至少选一个再检查'); return; }
+    state.m1.checked = true; save(); rerender();
+    if (m1AllRight()) toast('三个问题都想清楚了'); else jumpToError();
+    return;
+  }
+  if (act === 'm1-reset') { state.m1 = { ans: {}, checked: false }; save(); rerender(); return; }
+
+  if (act === 'm2-card') {
+    const id = t.dataset.id;
+    if (state.m2.seen.indexOf(id) < 0) { state.m2.seen.push(id); save(); }
+    rerender();
+    return;
+  }
+  if (act === 'm2-recall' || act === 'm2-wc') {
+    const kind = act === 'm2-recall' ? 'recall' : 'wc';
+    const bank = kind === 'recall' ? RECALL : WORDCHUNK;
+    const item = bank.find(x => x.id === t.dataset.id);
+    if (!item) return;
+    const store = kind === 'recall' ? state.m2.recall : state.m2.wc;
+    const prev = store[item.id];
+    if (prev && prev.ok) return;
+    const ok = t.dataset.t === item.a;
+    store[item.id] = { pick: t.dataset.t, ok: ok, tries: (prev ? prev.tries : 0) + 1 };
+    if (!ok) addErr(item.a);
+    save(); rerender();
+    if (!ok) jumpToError();
+    return;
+  }
+
+  if (act === 'm2-reset') {
+    state.m2.recall = {}; state.m2.wc = {};
+    save(); rerender(); toast('已清空两轮作答，可重新练习'); return;
+  }
+
+  if (act === 'm3-chip') {
+    UI.m3sel = (UI.m3sel === t.dataset.id) ? null : t.dataset.id;
+    rerender(); return;
+  }
+  if (act === 'm3-drop') {
+    if (e.target.closest('.chunkchip')) return;
+    if (!UI.m3sel) { toast('先点一个词块，再点分类框'); return; }
+    placeChunk(t.dataset.cat, UI.m3sel); return;
+  }
+  if (act === 'm3-reset') {
+    state.m3 = { placed: {}, attempts: 0, fill: {} };
+    UI.m3msg = null; UI.m3sel = null;
+    save(); rerender(); toast('已清空分类，可重新练习'); return;
+  }
+  if (act === 'm3-fill') {
+    const f = CLS_FILL.find(x => x.id === t.dataset.id);
+    const val = Number(t.dataset.i);
+    state.m3.fill[t.dataset.id] = val;
+    if (val !== f.a) addErr('分类归纳：' + f.cn);
+    save(); rerender();
+    if (val !== f.a) jumpToError();
+    return;
+  }
+
+  if (act === 'm4-left') { UI.m4left = (UI.m4left === t.dataset.id) ? null : t.dataset.id; rerender(); return; }
+  if (act === 'm4-right') {
+    if (!UI.m4left) { toast('先点左边的一个问题'); return; }
+    const left = UI.m4left, right = t.dataset.id;
+    if (MATCH.answer[left] === right) {
+      state.m4.pairs[left] = right;
+      UI.m4left = null;
+      UI.m4msg = { cls: 'ok', html: `<b>配对正确。</b>${esc(MATCH.left.find(l => l.id === left).t)} → ${esc(MATCH.right.find(r => r.id === right).t)}。` };
+    } else {
+      addErr('问题—措施：' + MATCH.left.find(l => l.id === left).t);
+      UI.m4msg = { cls: 'bad', html: `<b>这一组不对应。</b>${esc(MATCH.left.find(l => l.id === left).t)} 需要的是能直接解决它的措施，再想想真正被浪费的是什么。` };
+    }
+    save(); rerender();
+    if (UI.m4msg.cls === 'bad') jumpToError();
+    return;
+  }
+  if (act === 'm4-counter') {
+    const i = Number(t.dataset.i);
+    state.m4.counter = i;
+    if (!COUNTER.opts[i].ok) addErr('反例判断：措施不回应问题');
+    save(); rerender();
+    if (!COUNTER.opts[i].ok) jumpToError();
+    return;
+  }
+  if (act === 'm4-reset') { state.m4 = { pairs: {}, counter: null, done: false }; UI.m4msg = null; save(); rerender(); return; }
+
+  if (act === 'm5-bank') { fillBlank(t.dataset.t); return; }
+  if (act === 'm5-blank') {
+    if (state.m5.clozeOk) { toast('这一题已经全对，不用再改'); return; }
+    const id = t.dataset.id;
+    if (state.m5.blanks[id]) { delete state.m5.blanks[id]; state.m5.checked = false; UI.m5active = id; save(); rerender(); return; }
+    UI.m5active = id; rerender(); return;
+  }
+  if (act === 'm5-check') {
+    if (Object.keys(state.m5.blanks).length < 10) { toast('还有空格没填'); return; }
+    let allOk = true;
+    CLOZE_BLANKS.forEach(b => { if (state.m5.blanks[b.id] !== b.a) { allOk = false; addErr(b.a); } });
+    state.m5.checked = true;
+    if (allOk) state.m5.clozeOk = true;
+    save(); rerender();
+    if (!allOk) jumpToError(); else toast('全对，进入逐段理解');
+    return;
+  }
+  if (act === 'm5-reset') {
+    state.m5.blanks = {}; state.m5.checked = false; state.m5.clozeOk = false; UI.m5active = null;
+    save(); rerender(); return;
+  }
+  if (act === 'm5-sub') {
+    const id = t.dataset.id, i = Number(t.dataset.i);
+    state.m5.sub[id] = i;
+    const q = SUBQ.find(x => x.id === id);
+    if (i !== q.a) addErr('段落功能：' + q.q);
+    save(); rerender();
+    if (i !== q.a) jumpToError();
+    return;
+  }
+  if (act === 'm5-hot') {
+    const k = t.dataset.k;
+    state.m5.found = state.m5.found || [];
+    if (state.m5.found.indexOf(k) < 0) state.m5.found.push(k);
+    save(); rerender(); return;
+  }
+  if (act === 'st-chip') { UI.structSel = (UI.structSel === t.dataset.id) ? null : t.dataset.id; rerender(); return; }
+  if (act === 'st-drop') {
+    if (e.target.closest('.chunkchip')) return;
+    if (!UI.structSel) { toast('先点一个段落，再点分类框'); return; }
+    const blk = STRUCTURE.find(x => x.id === UI.structSel);
+    const cat = t.dataset.cat;
+    if (blk.cat === cat) {
+      state.m5.struct[blk.id] = cat;
+      UI.structSel = null;
+      UI.stmsg = { cls: 'ok', html: `<b>${esc(blk.label)}</b> 属于 ${cat}。` };
+      if (STRUCTURE.every(x => state.m5.struct[x.id] === x.cat)) state.m5.structOk = true;
+    } else {
+      addErr('段落结构：' + blk.label);
+      UI.stmsg = { cls: 'bad', html: `<b>${esc(blk.label)}</b> 不是 ${CATS[cat].name}。想一想这一段主要在“摆现象”“给办法”还是“推着读者行动”。` };
+    }
+    save(); rerender();
+    if (UI.stmsg.cls === 'bad') jumpToError();
+    return;
+  }
+
+  if (act === 'm6-check') { checkPractice(t.dataset.pid); return; }
+  if (act === 'm6-reveal') {
+    UI.reveal = UI.reveal || {};
+    UI.reveal[t.dataset.pid] = !UI.reveal[t.dataset.pid];
+    rerender(); return;
+  }
+
+  if (act === 'm7-chunk') {
+    const c = T7_BANK.find(x => x.id === t.dataset.id);
+    if (!c) return;
+    const target = UI.m7focus || 'l1';
+    const cur = state.m7[target] || '';
+    state.m7[target] = (cur.trim() ? cur.replace(/\s+$/, '') + ' ' : '') + c.en + ' ';
+    save(); rerender();
+    const el = document.querySelector('[data-m7="' + target + '"]');
+    if (el) { el.focus(); try { el.setSelectionRange(el.value.length, el.value.length); } catch (err) {} }
+    toast('已插入到' + (target === 'para' ? '段落' : '第 ' + target.slice(1) + ' 句'));
+    return;
+  }
+  if (act === 'm7-checkline') {
+    state.m7.chk = state.m7.chk || {};
+    state.m7.chk[t.dataset.id] = true;
+    save(); rerender(); return;
+  }
+  if (act === 'm7-sample') {
+    state.m7.shown = state.m7.shown || {};
+    state.m7.shown[t.dataset.id] = !state.m7.shown[t.dataset.id];
+    save(); rerender(); return;
+  }
+  if (act === 'm7-uselines') {
+    const lines = T7_TASKS.map(x => (state.m7[x.id] || '').trim()).filter(Boolean);
+    if (!lines.length) { toast('先把三句写出来'); return; }
+    const old = (state.m7.para || '').trim();
+    state.m7.para = lines.join(' ') + (old ? '\n' + old : '');
+    save(); rerender(); return;
+  }
+  if (act === 'm7-parasample') { UI.m7para = !UI.m7para; rerender(); return; }
+
+  if (act === 'm8-model') { UI.showModel = !UI.showModel; rerender(); return; }
+  if (act === 'm8-hl') { state.m8.hl = t.dataset.hl; save(); rerender(); return; }
+  if (act === 'm8-copy-plan') { window.print(); return; }
+  if (act === 'm9-print') { window.print(); return; }
+});
+
+/* 输入（不重渲染，避免光标跳动） */
+let saveTimer = null;
+function queueSave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { save(); }, 320);
+}
+document.addEventListener('focusin', function (e) {
+  const el = e.target;
+  if (el.dataset && el.dataset.input === 'm7free' && el.dataset.m7) {
+    UI.m7focus = el.dataset.m7;
+    const tg = document.querySelector('#m7-target');
+    if (tg) tg.textContent = '当前插入到：' + (UI.m7focus === 'para' ? '段落' : '第 ' + UI.m7focus.slice(1) + ' 句');
+  }
+});
+document.addEventListener('input', function (e) {
+  const el = e.target;
+  if (el.dataset.input === 'm6') {
+    const pid = el.dataset.pid;
+    state.m6.ans[pid] = el.value;
+    if (state.m6.res[pid]) delete state.m6.res[pid];
+    queueSave();
+    return;
+  }
+  if (el.dataset.input === 'm7free') {
+    const k = el.dataset.m7;
+    state.m7[k] = el.value;
+    const wcEl = document.querySelector('[data-wc="' + k + '"]');
+    if (wcEl) wcEl.textContent = words(el.value) + ' words';
+    queueSave();
+    return;
+  }
+  if (el.dataset.input === 'm8') {
+    state.m8.draft = el.value;
+    const wc = words(el.value);
+    const n = $('#wc-num');
+    if (n) { n.textContent = wc; n.style.color = wc >= 100 ? '#2c6b45' : (wc >= 80 ? '#b7791f' : '#b3453a'); }
+    queueSave();
+    return;
+  }
+  if (el.dataset.input === 'm8notes') {
+    state.m8.notes = el.value;
+    queueSave();
+    return;
+  }
+});
+document.addEventListener('change', function (e) {
+  const el = e.target;
+  if (el.dataset && el.dataset.check != null) {
+    const i = Number(el.dataset.check);
+    const idx = state.m8.checks.indexOf(i);
+    if (el.checked && idx < 0) state.m8.checks.push(i);
+    if (!el.checked && idx >= 0) state.m8.checks.splice(idx, 1);
+    save();
+  }
+});
+
+/* 模式切换、清除记录、打印 */
+$('#modeswitch').addEventListener('click', function (e) {
+  const b = e.target.closest('[data-mode]');
+  if (!b) return;
+  state.mode = b.dataset.mode;
+  save();
+  updateChrome(); renderCurrent();
+  toast(state.mode === 'teacher' ? '教师模式：答案与讲解全部可见' : '学生模式：答案默认隐藏');
+});
+$('#btn-clear').addEventListener('click', function () {
+  if (!confirm('清除本机保存的全部做题记录？此操作不可撤销。')) return;
+  try { localStorage.removeItem(LS_KEY); localStorage.removeItem(LS_KEY + '_ts'); } catch (err) {}
+  state = blankState();
+  UI = { m3sel: null, m3msg: null, m5active: null, m4left: null, m7left: null, m7rleft: null, structSel: null };
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  toast('记录已清除');
+});
+$('#btn-print').addEventListener('click', function () { window.print(); });
+
+/* 拖拽（同时支持点击操作） */
+document.addEventListener('dragstart', function (e) {
+  const chip = e.target.closest('.chunkchip');
+  if (!chip || !chip.dataset.id) return;
+  e.dataTransfer.setData('text/plain', chip.dataset.id);
+  e.dataTransfer.effectAllowed = 'move';
+  chip.classList.add('drag');
+});
+document.addEventListener('dragend', function (e) {
+  const chip = e.target.closest('.chunkchip');
+  if (chip) chip.classList.remove('drag');
+});
+document.addEventListener('dragover', function (e) {
+  const zone = e.target.closest('[data-drop]');
+  if (!zone) return;
+  e.preventDefault();
+  zone.classList.add('over');
+});
+document.addEventListener('dragleave', function (e) {
+  const zone = e.target.closest('[data-drop]');
+  if (zone) zone.classList.remove('over');
+});
+document.addEventListener('drop', function (e) {
+  const zone = e.target.closest('[data-drop]');
+  if (!zone) return;
+  e.preventDefault();
+  zone.classList.remove('over');
+  const id = e.dataTransfer.getData('text/plain');
+  if (!id) return;
+  const d = zone.dataset.drop || '';
+  if (d.indexOf('cat-') === 0) { UI.m3sel = id; placeChunk(d.slice(4), id); }
+  else if (d.indexOf('st-') === 0) { UI.structSel = id; placeStruct(d.slice(3), id); }
+});
+function placeStruct(cat, id) {
+  const blk = STRUCTURE.find(x => x.id === id);
+  if (!blk || state.m5.struct[id]) return;
+  if (blk.cat === cat) {
+    state.m5.struct[id] = cat;
+    UI.structSel = null;
+    UI.stmsg = { cls: 'ok', html: `<b>${esc(blk.label)}</b> 属于 ${cat}。` };
+    if (STRUCTURE.every(x => state.m5.struct[x.id] === x.cat)) state.m5.structOk = true;
+  } else {
+    addErr('段落结构：' + blk.label);
+    UI.stmsg = { cls: 'bad', html: `<b>${esc(blk.label)}</b> 不是 ${CATS[cat].name}。` };
+  }
+  save(); rerender();
+  if (UI.stmsg.cls === 'bad') jumpToError();
+}
+
+/* 空格键无障碍：Enter 触发按钮默认行为已足够，这里补齐拖拽区域的键盘提示 */
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') { UI.m3sel = null; UI.structSel = null; UI.m4left = null; UI.m7left = null; }
+});
+
+/* 启动 */
+(function init() {
+  loadState();
+  if (!NAV.some(n => n.id === state.module)) state.module = 'm1';
+  renderAll();
+})();
+</script>
+</body>
+</html>
+<!-- （注：内容由AI生成） -->

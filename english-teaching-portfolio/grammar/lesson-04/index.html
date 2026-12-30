@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简单句与复合句转换 · 判断路径精讲</title>
+    <style>
+        :root {
+            --bg: #FFFDF7;
+            --card-bg: #FFFFFF;
+            --text: #2C2C2C;
+            --text-light: #555;
+            --primary: #1B3A5C;
+            --primary-light: #2C5F8A;
+            --accent: #FFF3C4;
+            --accent-border: #F0D970;
+            --blue: #1565C0;
+            --red: #C62828;
+            --green: #2E7D32;
+            --success-bg: #E8F5E9;
+            --error-bg: #FFEBEE;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.10);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            font-family: var(--font);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 60px;
+        }
+
+        /* 顶部导航 */
+        .top-nav {
+            background: var(--primary);
+            color: #fff;
+            padding: 16px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+        }
+        .top-nav .title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+        .top-nav .subtitle {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-top: 2px;
+        }
+        .top-nav .anchors {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        .top-nav .anchors a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.85rem;
+            opacity: 0.85;
+            padding: 4px 0;
+            border-bottom: 2px solid transparent;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        .top-nav .anchors a:hover,
+        .top-nav .anchors a.active {
+            opacity: 1;
+            border-bottom-color: #FFD54F;
+        }
+
+        /* 进度条 */
+        .progress-bar-wrap {
+            background: #fff;
+            padding: 12px 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        .progress-step {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #f5f5f5;
+            transition: var(--transition);
+            cursor: default;
+            white-space: nowrap;
+        }
+        .progress-step.active {
+            background: var(--primary);
+            color: #fff;
+            font-weight: 600;
+        }
+        .progress-step.done {
+            background: #E8F5E9;
+            color: var(--green);
+            font-weight: 600;
+        }
+        .progress-arrow {
+            color: #ccc;
+            font-weight: bold;
+        }
+
+        /* 主容器 */
+        .main-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px 16px;
+        }
+
+        /* 卡片 */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px 22px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid #f0f0f0;
+        }
+        .card:hover {
+            box-shadow: var(--shadow-hover);
+        }
+        .card h2 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card h3 {
+            font-size: 1.05rem;
+            color: #333;
+            margin: 12px 0 6px;
+        }
+        .card p {
+            margin: 6px 0;
+            color: var(--text-light);
+        }
+
+        /* 折叠区 */
+        .collapsible-header {
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 0;
+            transition: var(--transition);
+        }
+        .collapsible-header:hover {
+            color: var(--primary-light);
+        }
+        .collapsible-header .icon {
+            transition: var(--transition);
+            font-size: 1.2rem;
+            color: #888;
+        }
+        .collapsible-header.open .icon {
+            transform: rotate(180deg);
+        }
+        .collapsible-body {
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+            padding-top: 0;
+        }
+        .collapsible-body.open {
+            max-height: 2000px;
+            padding-top: 12px;
+        }
+
+        /* 高亮公式 */
+        .formula-box {
+            background: var(--accent);
+            border-left: 4px solid var(--accent-border);
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            margin: 10px 0;
+            font-size: 1rem;
+        }
+        .formula-box .blue {
+            color: var(--blue);
+            font-weight: 700;
+        }
+        .formula-box .red {
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        /* 口诀 */
+        .mnemonic {
+            background: #F3F8FF;
+            border-radius: var(--radius-sm);
+            padding: 12px 16px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--primary);
+            text-align: center;
+            margin: 8px 0;
+            letter-spacing: 0.03em;
+        }
+
+        /* 按钮 */
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 24px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            transition: var(--transition);
+            text-align: center;
+            min-height: 48px;
+            line-height: 1.4;
+            font-family: var(--font);
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 14px rgba(27, 58, 92, 0.25);
+        }
+        .btn-outline {
+            background: #fff;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        .btn-outline:hover {
+            background: #f5f8fb;
+            transform: translateY(-1px);
+        }
+        .btn-small {
+            padding: 8px 16px;
+            min-height: 40px;
+            font-size: 0.85rem;
+            border-radius: 20px;
+        }
+        .btn-success {
+            background: var(--green);
+            color: #fff;
+        }
+        .btn-success:hover {
+            opacity: 0.9;
+        }
+        .btn:active {
+            transform: scale(0.97);
+            transition: transform 0.1s;
+        }
+
+        /* 双模式入口 */
+        .mode-entry {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 16px 0;
+        }
+        @media (max-width: 500px) {
+            .mode-entry {
+                grid-template-columns: 1fr;
+            }
+        }
+        .mode-card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid #e0e0e0;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            text-decoration: none;
+            color: var(--text);
+        }
+        .mode-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+        .mode-card .emoji {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .mode-card .mode-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+        .mode-card .mode-desc {
+            font-size: 0.85rem;
+            color: #777;
+            margin-top: 4px;
+        }
+
+        /* 判断训练器 */
+        .trainer-step {
+            background: #fafafa;
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            margin: 8px 0;
+            border: 1px solid #eee;
+            transition: var(--transition);
+        }
+        .trainer-step.current {
+            border-color: var(--primary);
+            background: #f8faff;
+            box-shadow: 0 0 0 3px rgba(27, 58, 92, 0.08);
+        }
+        .trainer-step .step-label {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+        }
+        .trainer-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+        .trainer-option {
+            padding: 10px 18px;
+            border-radius: 20px;
+            border: 2px solid #ddd;
+            background: #fff;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            min-height: 44px;
+            font-family: var(--font);
+            font-size: 0.9rem;
+            touch-action: manipulation;
+        }
+        .trainer-option:hover {
+            border-color: var(--primary);
+            background: #f5f8fb;
+        }
+        .trainer-option.selected {
+            border-color: var(--primary);
+            background: #E3EDF7;
+            color: var(--primary);
+        }
+        .trainer-option.correct {
+            border-color: var(--green) !important;
+            background: #E8F5E9 !important;
+            color: var(--green) !important;
+        }
+        .trainer-option.wrong {
+            border-color: var(--red) !important;
+            background: #FFEBEE !important;
+            color: var(--red) !important;
+        }
+        .feedback-box {
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            margin-top: 8px;
+            font-weight: 600;
+            display: none;
+        }
+        .feedback-box.show {
+            display: block;
+        }
+        .feedback-box.success {
+            background: var(--success-bg);
+            border: 1px solid #A5D6A7;
+            color: #1B5E20;
+        }
+        .feedback-box.error {
+            background: var(--error-bg);
+            border: 1px solid #EF9A9A;
+            color: #B71C1C;
+        }
+
+        /* 知识树 */
+        .tree-branch {
+            border-left: 3px solid #e0e0e0;
+            margin-left: 12px;
+            padding-left: 16px;
+            margin-bottom: 8px;
+            transition: var(--transition);
+        }
+        .tree-branch.locked {
+            opacity: 0.5;
+            pointer-events: none;
+            filter: grayscale(30%);
+        }
+        .tree-branch .branch-header {
+            cursor: pointer;
+            font-weight: 700;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            user-select: none;
+            background: #fff;
+            margin: 4px 0;
+            border: 1px solid #eee;
+        }
+        .tree-branch .branch-header:hover {
+            background: #f9fafb;
+            border-color: #ccc;
+        }
+        .tree-branch .branch-header .arrow {
+            transition: var(--transition);
+            font-size: 0.8rem;
+        }
+        .tree-branch .branch-header.open .arrow {
+            transform: rotate(90deg);
+        }
+        .tree-branch .branch-content {
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.4s ease;
+        }
+        .tree-branch .branch-content.open {
+            max-height: 3000px;
+        }
+        .badge-locked {
+            background: #eee;
+            color: #999;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .badge-star {
+            color: #F9A825;
+            font-size: 0.85rem;
+        }
+
+        /* 禁区 */
+        .danger-zone {
+            background: #FFF5F5;
+            border: 1px solid #FFCDD2;
+            border-radius: var(--radius-sm);
+            padding: 12px 16px;
+            margin: 8px 0;
+        }
+        .danger-zone .label {
+            color: var(--red);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        .danger-zone .wrong-example {
+            text-decoration: line-through;
+            color: #999;
+            font-style: italic;
+        }
+
+        /* 原题展示 */
+        .example-sentence {
+            background: #f9f9f9;
+            border-radius: var(--radius-sm);
+            padding: 12px 16px;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 1rem;
+            letter-spacing: 0.02em;
+            margin: 8px 0;
+            border-left: 3px solid #ddd;
+        }
+
+        /* 答案区 */
+        .answer-reveal {
+            display: none;
+            margin-top: 8px;
+            padding: 14px 16px;
+            background: #F8FAF5;
+            border-radius: var(--radius-sm);
+            border: 1px solid #dde8d0;
+        }
+        .answer-reveal.show {
+            display: block;
+            animation: fadeIn 0.35s ease;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .highlight-blue {
+            color: var(--blue);
+            font-weight: 700;
+        }
+        .highlight-red {
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        /* 句子升级助手 */
+        .assistant-input {
+            width: 100%;
+            min-height: 100px;
+            border: 2px solid #ddd;
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            font-family: var(--font);
+            font-size: 0.95rem;
+            resize: vertical;
+            transition: var(--transition);
+        }
+        .assistant-input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(27, 58, 92, 0.08);
+        }
+        .assistant-result {
+            background: #f9fafb;
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            margin-top: 10px;
+            display: none;
+            border: 1px solid #e0e0e0;
+        }
+        .assistant-result.show {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        /* 自测 */
+        .quiz-item {
+            background: #fff;
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            margin: 12px 0;
+            border: 1px solid #eee;
+            transition: var(--transition);
+        }
+        .quiz-item .q-num {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+        .quiz-input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #ddd;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-family: var(--font);
+            margin: 8px 0;
+            transition: var(--transition);
+        }
+        .quiz-input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        .quiz-feedback {
+            display: none;
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            margin-top: 6px;
+        }
+        .quiz-feedback.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* 上标标注 */
+        .annotation {
+            position: relative;
+            cursor: help;
+            border-bottom: 1px dashed var(--blue);
+            color: var(--blue);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .annotation:hover {
+            background: #E3F2FD;
+            border-radius: 2px;
+            padding: 0 2px;
+            transform: scale(1.02);
+            display: inline-block;
+        }
+        .annotation .tooltip {
+            display: none;
+            position: absolute;
+            bottom: 120%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            z-index: 10;
+            font-weight: 400;
+        }
+        .annotation:hover .tooltip {
+            display: block;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 24px;
+            font-weight: 600;
+            z-index: 200;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            font-size: 0.9rem;
+        }
+        .toast.show {
+            opacity: 1;
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .card {
+                padding: 16px 14px;
+            }
+            .btn {
+                padding: 12px 18px;
+                font-size: 0.9rem;
+                min-height: 46px;
+            }
+            .top-nav .title {
+                font-size: 1.1rem;
+            }
+            .top-nav .anchors {
+                gap: 6px;
+            }
+            .top-nav .anchors a {
+                font-size: 0.75rem;
+                padding: 3px 0;
+            }
+            .trainer-options {
+                flex-direction: column;
+                gap: 6px;
+            }
+            .trainer-option {
+                width: 100%;
+                text-align: center;
+            }
+            .mode-entry {
+                grid-template-columns: 1fr;
+            }
+            .progress-bar-wrap {
+                font-size: 0.75rem;
+                gap: 4px;
+            }
+            .progress-step {
+                padding: 4px 8px;
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+
+<style id="pf-style">
+  .pf-bar{box-sizing:border-box;height:46px;display:flex;align-items:center;gap:14px;padding:0 22px;background:#fbfaf6;border-bottom:1px solid #dce4da;color:#1b2923;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;line-height:1.4;letter-spacing:.01em;position:relative;z-index:2147483000;text-align:left}
+  .pf-bar *{box-sizing:border-box}
+  .pf-bar a{text-decoration:none;color:inherit}
+  .pf-home{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;color:#1e5744!important;font-weight:600;white-space:nowrap}
+  .pf-home:hover{color:#12382c!important}
+  .pf-arrow{font-family:"Noto Serif SC",serif;font-size:15px;line-height:1}
+  .pf-sep{color:#b4c1b6;flex:0 0 auto}
+  .pf-crumb{min-width:0;display:flex;align-items:center;gap:7px;color:#6b7b71;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pf-now{color:#26382f;font-weight:500;overflow:hidden;text-overflow:ellipsis}
+  .pf-links{margin-left:auto;display:flex;align-items:center;gap:16px;flex:0 0 auto;font-size:12px}
+  .pf-links a{color:#2e705a;border-bottom:1px solid transparent;padding-bottom:2px;white-space:nowrap}
+  .pf-links a:hover{border-color:#2e705a}
+  .pf-step{display:inline-flex;align-items:center;gap:4px;background:#eef4ef;border:1px solid #d6e2d7;border-radius:2px;padding:4px 9px!important;color:#1e5744!important}
+  .pf-step:hover{background:#e3eee5}
+  .pf-float{position:fixed;left:16px;bottom:16px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;background:#1e5744;color:#fff!important;text-decoration:none;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;line-height:1;letter-spacing:.04em;padding:9px 12px;border-radius:999px;box-shadow:0 8px 22px rgba(17,48,36,.24);transition:background .2s ease,transform .2s ease}
+  .pf-float:hover{background:#163f31;transform:translateY(-1px)}
+  .pf-float span{font-family:"Noto Serif SC",serif;font-size:14px;line-height:1}
+  
+  @media(max-width:760px){
+    .pf-bar{height:44px;padding:0 14px;gap:10px;font-size:12px}
+    
+    .pf-sep,.pf-crumb .pf-section{display:none}
+    .pf-links{gap:8px;font-size:11px}
+    .pf-links .pf-topic{display:none}
+    .pf-float{left:10px;bottom:10px;padding:8px 10px;font-size:11px}
+  }
+  @media print{
+    .pf-bar,.pf-float{display:none!important}
+    
+  }
+</style>
+</head>
+<body>
+<div class="pf-bar" role="navigation" aria-label="作品集导航"><a class="pf-home" href="../../index.html"><span class="pf-arrow" aria-hidden="true">←</span><span>作品集</span></a><span class="pf-sep" aria-hidden="true">/</span><span class="pf-crumb"><span class="pf-section">03 · 非谓语课程</span><span class="pf-now">L04 · 简单句与复合句转换</span></span><span class="pf-links"><a class="pf-topic" href="../../reading/index.html">阅读</a><a class="pf-topic" href="../../vocabulary/index.html">词汇</a><a class="pf-topic" href="../../grammar/index.html">非谓语</a><a class="pf-step" href="../lesson-03/index.html">← 上一课</a><a class="pf-step" href="../lesson-05/index.html">下一课 →</a></span></div>
+<a class="pf-float" href="../../index.html" aria-label="返回作品集首页"><span aria-hidden="true">↖</span>作品集</a>
+
+    <!-- 顶部导航 -->
+    <nav class="top-nav" id="topNav">
+        <div class="title">简单句 ↔ 复合句 转换精讲</div>
+        <div class="subtitle">一个原理 · 四种方式 · 三个判断步骤</div>
+        <div class="anchors">
+            <a href="#principle">核心原理</a>
+            <a href="#trainer">判断训练</a>
+            <a href="#tree">知识树</a>
+            <a href="#rewrite">综合改写</a>
+            <a href="#quiz">自测挑战</a>
+        </div>
+    </nav>
+
+    <!-- 进度条 -->
+    <div class="progress-bar-wrap" id="progressBar">
+        <span style="font-weight:700;">学习进度：</span>
+        <span class="progress-step active" data-step="1">❶ 判断主语</span>
+        <span class="progress-arrow">→</span>
+        <span class="progress-step" data-step="2">❷ 选择方式</span>
+        <span class="progress-arrow">→</span>
+        <span class="progress-step" data-step="3">❸ 确定形式</span>
+        <span class="progress-arrow">→</span>
+        <span class="progress-step" data-step="4">❹ 综合应用</span>
+    </div>
+
+    <!-- 主容器 -->
+    <div class="main-container">
+
+        <!-- ========== 双模式入口 ========== -->
+        <div class="mode-entry" id="modeEntry">
+            <div class="mode-card" onclick="switchMode('basic')" id="modeBasic">
+                <span class="emoji">🌱</span>
+                <span class="mode-title">基础转换训练</span>
+                <span class="mode-desc">考试得分 · 直接判断主语+主动被动</span>
+            </div>
+            <div class="mode-card" onclick="switchMode('advanced')" id="modeAdvanced">
+                <span class="emoji">🚀</span>
+                <span class="mode-title">高级表达升级</span>
+                <span class="mode-desc">作文优化 · 先判断信息重要性</span>
+            </div>
+        </div>
+        <div id="modeIndicator" style="text-align:center;margin-bottom:12px;font-weight:700;color:var(--primary);display:none;">
+            当前模式：<span id="modeLabel"></span>
+            <button class="btn btn-small btn-outline" onclick="switchMode('basic')" style="margin-left:8px;">切换基础模式</button>
+            <button class="btn btn-small btn-outline" onclick="switchMode('advanced')" style="margin-left:4px;">切换高级模式</button>
+        </div>
+
+        <!-- ========== 核心原理区 ========== -->
+        <div class="card" id="principle">
+            <h2>💡 核心原理</h2>
+            <div class="collapsible-header open" onclick="toggleCollapse(this)">
+                <span>📌 压缩不是必须的！先问：这个信息重要吗？</span>
+                <span class="icon">▼</span>
+            </div>
+            <div class="collapsible-body open">
+                <p><strong>重要信息 → 保留从句</strong>（核心身份、关键动作）</p>
+                <div class="example-sentence">✅ The man <span class="highlight-red">who saved my life</span> is my father. <br><small style="color:#888;">（"救我的人"是核心身份，不宜压缩）</small></div>
+                <p style="margin-top:10px;"><strong>次要背景 → 可以压缩</strong>（补充位置、伴随状态）</p>
+                <div class="example-sentence">✅ The book <span class="highlight-red">that lies on the desk</span> is mine. <br>→ The book <span class="highlight-blue">lying on the desk</span> is mine. <small style="color:#888;">（位置是补充信息，可压缩）</small></div>
+                <div class="mnemonic">🎯 转换是为表达服务，不是炫技。</div>
+            </div>
+
+            <div class="collapsible-header" onclick="toggleCollapse(this)" style="margin-top:12px;">
+                <span>📌 如果可以压缩，再看主语：同名还是异名？</span>
+                <span class="icon">▼</span>
+            </div>
+            <div class="collapsible-body">
+                <div class="formula-box">
+                    从句主语 <strong>=</strong> 主句主语 → <span class="blue">可以删</span>（用非谓语）<br>
+                    从句主语 <strong>≠</strong> 主句主语 → <span class="red">必须留</span>（用独立主格/with）
+                </div>
+                <div class="mnemonic">同主语看删不删，异主语看留不留；删完看关系，主动<span class="blue">doing</span>，被动<span class="blue">done</span>。</div>
+            </div>
+
+            <div class="collapsible-header" onclick="toggleCollapse(this)" style="margin-top:12px;">
+                <span>🗺️ 四种压缩方式地图（点击展开）</span>
+                <span class="icon">▼</span>
+            </div>
+            <div class="collapsible-body" id="mapContainer">
+                <div class="tree-branch" style="border-left-color:#1565C0;">
+                    <div class="branch-header open" onclick="toggleBranch(this)"><span class="arrow">▶</span> ① 删主语 <small style="color:#888;">（主从句主语相同）</small></div>
+                    <div class="branch-content open">
+                        <p style="margin-left:20px;">├ 分词作定语（<span class="highlight-blue">doing</span>/<span class="highlight-blue">done</span>）</p>
+                        <p style="margin-left:20px;">└ 分词作状语（<span class="highlight-blue">doing</span>/<span class="highlight-blue">done</span>）</p>
+                    </div>
+                </div>
+                <div class="tree-branch" style="border-left-color:#2E7D32;">
+                    <div class="branch-header open" onclick="toggleBranch(this)"><span class="arrow">▶</span> ② 留主语 <small style="color:#888;">（主从句主语不同）</small></div>
+                    <div class="branch-content open">
+                        <p style="margin-left:20px;">├ 句子外部修饰：独立主格 / <span class="highlight-blue">with</span>复合结构</p>
+                        <p style="margin-left:20px;">└ 动词内部压缩：动名词复合 / 复合宾语</p>
+                    </div>
+                </div>
+                <div class="tree-branch locked" style="border-left-color:#999;">
+                    <div class="branch-header"><span class="arrow">▶</span> ③ 删be留状态 <span class="badge-locked">即将解锁</span></div>
+                    <div class="branch-content"><p style="margin-left:20px;color:#999;">介词短语 / 形容词短语转换</p></div>
+                </div>
+                <div class="tree-branch locked" style="border-left-color:#999;">
+                    <div class="branch-header"><span class="arrow">▶</span> ④ 特殊功能转换 <span class="badge-locked">即将解锁</span></div>
+                    <div class="branch-content"><p style="margin-left:20px;color:#999;">不定式目的/结果 · 名词化 · it结构</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 判断训练器 ========== -->
+        <div class="card" id="trainer">
+            <h2>🧠 三步判断练习器</h2>
+            <p style="color:#888;font-size:0.9rem;">看到复合句，脑子自动跑下面三个问题。<br><small>当前模式：<span id="trainerModeLabel">基础模式</span>（直接判断主语+主动被动）</small></p>
+
+            <div class="example-sentence" id="trainerSentence" style="font-size:1.1rem;text-align:center;">
+                When he finished his homework, he went home.
+            </div>
+
+            <!-- 高级模式专属：步骤0 -->
+            <div class="trainer-step" id="step0wrap" style="display:none;">
+                <div class="step-label">步骤0 · 信息重要性（高级模式）</div>
+                <p>从句"he finished his homework"是重要信息还是背景？</p>
+                <div class="trainer-options" id="step0options">
+                    <button class="trainer-option" data-value="important">重要信息（保留从句）</button>
+                    <button class="trainer-option" data-value="background">背景信息（可以压缩）</button>
+                </div>
+                <div class="feedback-box" id="feedback0"></div>
+            </div>
+
+            <!-- 步骤1 -->
+            <div class="trainer-step current" id="step1wrap">
+                <div class="step-label">步骤1 · 判断主语</div>
+                <p>从句主语和主句主语相同吗？</p>
+                <div class="trainer-options" id="step1options">
+                    <button class="trainer-option" data-value="same">相同 ✓</button>
+                    <button class="trainer-option" data-value="different">不同 ✗</button>
+                </div>
+                <div class="feedback-box" id="feedback1"></div>
+            </div>
+
+            <!-- 步骤2 -->
+            <div class="trainer-step" id="step2wrap" style="display:none;">
+                <div class="step-label">步骤2 · 判断关系</div>
+                <p>主语和动词是主动还是被动关系？</p>
+                <div class="trainer-options" id="step2options">
+                    <button class="trainer-option" data-value="active">主动 → <span class="highlight-blue">doing</span></button>
+                    <button class="trainer-option" data-value="passive">被动 → <span class="highlight-blue">done</span></button>
+                </div>
+                <div class="feedback-box" id="feedback2"></div>
+            </div>
+
+            <!-- 步骤2b（主语不同时） -->
+            <div class="trainer-step" id="step2bwrap" style="display:none;">
+                <div class="step-label">步骤2 · 主语不同，需保留主语</div>
+                <p>选择保留主语的方式：</p>
+                <div class="trainer-options" id="step2boptions">
+                    <button class="trainer-option" data-value="absolute">独立主格（名词+doing/done）</button>
+                    <button class="trainer-option" data-value="with">with复合结构</button>
+                </div>
+                <div class="feedback-box" id="feedback2b"></div>
+            </div>
+
+            <!-- 结果展示 -->
+            <div class="answer-reveal" id="trainerResult">
+                <strong>✅ 转换结果：</strong>
+                <div class="example-sentence" id="trainerResultText" style="background:#fff;margin-top:6px;"></div>
+                <p style="font-size:0.85rem;color:#888;margin-top:4px;" id="trainerExplanation"></p>
+            </div>
+
+            <!-- 操作按钮 -->
+            <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn btn-primary" onclick="nextTrainerQuestion()">换一题 🔄</button>
+                <button class="btn btn-outline btn-small" onclick="resetTrainer()">重新判断</button>
+            </div>
+            <p style="font-size:0.8rem;color:#aaa;margin-top:8px;">共5道训练题，包含正确路径和反例陷阱</p>
+        </div>
+
+        <!-- ========== 知识树 ========== -->
+        <div class="card" id="tree">
+            <h2>🌳 知识树（已解锁分支）</h2>
+            <p style="color:#888;font-size:0.9rem;">点击展开每个考点，查看公式、原题和禁区</p>
+
+            <!-- 分支① -->
+            <div class="tree-branch" style="border-left-color:#1565C0;">
+                <div class="branch-header open" onclick="toggleBranch(this)">
+                    <span class="arrow">▶</span> ① 删主语 <span class="badge-star">★★★★★</span> <small style="color:#888;">最高频</small>
+                </div>
+                <div class="branch-content open">
+                    <!-- 考点1：分词作定语 -->
+                    <div class="card" style="box-shadow:none;border:1px solid #eee;margin:8px 0;">
+                        <h3>考点1：分词作定语 ← → 定语从句 <span class="badge-star">★★★★★</span></h3>
+                        <p><strong>适用场景：</strong>定语从句的关系词作主语，且先行词=从句逻辑主语。</p>
+                        <div class="formula-box">先行词 + <span class="red">关系词 + be</span> + doing/done → 先行词 + <span class="blue">doing/done</span></div>
+                        <div class="example-sentence">原句：The book <span class="highlight-red">that lies</span> on the desk is mine.</div>
+                        <button class="btn btn-outline btn-small" onclick="toggleAnswer(this)">查看判断步骤与答案</button>
+                        <div class="answer-reveal">
+                            <strong>步骤：</strong>① 从句主语that = 先行词the book → 相同；② book与lie是主动关系；③ 删that，lie→lying<br>
+                            <strong>答案：</strong>The book <span class="highlight-blue">lying</span> on the desk is mine.
+                        </div>
+                        <div class="danger-zone">
+                            <span class="label">❌ 禁区：</span>关系词作宾语时不能这样压缩。<br>
+                            <span class="wrong-example">The man whom I know → The man knowing me</span> ❌（whom作宾语，不是主语）
+                        </div>
+                    </div>
+
+                    <!-- 考点2：分词作状语 -->
+                    <div class="card" style="box-shadow:none;border:1px solid #eee;margin:8px 0;">
+                        <h3>考点2：分词作状语 ← → 状语从句 <span class="badge-star">★★★★★</span></h3>
+                        <p><strong>适用场景：</strong>状语从句主语 = 主句主语，且为次要背景信息。</p>
+                        <div class="formula-box"><span class="red">引导词 + 主语 + be</span> + doing/done → <span class="blue">doing/done</span>（作状语）</div>
+                        <div class="example-sentence">原句：<span class="highlight-red">When the city is seen</span> from the hill, it looks beautiful.</div>
+                        <button class="btn btn-outline btn-small" onclick="toggleAnswer(this)">查看判断步骤与答案</button>
+                        <div class="answer-reveal">
+                            <strong>步骤：</strong>① 从句主语the city = 主句主语it → 相同；② city与see是被动关系；③ 删When+the city+is，保留seen<br>
+                            <strong>答案：</strong><span class="highlight-blue">Seen</span> from the hill, the city looks beautiful.
+                        </div>
+                        <div class="danger-zone">
+                            <span class="label">❌ 禁区：</span>主从句主语不同时，不能直接用分词作状语！<br>
+                            <span class="wrong-example">When the weather permits, we go out → Permitting, we go out</span> ❌<br>
+                            正确：<strong>Weather permitting</strong>, we go out.（独立主格）
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 分支② -->
+            <div class="tree-branch" style="border-left-color:#2E7D32;">
+                <div class="branch-header open" onclick="toggleBranch(this)">
+                    <span class="arrow">▶</span> ② 留主语 <span class="badge-star">★★★★</span> <small style="color:#888;">解决主语不同</small>
+                </div>
+                <div class="branch-content open">
+                    <!-- 考点3：独立主格 -->
+                    <div class="card" style="box-shadow:none;border:1px solid #eee;margin:8px 0;">
+                        <h3>考点3：独立主格 ← → 状语从句 <span class="badge-star">★★★★</span></h3>
+                        <p><strong>适用场景：</strong>状语从句主语 ≠ 主句主语，需保留从句主语。</p>
+                        <div class="formula-box"><span class="red">引导词</span> + 名词 + 动词 → <strong>名词 + <span class="blue">doing/done</span></strong></div>
+                        <div class="example-sentence">原句：<span class="highlight-red">If the weather permits</span>, we will go for a picnic.</div>
+                        <button class="btn btn-outline btn-small" onclick="toggleAnswer(this)">查看判断步骤与答案</button>
+                        <div class="answer-reveal">
+                            <strong>步骤：</strong>① weather ≠ we → 必须保留weather；② weather与permit是主动；③ 删If，permit→permitting<br>
+                            <strong>答案：</strong><span class="highlight-blue">Weather permitting</span>, we will go for a picnic.
+                        </div>
+                    </div>
+
+                    <!-- 考点4：with复合结构 -->
+                    <div class="card" style="box-shadow:none;border:1px solid #eee;margin:8px 0;">
+                        <h3>考点4：with复合结构 ← → 状语从句 <span class="badge-star">★★★★</span></h3>
+                        <p><strong>适用场景：</strong>与独立主格本质相同，前面加<strong>with</strong>（"独立主格穿了with外套"）。</p>
+                        <div class="formula-box">状语从句 → <strong>with + 名词 + <span class="blue">doing/done</span>/adj./介词短语</strong></div>
+                        <div class="example-sentence">原句：<span class="highlight-red">After the work was done</span>, we went home.</div>
+                        <button class="btn btn-outline btn-small" onclick="toggleAnswer(this)">查看判断步骤与答案</button>
+                        <div class="answer-reveal">
+                            <strong>步骤：</strong>① work ≠ we → 保留the work；② work与do是被动→done；③ 加with，删引导词和be<br>
+                            <strong>答案：</strong><span class="highlight-blue">With the work done</span>, we went home.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 分支③④ 锁定 -->
+            <div class="tree-branch locked" style="border-left-color:#999;">
+                <div class="branch-header"><span class="arrow">▶</span> ③ 删be留状态 <span class="badge-locked">即将解锁</span></div>
+            </div>
+            <div class="tree-branch locked" style="border-left-color:#999;">
+                <div class="branch-header"><span class="arrow">▶</span> ④ 特殊功能转换 <span class="badge-locked">即将解锁</span></div>
+            </div>
+        </div>
+
+        <!-- ========== 综合改写训练 ========== -->
+        <div class="card" id="rewrite">
+            <h2>✍️ 综合改写训练</h2>
+            <div class="formula-box" style="margin-bottom:14px;">
+                <strong>改写四步法：</strong>找主次 → 判主语 → 选工具 → 连逻辑
+            </div>
+
+            <!-- 句子升级助手 -->
+            <h3>🤖 句子升级助手</h3>
+            <p style="font-size:0.9rem;color:#888;">输入2-3个简单句，系统帮你检测并推荐合并方式。</p>
+            <textarea class="assistant-input" id="assistantInput" placeholder="例如：
+            The exam is coming.
+            I feel nervous." rows="3"></textarea>
+            <button class="btn btn-primary btn-small" onclick="runAssistant()" style="margin-top:8px;">帮我升级 🚀</button>
+            <div class="assistant-result" id="assistantResult"></div>
+
+            <!-- 分步引导改写 -->
+            <h3 style="margin-top:18px;">📝 分步引导改写（学习生活主题）</h3>
+            <div class="example-sentence" style="font-size:0.9rem;">
+                <strong>原始句群：</strong><br>
+                ① The final exam is coming.<br>
+                ② I feel a bit nervous.<br>
+                ③ My desk is full of books.<br>
+                ④ I review every subject carefully.
+            </div>
+            <div class="trainer-step" id="rewriteStep1">
+                <div class="step-label">第1步：找主次</div>
+                <p>"考试临近"和"桌子堆满书"是什么作用？</p>
+                <div class="trainer-options">
+                    <button class="trainer-option" data-value="main">主要动作</button>
+                    <button class="trainer-option" data-value="bg" onclick="rewriteSelect(this, 'bg')">背景信息</button>
+                </div>
+                <div class="feedback-box" id="rewriteFeedback1"></div>
+            </div>
+            <div class="trainer-step" id="rewriteStep2" style="display:none;">
+                <div class="step-label">第2步：判主语</div>
+                <p>"考试"的主语和"我"相同吗？</p>
+                <div class="trainer-options">
+                    <button class="trainer-option" data-value="same">相同</button>
+                    <button class="trainer-option" data-value="diff" onclick="rewriteSelect(this, 'diff')">不同</button>
+                </div>
+                <div class="feedback-box" id="rewriteFeedback2"></div>
+            </div>
+            <div class="trainer-step" id="rewriteStep3" style="display:none;">
+                <div class="step-label">第3步：选工具</div>
+                <p>主语不同，推荐使用：</p>
+                <div class="trainer-options">
+                    <button class="trainer-option" data-value="with" onclick="rewriteSelect(this, 'with')">with复合结构</button>
+                    <button class="trainer-option" data-value="absolute">独立主格</button>
+                </div>
+                <div class="feedback-box" id="rewriteFeedback3"></div>
+            </div>
+            <div class="answer-reveal" id="rewriteResult">
+                <strong>✅ 生成结果：</strong>
+                <div class="example-sentence" style="background:#fff;">
+                    <span class="annotation">With the exam coming<span class="tooltip">考点⑤ with复合结构</span></span>, I feel a bit nervous. <span class="annotation">With my desk full of books<span class="tooltip">考点⑤ with复合结构</span></span>, I review every subject carefully.
+                </div>
+                <button class="btn btn-outline btn-small" onclick="resetRewrite()" style="margin-top:8px;">重新练习</button>
+            </div>
+        </div>
+
+        <!-- ========== 自测挑战 ========== -->
+        <div class="card" id="quiz">
+            <h2>🏆 自测挑战（10题）</h2>
+            <p style="color:#888;font-size:0.9rem;">覆盖分词转换、独立主格、with结构。提交后即时反馈。</p>
+            <div id="quizContainer"></div>
+            <button class="btn btn-success" onclick="submitAllQuiz()" style="margin-top:12px;">提交全部答案 ✅</button>
+            <button class="btn btn-outline btn-small" onclick="resetAllQuiz()" style="margin-left:8px;">重新作答</button>
+            <div id="quizScore" style="margin-top:12px;font-weight:700;font-size:1.1rem;display:none;"></div>
+        </div>
+
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ============ 全局状态 ============
+        let currentMode = 'basic'; // 'basic' | 'advanced'
+        let trainerIndex = 0;
+        let trainerStep = 0; // 0=重要性(高级),1=主语,2=关系,2b=保留方式
+        let trainerAnswered = false;
+
+        // 训练题库（包含正确路径和反例）
+        const trainerQuestions = [
+            { sentence: 'When he finished his homework, he went home.', clause: 'he finished his homework',
+                mainSubj: 'he', clauseSubj: 'he', sameSubj: true, active: true, correctAnswer: 'Finishing his homework',
+                fullAnswer: 'Finishing his homework, he went home.', type: 'participle', isTrap: false,
+                explanation: '主语相同(he=he)，主动关系，用doing。' },
+            { sentence: 'When the city is seen from the hill, it looks beautiful.', clause: 'the city is seen',
+                mainSubj: 'it(city)', clauseSubj: 'the city', sameSubj: true, active: false,
+                correctAnswer: 'Seen from the hill', fullAnswer: 'Seen from the hill, the city looks beautiful.',
+                type: 'participle', isTrap: false, explanation: '主语相同(city=it)，被动关系，用done。' },
+            { sentence: 'If the weather permits, we will go for a picnic.', clause: 'the weather permits',
+                mainSubj: 'we', clauseSubj: 'the weather', sameSubj: false, active: true,
+                correctAnswer: 'Weather permitting', fullAnswer: 'Weather permitting, we will go for a picnic.',
+                type: 'absolute', isTrap: false, explanation: '主语不同(weather≠we)，必须保留weather，主动用permitting。' },
+            { sentence: 'After the work was done, we went home.', clause: 'the work was done', mainSubj: 'we',
+                clauseSubj: 'the work', sameSubj: false, active: false, correctAnswer: 'With the work done',
+                fullAnswer: 'With the work done, we went home.', type: 'with', isTrap: false,
+                explanation: '主语不同(work≠we)，保留work，被动用done，加with。' },
+            { sentence: 'When the weather was fine, we went outside.', clause: 'the weather was fine', mainSubj: 'we',
+                clauseSubj: 'the weather', sameSubj: false, active: true, isTrap: true,
+                trapWrongAnswer: 'Being fine, we went outside',
+                correctAnswer: 'Weather being fine / The weather being fine',
+                fullAnswer: 'The weather being fine, we went outside.', type: 'absolute',
+                explanation: '⚠️ 反例陷阱！主语不同(weather≠we)，不能直接用分词。必须保留weather，用独立主格。' },
+        ];
+
+        // ============ 工具函数 ============
+        function toggleCollapse(header) {
+            header.classList.toggle('open');
+            const body = header.nextElementSibling;
+            if (body && body.classList.contains('collapsible-body')) {
+                body.classList.toggle('open');
+            }
+        }
+
+        function toggleBranch(header) {
+            header.classList.toggle('open');
+            const content = header.nextElementSibling;
+            if (content && content.classList.contains('branch-content')) {
+                content.classList.toggle('open');
+            }
+        }
+
+        function toggleAnswer(btn) {
+            const reveal = btn.nextElementSibling;
+            if (reveal && reveal.classList.contains('answer-reveal')) {
+                reveal.classList.toggle('show');
+                btn.textContent = reveal.classList.contains('show') ? '收起答案 ▲' : '查看判断步骤与答案';
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(toast._timeout);
+            toast._timeout = setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        function scrollTo(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // ============ 双模式切换 ============
+        function switchMode(mode) {
+            currentMode = mode;
+            document.getElementById('modeIndicator').style.display = 'block';
+            document.getElementById('modeLabel').textContent = mode === 'basic' ? '🌱 基础转换训练（考试得分）' :
+                '🚀 高级表达升级（作文优化）';
+            document.getElementById('trainerModeLabel').textContent = mode === 'basic' ? '基础模式（直接判断主语+主动被动）' :
+                '高级模式（先判断信息重要性）';
+            document.getElementById('step0wrap').style.display = mode === 'advanced' ? 'block' : 'none';
+            document.getElementById('modeBasic').style.borderColor = mode === 'basic' ? 'var(--primary)' : '#e0e0e0';
+            document.getElementById('modeAdvanced').style.borderColor = mode === 'advanced' ? 'var(--primary)' :
+            '#e0e0e0';
+            resetTrainer();
+            if (mode === 'advanced') {
+                document.getElementById('step1wrap').classList.remove('current');
+                document.getElementById('step0wrap').classList.add('current');
+            } else {
+                document.getElementById('step1wrap').classList.add('current');
+                document.getElementById('step0wrap').classList.remove('current');
+            }
+            showToast(mode === 'basic' ? '已切换至基础模式' : '已切换至高级模式（含信息重要性判断）');
+        }
+
+        // ============ 判断训练器 ============
+        function loadTrainerQuestion() {
+            const q = trainerQuestions[trainerIndex];
+            document.getElementById('trainerSentence').textContent = q.sentence;
+            document.getElementById('trainerResult').classList.remove('show');
+            document.getElementById('step1wrap').style.display = 'block';
+            document.getElementById('step2wrap').style.display = 'none';
+            document.getElementById('step2bwrap').style.display = 'none';
+            document.getElementById('step0wrap').style.display = currentMode === 'advanced' ? 'block' : 'none';
+            if (currentMode === 'advanced') {
+                document.getElementById('step0wrap').classList.add('current');
+                document.getElementById('step1wrap').classList.remove('current');
+            } else {
+                document.getElementById('step1wrap').classList.add('current');
+                document.getElementById('step0wrap').classList.remove('current');
+            }
+            // 重置所有选项
+            document.querySelectorAll('.trainer-option').forEach(opt => {
+                opt.classList.remove('selected', 'correct', 'wrong');
+            });
+            document.querySelectorAll('.feedback-box').forEach(fb => {
+                fb.classList.remove('show', 'success', 'error');
+                fb.textContent = '';
+            });
+            trainerStep = currentMode === 'advanced' ? 0 : 1;
+            trainerAnswered = false;
+        }
+
+        function resetTrainer() {
+            trainerIndex = 0;
+            loadTrainerQuestion();
+            showToast('训练已重置，从第1题开始');
+        }
+
+        function nextTrainerQuestion() {
+            trainerIndex = (trainerIndex + 1) % trainerQuestions.length;
+            loadTrainerQuestion();
+            const q = trainerQuestions[trainerIndex];
+            if (q.isTrap) {
+                showToast('⚠️ 这是一道反例陷阱题，请小心判断！');
+            } else {
+                showToast('已切换到下一题');
+            }
+        }
+
+        // 处理选项点击
+        document.addEventListener('click', function(e) {
+            if (!e.target.classList.contains('trainer-option')) return;
+            if (trainerAnswered && !e.target.closest('#step0wrap') && trainerStep > 0) return; // 已回答则锁定（除步骤0）
+
+            const wrap = e.target.closest('.trainer-step');
+            if (!wrap) return;
+            const wrapId = wrap.id;
+            const value = e.target.dataset.value;
+
+            // 清除同组选中状态
+            wrap.querySelectorAll('.trainer-option').forEach(opt => opt.classList.remove('selected'));
+            e.target.classList.add('selected');
+
+            const q = trainerQuestions[trainerIndex];
+
+            if (wrapId === 'step0wrap') {
+                // 高级模式步骤0
+                const fb = document.getElementById('feedback0');
+                fb.classList.add('show');
+                if (value === 'background') {
+                    fb.classList.add('success');
+                    fb.classList.remove('error');
+                    fb.textContent = '✅ 正确！这是背景信息，可以压缩。继续下一步。';
+                    document.getElementById('step0wrap').classList.remove('current');
+                    document.getElementById('step1wrap').classList.add('current');
+                    document.getElementById('step1wrap').style.display = 'block';
+                    trainerStep = 1;
+                } else {
+                    fb.classList.add('error');
+                    fb.classList.remove('success');
+                    fb.textContent = '💡 这其实是背景信息（非核心身份），可以压缩。不过考试中如果题目要求转换，还是需要会压缩哦。请选择"背景信息"继续。';
+                }
+                return;
+            }
+
+            if (wrapId === 'step1wrap') {
+                const fb = document.getElementById('feedback1');
+                fb.classList.add('show');
+                const isSame = value === 'same';
+                if (isSame === q.sameSubj) {
+                    fb.classList.add('success');
+                    fb.classList.remove('error');
+                    fb.textContent = q.sameSubj ? '✅ 正确！主语相同，可以删除从句主语。' : '✅ 正确！主语不同，必须保留从句主语。';
+                    document.getElementById('step1wrap').classList.remove('current');
+                    if (q.sameSubj) {
+                        document.getElementById('step2wrap').style.display = 'block';
+                        document.getElementById('step2wrap').classList.add('current');
+                        document.getElementById('step2bwrap').style.display = 'none';
+                        trainerStep = 2;
+                    } else {
+                        document.getElementById('step2bwrap').style.display = 'block';
+                        document.getElementById('step2bwrap').classList.add('current');
+                        document.getElementById('step2wrap').style.display = 'none';
+                        trainerStep = '2b';
+                    }
+                } else {
+                    fb.classList.add('error');
+                    fb.classList.remove('success');
+                    if (!q.sameSubj && isSame) {
+                        fb.textContent =
+                            '⚠️ 错误！weather ≠ we，主语不同！如果强行删除主语变成 "Permitting, we go out" 是错的。请选择"不同"。';
+                    } else if (q.sameSubj && !isSame) {
+                        fb.textContent = '⚠️ 再想想：从句主语和主句主语其实是同一个，可以删除。请选择"相同"。';
+                    } else {
+                        fb.textContent = '⚠️ 判断有误，请重新选择。';
+                    }
+                }
+                return;
+            }
+
+            if (wrapId === 'step2wrap') {
+                const fb = document.getElementById('feedback2');
+                fb.classList.add('show');
+                const isActive = value === 'active';
+                if (isActive === q.active) {
+                    fb.classList.add('success');
+                    fb.classList.remove('error');
+                    fb.textContent = q.active ? '✅ 主动关系，用doing。' : '✅ 被动关系，用done。';
+                    document.getElementById('step2wrap').classList.remove('current');
+                    showTrainerResult(q);
+                    trainerAnswered = true;
+                } else {
+                    fb.classList.add('error');
+                    fb.classList.remove('success');
+                    fb.textContent = q.active ? '⚠️ 这里是主动关系（主语执行动作），应该用doing。' :
+                        '⚠️ 这里是被动关系（主语承受动作），应该用done。';
+                }
+                return;
+            }
+
+            if (wrapId === 'step2bwrap') {
+                const fb = document.getElementById('feedback2b');
+                fb.classList.add('show', 'success');
+                fb.classList.remove('error');
+                fb.textContent = '✅ 两种方式都可以！独立主格和with结构本质相同。';
+                document.getElementById('step2bwrap').classList.remove('current');
+                showTrainerResult(q);
+                trainerAnswered = true;
+                return;
+            }
+        });
+
+        function showTrainerResult(q) {
+            const resultDiv = document.getElementById('trainerResult');
+            const resultText = document.getElementById('trainerResultText');
+            const explanation = document.getElementById('trainerExplanation');
+            resultDiv.classList.add('show');
+            resultText.textContent = q.fullAnswer;
+            explanation.textContent = q.explanation;
+            if (q.isTrap) {
+                resultText.textContent = q.fullAnswer + ' （⚠️ 注意：不能写成 "' + q.trapWrongAnswer + '"）';
+            }
+            // 更新进度
+            updateProgress(3);
+        }
+
+        // ============ 句子升级助手 ============
+        function runAssistant() {
+            const input = document.getElementById('assistantInput').value.trim();
+            const resultDiv = document.getElementById('assistantResult');
+            if (!input) {
+                showToast('请先输入2-3个简单句');
+                return;
+            }
+            const sentences = input.split(/[.。\n]+/).filter(s => s.trim().length > 0);
+            if (sentences.length < 2) {
+                showToast('请至少输入2个句子');
+                return;
+            }
+            // 简单检测：找主语
+            const subjs = sentences.map(s => {
+                const words = s.trim().split(/\s+/);
+                return words[0] || '?';
+            });
+            let suggestion = '';
+            if (subjs[0].toLowerCase() === subjs[1].toLowerCase()) {
+                suggestion = '检测到两个句子主语相同，推荐使用<strong>分词状语</strong>合并。\n示例：' + sentences[0].trim() +
+                    ' → 可变为分词短语修饰主句。';
+            } else {
+                suggestion = '检测到两个句子主语不同，推荐使用<strong>with复合结构</strong>或<strong>独立主格</strong>。\n示例：With ' +
+                    sentences[0].trim().toLowerCase() + ', ' + sentences[1].trim();
+            }
+            resultDiv.classList.add('show');
+            resultDiv.innerHTML = '<strong>🔍 分析结果：</strong><br>' + suggestion.replace(/\n/g, '<br>');
+            updateProgress(4);
+        }
+
+        // ============ 综合改写分步引导 ============
+        function rewriteSelect(btn, expectedValue) {
+            const wrap = btn.closest('.trainer-step');
+            const wrapId = wrap.id;
+            const value = btn.dataset.value;
+
+            wrap.querySelectorAll('.trainer-option').forEach(opt => opt.classList.remove('selected'));
+            btn.classList.add('selected');
+
+            if (wrapId === 'rewriteStep1' && value === 'bg') {
+                document.getElementById('rewriteFeedback1').classList.add('show', 'success');
+                document.getElementById('rewriteFeedback1').textContent = '✅ 正确！"考试临近"是背景信息。';
+                document.getElementById('rewriteStep1').style.display = 'none';
+                document.getElementById('rewriteStep2').style.display = 'block';
+            } else if (wrapId === 'rewriteStep2' && value === 'diff') {
+                document.getElementById('rewriteFeedback2').classList.add('show', 'success');
+                document.getElementById('rewriteFeedback2').textContent = '✅ 正确！exam ≠ I，主语不同。';
+                document.getElementById('rewriteStep2').style.display = 'none';
+                document.getElementById('rewriteStep3').style.display = 'block';
+            } else if (wrapId === 'rewriteStep3' && (value === 'with' || value === 'absolute')) {
+                document.getElementById('rewriteFeedback3').classList.add('show', 'success');
+                document.getElementById('rewriteFeedback3').textContent = '✅ 正确！with复合结构最自然。';
+                document.getElementById('rewriteStep3').style.display = 'none';
+                document.getElementById('rewriteResult').classList.add('show');
+                updateProgress(4);
+            } else {
+                const fbId = wrapId.replace('Step', 'Feedback');
+                const fb = document.getElementById(fbId);
+                if (fb) {
+                    fb.classList.add('show', 'error');
+                    fb.textContent = '💡 请重新选择。提示：考试临近是背景，主语exam≠I。';
+                }
+            }
+        }
+
+        function resetRewrite() {
+            document.getElementById('rewriteStep1').style.display = 'block';
+            document.getElementById('rewriteStep2').style.display = 'none';
+            document.getElementById('rewriteStep3').style.display = 'none';
+            document.getElementById('rewriteResult').classList.remove('show');
+            document.querySelectorAll('#rewriteStep1 .trainer-option, #rewriteStep2 .trainer-option, #rewriteStep3 .trainer-option')
+                .forEach(opt => opt.classList.remove('selected'));
+            document.querySelectorAll('[id^="rewriteFeedback"]').forEach(fb => {
+                fb.classList.remove('show', 'success', 'error');
+                fb.textContent = '';
+            });
+        }
+
+        // ============ 自测 ============
+        const quizData = [
+            { type: 'fill', q: 'The book that lies on the desk is mine. → The book ______ on the desk is mine.',
+                answer: 'lying', hint: '主动关系，用doing',考点: '分词作定语' },
+            { type: 'fill', q: 'When he saw the dog, he ran away. → ______ the dog, he ran away.', answer: 'Seeing',
+                hint: '主语相同，主动关系',考点: '分词作状语' },
+            { type: 'fill', q: 'When the city is seen from the hill, it looks beautiful. → ______ from the hill, the city looks beautiful.',
+                answer: 'Seen', hint: '主语相同，被动关系',考点: '分词作状语' },
+            { type: 'fill', q: 'If the weather permits, we will go. → ______ permitting, we will go.', answer: 'Weather',
+                hint: '主语不同，保留主语',考点: '独立主格' },
+            { type: 'fill', q: 'After the work was done, we went home. → ______ the work done, we went home.',
+                answer: 'With', hint: '主语不同，加with',考点: 'with复合结构' },
+            { type: 'rewrite', q: '将定语从句转换为分词短语：The girl who is sitting there is my sister.',
+                answer: 'The girl sitting there is my sister.', hint: '删who is，主动用sitting',考点: '分词作定语' },
+            { type: 'rewrite', q: '将状语从句转换为分词短语：Because he was tired, he went to bed early.',
+                answer: 'Tired, he went to bed early.', hint: '删Because he was，留形容词',考点: '分词作状语/形容词短语' },
+            { type: 'rewrite', q: '将状语从句转换为独立主格：If time allows, we will visit the museum.',
+                answer: 'Time allowing, we will visit the museum.', hint: '主语不同，保留time，主动用allowing',考点: '独立主格' },
+            { type: 'rewrite', q: '将状语从句转换为with结构：Since the homework was finished, he went out to play.',
+                answer: 'With the homework finished, he went out to play.', hint: '主语不同，被动用finished，加with',
+            考点: 'with复合结构' },
+            { type: 'judge', q: '判断以下转换是否正确：When the weather was fine, we went outside. → Being fine, we went outside.',
+                answer: '错误', correctConversion: 'The weather being fine, we went outside.', hint: '主语不同，不能直接用分词',
+                考点: '独立主格反例' },
+        ];
+
+        function buildQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = '';
+            quizData.forEach((item, i) => {
+                const div = document.createElement('div');
+                div.className = 'quiz-item';
+                div.innerHTML = `
+                    <span class="q-num">第${i+1}题 · ${item.考点} · ${item.type==='fill'?'填空':item.type==='rewrite'?'改写':'判断改错'}</span>
+                    <p style="margin:6px 0;">${item.q}</p>
+                    <input type="text" class="quiz-input" id="quizInput${i}" placeholder="${item.type==='judge'?'请输入"正确"或"错误"':'请输入答案...'}">
+                    <button class="btn btn-outline btn-small" onclick="checkSingleQuiz(${i})">提交本题</button>
+                    <div class="quiz-feedback" id="quizFb${i}"></div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function checkSingleQuiz(index) {
+            const input = document.getElementById('quizInput' + index);
+            const fb = document.getElementById('quizFb' + index);
+            const item = quizData[index];
+            const userAnswer = input.value.trim();
+            fb.classList.add('show');
+            if (userAnswer.toLowerCase() === item.answer.toLowerCase()) {
+                fb.style.background = '#E8F5E9';
+                fb.style.color = '#1B5E20';
+                fb.textContent = '✅ 正确！' + (item.hint ? ' (' + item.hint + ')' : '');
+                input.style.borderColor = 'var(--green)';
+            } else {
+                fb.style.background = '#FFEBEE';
+                fb.style.color = '#B71C1C';
+                fb.textContent = '❌ 正确答案：' + item.answer + (item.correctConversion ? ' → ' + item.correctConversion :
+                    '') + ' | 提示：' + item.hint;
+                input.style.borderColor = 'var(--red)';
+            }
+        }
+
+        function submitAllQuiz() {
+            let correct = 0;
+            quizData.forEach((item, i) => {
+                const input = document.getElementById('quizInput' + i);
+                const fb = document.getElementById('quizFb' + i);
+                const userAnswer = input.value.trim();
+                fb.classList.add('show');
+                if (userAnswer.toLowerCase() === item.answer.toLowerCase()) {
+                    correct++;
+                    fb.style.background = '#E8F5E9';
+                    fb.style.color = '#1B5E20';
+                    fb.textContent = '✅ 正确！';
+                    input.style.borderColor = 'var(--green)';
+                } else {
+                    fb.style.background = '#FFEBEE';
+                    fb.style.color = '#B71C1C';
+                    fb.textContent = '❌ 正确答案：' + item.answer + (item.correctConversion ? ' → ' + item
+                        .correctConversion : '');
+                    input.style.borderColor = 'var(--red)';
+                }
+            });
+            const scoreDiv = document.getElementById('quizScore');
+            scoreDiv.style.display = 'block';
+            scoreDiv.textContent = '得分：' + correct + ' / ' + quizData.length + ' （' + Math.round(correct / quizData.length *
+                100) + '%）';
+            scoreDiv.style.color = correct >= 8 ? 'var(--green)' : correct >= 5 ? '#F57C00' : 'var(--red)';
+            updateProgress(4);
+            showToast(correct >= 8 ? '太棒了！' : correct >= 5 ? '继续加油！' : '多练几遍会更好！');
+        }
+
+        function resetAllQuiz() {
+            quizData.forEach((item, i) => {
+                const input = document.getElementById('quizInput' + i);
+                const fb = document.getElementById('quizFb' + i);
+                if (input) { input.value = '';
+                    input.style.borderColor = '#ddd'; }
+                if (fb) { fb.classList.remove('show');
+                    fb.textContent = ''; }
+            });
+            document.getElementById('quizScore').style.display = 'none';
+            showToast('已清空所有答案');
+        }
+
+        // ============ 进度条更新 ============
+        function updateProgress(step) {
+            const steps = document.querySelectorAll('.progress-step');
+            steps.forEach((s, i) => {
+                const sNum = parseInt(s.dataset.step);
+                s.classList.remove('active', 'done');
+                if (sNum < step) s.classList.add('done');
+                if (sNum === step) s.classList.add('active');
+            });
+        }
+
+        // ============ 锚点导航高亮 ============
+        const anchorLinks = document.querySelectorAll('.top-nav .anchors a');
+        const sections = ['principle', 'trainer', 'tree', 'rewrite', 'quiz'];
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.getBoundingClientRect().top < 200) current = id;
+            });
+            anchorLinks.forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+            });
+        });
+        anchorLinks.forEach(a => {
+            a.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                scrollTo(targetId);
+            });
+        });
+
+        // ============ 初始化 ============
+        function init() {
+            loadTrainerQuestion();
+            buildQuiz();
+            updateProgress(1);
+            // 默认基础模式
+            document.getElementById('modeBasic').style.borderColor = 'var(--primary)';
+            document.getElementById('step0wrap').style.display = 'none';
+            document.getElementById('trainerModeLabel').textContent = '基础模式（直接判断主语+主动被动）';
+        }
+
+        init();
+        console.log('✅ 简单句↔复合句转换 · 判断路径训练系统 MVP版 已就绪');
+        console.log('🌱 基础转换训练 | 🚀 高级表达升级 | 🧠 三步判断练习器 | 🌳 知识树 | ✍️ 综合改写 | 🏆 自测挑战');
+    </script>
+</body>
+</html>

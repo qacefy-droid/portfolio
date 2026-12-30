@@ -1,0 +1,2509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高考语法填空·非谓语动词终极决策课</title>
+    <style>
+        :root {
+            --primary: #1a237e;
+            --primary-light: #3949ab;
+            --primary-bg: #e8eaf6;
+            --accent: #ff6f00;
+            --accent-light: #ffa040;
+            --accent-bg: #fff3e0;
+            --bg: #f5f7fa;
+            --card: #ffffff;
+            --text: #2c3e50;
+            --text-light: #5a6c7d;
+            --text-muted: #90a4ae;
+            --p-color: #1565c0;
+            --p-bg: #e3f2fd;
+            --np-color: #e65100;
+            --np-bg: #fff3e0;
+            --success: #2e7d32;
+            --success-bg: #e8f5e9;
+            --error: #c62828;
+            --error-bg: #ffebee;
+            --border: #e0e0e0;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.12);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --radius-lg: 16px;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-base: 18px;
+            --font-lg: 20px;
+            --font-xl: 24px;
+            --font-2xl: 28px;
+            --font-3xl: 36px;
+            --font-sm: 15px;
+            --font-xs: 13px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            font-size: var(--font-base);
+            line-height: 1.6;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* 投影模式 */
+        body.project-mode {
+            --font-base: 22px;
+            --font-lg: 24px;
+            --font-xl: 28px;
+            --font-2xl: 34px;
+            --font-3xl: 44px;
+            --font-sm: 17px;
+            --font-xs: 15px;
+        }
+        body.project-mode .top-nav,
+        body.project-mode .progress-dock,
+        body.project-mode .btn-outline,
+        body.project-mode .teacher-panel-toggle {
+            display: none !important;
+        }
+        body.project-mode .main-content {
+            max-width: 100%;
+            padding: 16px 24px;
+        }
+        body.project-mode .card {
+            padding: 24px 28px;
+            margin-bottom: 20px;
+        }
+        body.project-mode .btn {
+            padding: 14px 28px;
+            font-size: var(--font-lg);
+        }
+
+        /* 顶部导航 */
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--primary);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 16px;
+            height: 56px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            flex-wrap: wrap;
+            font-size: var(--font-sm);
+        }
+        .top-nav .brand {
+            font-weight: 700;
+            font-size: var(--font-base);
+            margin-right: 8px;
+            white-space: nowrap;
+        }
+        .top-nav .nav-tab {
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.75);
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: var(--font-sm);
+            transition: var(--transition);
+            white-space: nowrap;
+            font-weight: 500;
+        }
+        .top-nav .nav-tab:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+        }
+        .top-nav .nav-tab.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-weight: 700;
+        }
+        .top-nav .nav-right {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .top-nav .btn-mini {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: var(--font-xs);
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        .top-nav .btn-mini:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+        .top-nav .btn-mini.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+            font-weight: 700;
+        }
+
+        /* 进度指示 */
+        .progress-dock {
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            padding: 8px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: var(--font-xs);
+            color: var(--text-light);
+            position: sticky;
+            top: 56px;
+            z-index: 90;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+        }
+        .progress-dock .step-chip {
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: #f0f0f0;
+            color: var(--text-muted);
+            font-weight: 600;
+            white-space: nowrap;
+            font-size: var(--font-xs);
+            transition: var(--transition);
+        }
+        .progress-dock .step-chip.done {
+            background: var(--success-bg);
+            color: var(--success);
+        }
+        .progress-dock .step-chip.active {
+            background: var(--primary-bg);
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .progress-dock .accuracy-display {
+            margin-left: auto;
+            font-weight: 600;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+
+        /* 主内容区 */
+        .main-content {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 24px 20px 60px;
+        }
+
+        /* 卡片 */
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px 28px;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        .card-title {
+            font-size: var(--font-xl);
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.3;
+        }
+        .card-subtitle {
+            font-size: var(--font-base);
+            color: var(--text-light);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+        .card-badge {
+            background: var(--primary-bg);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: var(--font-sm);
+            white-space: nowrap;
+        }
+
+        /* 按钮 */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            border: 2px solid transparent;
+            cursor: pointer;
+            font-size: var(--font-base);
+            font-weight: 600;
+            transition: var(--transition);
+            font-family: inherit;
+            line-height: 1.4;
+            text-align: center;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+        .btn-primary:hover:not(:disabled) {
+            background: var(--primary-light);
+            border-color: var(--primary-light);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(26, 35, 126, 0.3);
+        }
+        .btn-accent {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+        .btn-accent:hover:not(:disabled) {
+            background: var(--accent-light);
+            border-color: var(--accent-light);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(255, 111, 0, 0.3);
+        }
+        .btn-outline {
+            background: #fff;
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+        .btn-outline:hover:not(:disabled) {
+            background: var(--primary-bg);
+        }
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-light);
+            border-color: var(--border);
+        }
+        .btn-ghost:hover:not(:disabled) {
+            background: #f5f5f5;
+            border-color: #ccc;
+        }
+        .btn-success {
+            background: var(--success);
+            color: #fff;
+            border-color: var(--success);
+        }
+        .btn-success:hover:not(:disabled) {
+            background: #1b5e20;
+            border-color: #1b5e20;
+        }
+        .btn-danger {
+            background: var(--error);
+            color: #fff;
+            border-color: var(--error);
+        }
+        .btn-lg {
+            padding: 14px 28px;
+            font-size: var(--font-lg);
+            border-radius: var(--radius);
+        }
+        .btn-sm {
+            padding: 6px 14px;
+            font-size: var(--font-sm);
+            border-radius: 6px;
+        }
+        .btn-block {
+            display: flex;
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* P/NP 标签 */
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 14px;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: var(--font-sm);
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+        .tag-p {
+            background: var(--p-bg);
+            color: var(--p-color);
+        }
+        .tag-np {
+            background: var(--np-bg);
+            color: var(--np-color);
+        }
+        .tag-neutral {
+            background: #f0f0f0;
+            color: var(--text-muted);
+        }
+        .tag-success {
+            background: var(--success-bg);
+            color: var(--success);
+        }
+        .tag-error {
+            background: var(--error-bg);
+            color: var(--error);
+        }
+
+        /* 反馈区域 */
+        .feedback {
+            border-radius: var(--radius-sm);
+            padding: 14px 18px;
+            margin-top: 12px;
+            font-size: var(--font-base);
+            font-weight: 500;
+            line-height: 1.6;
+            animation: fadeIn 0.3s ease;
+            display: none;
+        }
+        .feedback.show {
+            display: block;
+        }
+        .feedback.success {
+            background: var(--success-bg);
+            color: var(--success);
+            border-left: 4px solid var(--success);
+        }
+        .feedback.error {
+            background: var(--error-bg);
+            color: var(--error);
+            border-left: 4px solid var(--error);
+        }
+        .feedback.info {
+            background: var(--primary-bg);
+            color: var(--primary);
+            border-left: 4px solid var(--primary);
+        }
+        .feedback.warning {
+            background: var(--accent-bg);
+            color: var(--accent);
+            border-left: 4px solid var(--accent);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 互动题目区域 */
+        .question-block {
+            background: #fafbfc;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 16px 18px;
+            margin-bottom: 14px;
+        }
+        .question-sentence {
+            font-size: var(--font-lg);
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.6;
+            margin-bottom: 10px;
+            word-break: break-word;
+        }
+        .question-sentence .highlight {
+            background: #fff9c4;
+            padding: 1px 4px;
+            border-radius: 4px;
+            font-weight: 700;
+            color: #f57f17;
+            border-bottom: 2px solid #f9a825;
+        }
+        .question-sentence .verb-target {
+            background: var(--accent-bg);
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+            color: var(--accent);
+            border-bottom: 2px solid var(--accent);
+        }
+        .question-sentence .clause-highlight {
+            background: #e3f2fd;
+            padding: 1px 4px;
+            border-radius: 4px;
+            border-bottom: 2px solid #64b5f6;
+        }
+
+        .options-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 8px 0;
+        }
+        .option-btn {
+            padding: 8px 18px;
+            border-radius: 8px;
+            border: 2px solid var(--border);
+            background: #fff;
+            cursor: pointer;
+            font-size: var(--font-base);
+            font-weight: 600;
+            transition: var(--transition);
+            font-family: inherit;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        .option-btn:hover:not(.selected):not(.correct):not(.wrong) {
+            border-color: var(--primary-light);
+            background: var(--primary-bg);
+        }
+        .option-btn.selected {
+            border-color: var(--primary);
+            background: var(--primary-bg);
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .option-btn.correct {
+            border-color: var(--success);
+            background: var(--success-bg);
+            color: var(--success);
+            font-weight: 700;
+        }
+        .option-btn.wrong {
+            border-color: var(--error);
+            background: var(--error-bg);
+            color: var(--error);
+            font-weight: 700;
+        }
+        .option-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        /* 分句可视化 */
+        .clause-visual {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 8px 0;
+        }
+        .clause-piece {
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: var(--font-base);
+            font-weight: 500;
+            transition: var(--transition);
+            border: 2px solid var(--border);
+            background: #fff;
+            user-select: none;
+        }
+        .clause-piece:hover:not(.active):not(.revealed) {
+            border-color: var(--primary-light);
+        }
+        .clause-piece.active {
+            border-color: var(--primary);
+            background: var(--primary-bg);
+            color: var(--primary);
+            font-weight: 700;
+            box-shadow: 0 0 0 3px rgba(26, 35, 126, 0.15);
+        }
+        .clause-piece.revealed {
+            border-color: var(--success);
+            background: var(--success-bg);
+            color: var(--success);
+        }
+        .clause-piece.subtle {
+            border-color: #ddd;
+            color: var(--text-muted);
+        }
+
+        /* 决策树 */
+        .decision-tree {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            font-size: var(--font-base);
+            padding: 12px 0;
+        }
+        .tree-node {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            max-width: 320px;
+            transition: var(--transition);
+            line-height: 1.4;
+        }
+        .tree-node.root {
+            background: var(--primary);
+            color: #fff;
+            font-size: var(--font-lg);
+            padding: 14px 24px;
+        }
+        .tree-node.question {
+            background: var(--accent-bg);
+            color: var(--accent);
+            border: 2px dashed var(--accent);
+        }
+        .tree-node.branch {
+            background: var(--primary-bg);
+            color: var(--primary);
+            border: 2px solid var(--primary-light);
+        }
+        .tree-node.leaf {
+            background: var(--success-bg);
+            color: var(--success);
+            border: 2px solid var(--success);
+        }
+        .tree-arrow {
+            font-size: var(--font-2xl);
+            color: var(--text-muted);
+            line-height: 1;
+            padding: 2px 0;
+        }
+
+        /* 表格 */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: var(--font-base);
+            margin: 10px 0;
+        }
+        .data-table th,
+        .data-table td {
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            text-align: left;
+            vertical-align: middle;
+        }
+        .data-table th {
+            background: var(--primary-bg);
+            color: var(--primary);
+            font-weight: 700;
+            font-size: var(--font-sm);
+        }
+        .data-table tr:nth-child(even) {
+            background: #fafbfc;
+        }
+        .data-table tr:hover {
+            background: #f0f4ff;
+        }
+
+        /* 错因柱状图 */
+        .error-bar-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 16px;
+            padding: 20px 10px;
+            min-height: 200px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .error-bar-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            width: 60px;
+        }
+        .error-bar {
+            width: 44px;
+            background: var(--primary-light);
+            border-radius: 6px 6px 0 0;
+            transition: var(--transition);
+            min-height: 6px;
+            position: relative;
+        }
+        .error-bar.high {
+            background: var(--error);
+        }
+        .error-bar.medium {
+            background: var(--accent);
+        }
+        .error-bar.low {
+            background: var(--success);
+        }
+        .error-bar-label {
+            font-size: var(--font-xs);
+            font-weight: 600;
+            color: var(--text-light);
+            text-align: center;
+        }
+        .error-bar-value {
+            font-size: var(--font-sm);
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        /* 教师控制面板 */
+        .teacher-panel {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: flex-end;
+        }
+        .teacher-panel-toggle {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: var(--font-xl);
+            width: 52px;
+            height: 52px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+            transition: var(--transition);
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .teacher-panel-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+        }
+        .teacher-panel-body {
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+            padding: 16px;
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 220px;
+            border: 2px solid var(--primary);
+        }
+        .teacher-panel-body.show {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        /* 隐藏答案模式 */
+        body.hide-answers .feedback.show {
+            display: none !important;
+        }
+        body.hide-answers .option-btn.correct {
+            border-color: var(--border);
+            background: #fff;
+            color: var(--text);
+        }
+        body.hide-answers .option-btn.wrong {
+            border-color: var(--border);
+            background: #fff;
+            color: var(--text);
+        }
+
+        /* 通用工具类 */
+        .text-center {
+            text-align: center;
+        }
+        .text-right {
+            text-align: right;
+        }
+        .mt-8 {
+            margin-top: 8px;
+        }
+        .mt-12 {
+            margin-top: 12px;
+        }
+        .mt-16 {
+            margin-top: 16px;
+        }
+        .mt-20 {
+            margin-top: 20px;
+        }
+        .mb-8 {
+            margin-bottom: 8px;
+        }
+        .mb-12 {
+            margin-bottom: 12px;
+        }
+        .mb-16 {
+            margin-bottom: 16px;
+        }
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+        .gap-8 {
+            gap: 8px;
+        }
+        .gap-12 {
+            gap: 12px;
+        }
+        .flex {
+            display: flex;
+        }
+        .flex-wrap {
+            flex-wrap: wrap;
+        }
+        .items-center {
+            align-items: center;
+        }
+        .justify-between {
+            justify-content: space-between;
+        }
+        .justify-center {
+            justify-content: center;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .w-full {
+            width: 100%;
+        }
+        .font-bold {
+            font-weight: 700;
+        }
+        .text-primary {
+            color: var(--primary);
+        }
+        .text-accent {
+            color: var(--accent);
+        }
+        .text-error {
+            color: var(--error);
+        }
+        .text-success {
+            color: var(--success);
+        }
+        .text-muted {
+            color: var(--text-muted);
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            :root {
+                --font-base: 16px;
+                --font-lg: 17px;
+                --font-xl: 20px;
+                --font-2xl: 24px;
+                --font-3xl: 30px;
+                --font-sm: 14px;
+                --font-xs: 12px;
+            }
+            .main-content {
+                padding: 12px 10px 80px;
+            }
+            .card {
+                padding: 16px 14px;
+                border-radius: 10px;
+            }
+            .top-nav {
+                padding: 0 8px;
+                height: 48px;
+                gap: 4px;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .top-nav .brand {
+                font-size: 14px;
+            }
+            .top-nav .nav-tab {
+                padding: 6px 10px;
+                font-size: 12px;
+            }
+            .progress-dock {
+                top: 48px;
+                padding: 6px 10px;
+                gap: 6px;
+                overflow-x: auto;
+            }
+            .progress-dock .step-chip {
+                font-size: 11px;
+                padding: 3px 8px;
+            }
+            .btn {
+                padding: 8px 14px;
+                font-size: var(--font-base);
+            }
+            .btn-lg {
+                padding: 10px 18px;
+                font-size: var(--font-lg);
+            }
+            .question-sentence {
+                font-size: var(--font-base);
+            }
+            .option-btn {
+                padding: 6px 12px;
+                font-size: var(--font-sm);
+            }
+            .clause-piece {
+                font-size: var(--font-sm);
+                padding: 6px 8px;
+            }
+            .data-table th,
+            .data-table td {
+                padding: 6px 8px;
+                font-size: var(--font-sm);
+            }
+            .teacher-panel {
+                bottom: 12px;
+                right: 12px;
+            }
+            .teacher-panel-toggle {
+                width: 44px;
+                height: 44px;
+                font-size: 20px;
+            }
+            .error-bar-item {
+                width: 48px;
+            }
+            .error-bar {
+                width: 36px;
+            }
+        }
+        @media (max-width: 480px) {
+            .top-nav .brand {
+                display: none;
+            }
+            .top-nav .nav-tab {
+                padding: 5px 8px;
+                font-size: 11px;
+            }
+            .card {
+                padding: 12px 10px;
+            }
+            .btn-lg {
+                padding: 8px 14px;
+                font-size: var(--font-base);
+            }
+        }
+    </style>
+
+<style id="pf-style">
+  .pf-bar{box-sizing:border-box;height:46px;display:flex;align-items:center;gap:14px;padding:0 22px;background:#fbfaf6;border-bottom:1px solid #dce4da;color:#1b2923;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;line-height:1.4;letter-spacing:.01em;position:relative;z-index:2147483000;text-align:left}
+  .pf-bar *{box-sizing:border-box}
+  .pf-bar a{text-decoration:none;color:inherit}
+  .pf-home{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;color:#1e5744!important;font-weight:600;white-space:nowrap}
+  .pf-home:hover{color:#12382c!important}
+  .pf-arrow{font-family:"Noto Serif SC",serif;font-size:15px;line-height:1}
+  .pf-sep{color:#b4c1b6;flex:0 0 auto}
+  .pf-crumb{min-width:0;display:flex;align-items:center;gap:7px;color:#6b7b71;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pf-now{color:#26382f;font-weight:500;overflow:hidden;text-overflow:ellipsis}
+  .pf-links{margin-left:auto;display:flex;align-items:center;gap:16px;flex:0 0 auto;font-size:12px}
+  .pf-links a{color:#2e705a;border-bottom:1px solid transparent;padding-bottom:2px;white-space:nowrap}
+  .pf-links a:hover{border-color:#2e705a}
+  .pf-step{display:inline-flex;align-items:center;gap:4px;background:#eef4ef;border:1px solid #d6e2d7;border-radius:2px;padding:4px 9px!important;color:#1e5744!important}
+  .pf-step:hover{background:#e3eee5}
+  .pf-float{position:fixed;left:16px;bottom:16px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;background:#1e5744;color:#fff!important;text-decoration:none;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;line-height:1;letter-spacing:.04em;padding:9px 12px;border-radius:999px;box-shadow:0 8px 22px rgba(17,48,36,.24);transition:background .2s ease,transform .2s ease}
+  .pf-float:hover{background:#163f31;transform:translateY(-1px)}
+  .pf-float span{font-family:"Noto Serif SC",serif;font-size:14px;line-height:1}
+  
+  @media(max-width:760px){
+    .pf-bar{height:44px;padding:0 14px;gap:10px;font-size:12px}
+    
+    .pf-sep,.pf-crumb .pf-section{display:none}
+    .pf-links{gap:8px;font-size:11px}
+    .pf-links .pf-topic{display:none}
+    .pf-float{left:10px;bottom:10px;padding:8px 10px;font-size:11px}
+  }
+  @media print{
+    .pf-bar,.pf-float{display:none!important}
+    
+  }
+</style>
+</head>
+<body>
+<div class="pf-bar" role="navigation" aria-label="作品集导航"><a class="pf-home" href="../../index.html"><span class="pf-arrow" aria-hidden="true">←</span><span>作品集</span></a><span class="pf-sep" aria-hidden="true">/</span><span class="pf-crumb"><span class="pf-section">03 · 非谓语课程</span><span class="pf-now">L06 · 非谓语动词终极决策课</span></span><span class="pf-links"><a class="pf-topic" href="../../reading/index.html">阅读</a><a class="pf-topic" href="../../vocabulary/index.html">词汇</a><a class="pf-topic" href="../../grammar/index.html">非谓语</a><a class="pf-step" href="../lesson-05/index.html">← 上一课</a></span></div>
+<a class="pf-float" href="../../index.html" aria-label="返回作品集首页"><span aria-hidden="true">↖</span>作品集</a>
+
+    <!-- 顶部导航 -->
+    <nav class="top-nav" id="topNav">
+        <span class="brand">⚡非谓语决策课</span>
+        <button class="nav-tab active" data-page="overview">总览</button>
+        <button class="nav-tab" data-page="lesson1">第1课时</button>
+        <button class="nav-tab" data-page="lesson2">第2课时</button>
+        <button class="nav-tab" data-page="algorithm">终极算法</button>
+        <button class="nav-tab" data-page="diagnosis">错因训练</button>
+        <div class="nav-right">
+            <button class="btn-mini" id="btnProjectMode" title="投影模式">📺 投影</button>
+            <button class="btn-mini" id="btnHideAnswers" title="隐藏答案">🔒 隐藏答案</button>
+        </div>
+    </nav>
+
+    <!-- 进度条 -->
+    <div class="progress-dock" id="progressDock">
+        <span class="step-chip done" data-step="1">① 找门</span>
+        <span class="step-chip" data-step="2">② 判身份</span>
+        <span class="step-chip" data-step="3">③ 判功能</span>
+        <span class="step-chip" data-step="4">④ 判逻辑</span>
+        <span class="step-chip" data-step="5">⑤ 判时间</span>
+        <span class="step-chip" data-step="6">⑥ 定形式</span>
+        <span class="step-chip" data-step="7">⑦ 错因归因</span>
+        <span class="accuracy-display" id="accuracyDisplay">正确率: --</span>
+    </div>
+
+    <!-- 主内容区 -->
+    <main class="main-content" id="mainContent">
+        <!-- 由JavaScript动态渲染 -->
+    </main>
+
+    <!-- 教师面板 -->
+    <div class="teacher-panel">
+        <div class="teacher-panel-body" id="teacherPanelBody">
+            <span class="font-bold text-primary" style="font-size:var(--font-sm);">👨‍🏫 教师控制台</span>
+            <button class="btn btn-sm btn-outline" id="btnShowAllAnswers">显示所有答案</button>
+            <button class="btn btn-sm btn-outline" id="btnHideAllAnswers">隐藏所有答案</button>
+            <button class="btn btn-sm btn-outline" id="btnResetAll">重置全部进度</button>
+            <button class="btn btn-sm btn-outline" id="btnJumpL1">跳转第1课时</button>
+            <button class="btn btn-sm btn-outline" id="btnJumpL2">跳转第2课时</button>
+        </div>
+        <button class="teacher-panel-toggle" id="btnTeacherToggle" title="教师面板">⚙</button>
+    </div>
+
+    <script>
+        // ==================== 全局状态管理 ====================
+        const AppState = {
+            currentPage: 'overview',
+            // 学生答题数据
+            answers: {}, // { questionId: { status: 'correct'|'wrong', selected: any, attempts: number } }
+            errorTypes: { structure: 0, identity: 0, function: 0, logic: 0, time: 0, form: 0 },
+            totalAttempts: 0,
+            correctAttempts: 0,
+            teacherMode: false,
+            projectMode: false,
+            hideAnswers: false,
+            // 各模块完成度
+            completedSteps: new Set(),
+            // 结构地狱表格状态
+            structureHell: {
+                verbClicks: new Set(),
+                pnpAnswers: {},
+                funcAnswers: {},
+                formAnswers: {},
+                pass: 0, // 0=圈动词,1=PNP,2=功能,3=形式
+            },
+            // Step 0 互动状态
+            step0: {
+                clausesRevealed: false,
+                clickedClauses: [],
+                subjectFound: false,
+                predicateFound: false,
+                npFound: false,
+                stage: 0,
+            },
+            // Step 2 工具箱状态
+            toolbox: {
+                active: null,
+                answered: {},
+            },
+            // Step 4 L1 答题
+            l1practice: {
+                q1: { subject: null, pnp: null, gate: null, submitted: false },
+                q2: { pnp: null, gate: null, submitted: false },
+                q3: { pnp: null, gate: null, submitted: false },
+            },
+            // L2 Step 2 功能题
+            l2func: {
+                q1: { func: null, form: null, submitted: false },
+                q2: { func: null, form: null, submitted: false },
+                q3: { func: null, form: null, submitted: false },
+            },
+            // L2 Step 3 描述谁
+            l2desc: {
+                q1: { target: null, canDo: null, submitted: false },
+                q2: { target: null, canDo: null, submitted: false },
+                q3: { target: null, submitted: false },
+            },
+            // L2 Step 4 错因诊断
+            l2err: {},
+        };
+
+        // ==================== 工具函数 ====================
+        function getEl(id) { return document.getElementById(id); }
+
+        function formatPercent(num) { return Math.round(num) + '%'; }
+
+        function updateAccuracy() {
+            const total = AppState.totalAttempts;
+            const correct = AppState.correctAttempts;
+            const display = getEl('accuracyDisplay');
+            if (display) {
+                display.textContent = total > 0 ? `正确率: ${formatPercent(correct/total*100)}` : '正确率: --';
+            }
+        }
+
+        function recordAttempt(questionId, status, errorType) {
+            if (!AppState.answers[questionId]) {
+                AppState.answers[questionId] = { status: status, attempts: 0, errorType: errorType || null };
+            }
+            AppState.answers[questionId].attempts++;
+            AppState.answers[questionId].status = status;
+            AppState.answers[questionId].errorType = errorType || null;
+            AppState.totalAttempts++;
+            if (status === 'correct') {
+                AppState.correctAttempts++;
+            } else if (errorType) {
+                if (AppState.errorTypes[errorType] !== undefined) {
+                    AppState.errorTypes[errorType]++;
+                }
+            }
+            updateAccuracy();
+        }
+
+        function resetAll() {
+            AppState.answers = {};
+            AppState.errorTypes = { structure: 0, identity: 0, function: 0, logic: 0, time: 0, form: 0 };
+            AppState.totalAttempts = 0;
+            AppState.correctAttempts = 0;
+            AppState.completedSteps = new Set();
+            AppState.structureHell = { verbClicks: new Set(), pnpAnswers: {}, funcAnswers: {}, formAnswers: {}, pass: 0 };
+            AppState.step0 = { clausesRevealed: false, clickedClauses: [], subjectFound: false,
+            predicateFound: false, npFound: false, stage: 0 };
+            AppState.toolbox = { active: null, answered: {} };
+            AppState.l1practice = { q1: { subject: null, pnp: null, gate: null, submitted: false }, q2: { pnp: null,
+                    gate: null, submitted: false }, q3: { pnp: null, gate: null, submitted: false } };
+            AppState.l2func = { q1: { func: null, form: null, submitted: false }, q2: { func: null, form: null,
+                    submitted: false }, q3: { func: null, form: null, submitted: false } };
+            AppState.l2desc = { q1: { target: null, canDo: null, submitted: false }, q2: { target: null, canDo: null,
+                    submitted: false }, q3: { target: null, submitted: false } };
+            AppState.l2err = {};
+            updateAccuracy();
+            renderPage(AppState.currentPage);
+        }
+
+        // ==================== 页面路由 ====================
+        function navigateTo(page) {
+            AppState.currentPage = page;
+            // 更新导航高亮
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.dataset.page === page);
+            });
+            renderPage(page);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderPage(page) {
+            const container = getEl('mainContent');
+            switch (page) {
+                case 'overview':
+                    container.innerHTML = renderOverview();
+                    bindOverviewEvents();
+                    break;
+                case 'lesson1':
+                    container.innerHTML = renderLesson1();
+                    bindLesson1Events();
+                    break;
+                case 'lesson2':
+                    container.innerHTML = renderLesson2();
+                    bindLesson2Events();
+                    break;
+                case 'algorithm':
+                    container.innerHTML = renderAlgorithm();
+                    bindAlgorithmEvents();
+                    break;
+                case 'diagnosis':
+                    container.innerHTML = renderDiagnosis();
+                    bindDiagnosisEvents();
+                    break;
+                default:
+                    container.innerHTML = renderOverview();
+                    bindOverviewEvents();
+            }
+            updateAccuracy();
+            updateProgressChips();
+        }
+
+        function updateProgressChips() {
+            const steps = document.querySelectorAll('.step-chip');
+            steps.forEach(chip => {
+                const stepNum = parseInt(chip.dataset.step);
+                chip.classList.remove('done', 'active');
+                if (AppState.completedSteps.has(stepNum)) {
+                    chip.classList.add('done');
+                }
+                // 根据当前页面推断当前步骤
+                const pageStepMap = {
+                    'overview': 0,
+                    'lesson1': 1,
+                    'lesson2': 3,
+                    'algorithm': 5,
+                    'diagnosis': 7,
+                };
+                const currentStep = pageStepMap[AppState.currentPage] || 0;
+                if (stepNum === currentStep && !AppState.completedSteps.has(stepNum)) {
+                    chip.classList.add('active');
+                }
+            });
+        }
+
+        // ==================== 总览页 ====================
+        function renderOverview() {
+            return `
+            <div class="card text-center">
+                <div class="card-badge mb-12">总控台</div>
+                <h1 style="font-size:var(--font-3xl);font-weight:800;color:var(--primary);line-height:1.25;margin-bottom:8px;">
+                    非谓语动词<br>终极决策课
+                </h1>
+                <p style="font-size:var(--font-xl);color:var(--accent);font-weight:600;margin-bottom:16px;">
+                    "不要先想 doing 还是 done。<br>先问：这个分句的门在哪里？"
+                </p>
+                <div class="decision-tree" style="margin:20px auto;">
+                    <div class="tree-node root">看到动词空</div>
+                    <div class="tree-arrow">↓</div>
+                    <div class="tree-node question">它属于哪个分句？</div>
+                    <div class="tree-arrow">↓</div>
+                    <div class="tree-node question">这个分句已有完整谓语核心吗？</div>
+                    <div class="tree-arrow">↓</div>
+                    <div class="tree-node branch">没有 → P（谓语核心）</div>
+                    <div class="tree-node branch">有 → NP（非谓语）</div>
+                    <div class="tree-arrow">↓</div>
+                    <div class="tree-node question">NP 在干什么？</div>
+                    <div class="tree-arrow">↓</div>
+                    <div class="tree-node branch">事情/活动 → 看搭配<br>目标/内容/方向 → to do<br>描述谁/状态 → 主动/被动</div>
+                    <div class="tree-arrow">↓</div>
+                    <div class="tree-node question">时间需要升级吗？</div>
+                    <div class="tree-arrow">↓</div>
+                    <div class="tree-node leaf">不明显 → 基础形式<br>明显 → having / being</div>
+                </div>
+                <div class="mt-16">
+                    <button class="btn btn-accent btn-lg" id="btnStartL1">🚀 开始第1课时</button>
+                </div>
+                <div class="mt-20" style="text-align:left;max-width:480px;margin-left:auto;margin-right:auto;">
+                    <p class="font-bold text-primary mb-8" style="font-size:var(--font-base);">课堂目标：</p>
+                    <p style="font-size:var(--font-base);color:var(--text-light);">✓ 能找到动词所属分句<br>✓ 能判断 P / NP<br>✓ 能判断非谓语功能<br>✓ 能判断主动 / 被动<br>✓ 能判断是否需要时间升级<br>✓ 能定位自己的错误步骤</p>
+                </div>
+            </div>
+            `;
+        }
+
+        function bindOverviewEvents() {
+            const btnStart = getEl('btnStartL1');
+            if (btnStart) btnStart.addEventListener('click', () => navigateTo('lesson1'));
+        }
+
+        // ==================== 第1课时 ====================
+        function renderLesson1() {
+            return `
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <span class="card-badge">第1课时</span>
+                        <h2 class="card-title mt-8">01｜这个分句找到谓语核心了吗？</h2>
+                        <p class="card-subtitle">核心概念："先分句，再找门。"</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 0 -->
+            <div class="card" id="l1step0">
+                <div class="card-header">
+                    <span class="card-badge" style="background:var(--accent-bg);color:var(--accent);">Step 0</span>
+                    <h3 class="card-title" style="font-size:var(--font-xl);">导入互动：拆结构，不猜答案</h3>
+                </div>
+                <p style="font-size:var(--font-lg);font-weight:600;margin-bottom:12px;">
+                    The artist was sure he would be chosen, but when he presented his masterpiece to the emperor,
+                    the emperor <span class="verb-target">___ (look)</span> at it and frowned, <span class="verb-target">saying</span> nothing.
+                </p>
+                <div id="step0Interactive"></div>
+                <div id="step0Feedback"></div>
+            </div>
+
+            <!-- Step 1 -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-badge" style="background:var(--accent-bg);color:var(--accent);">Step 1</span>
+                    <h3 class="card-title" style="font-size:var(--font-xl);">分句与门：唯一核心模型</h3>
+                </div>
+                <div style="background:var(--primary-bg);border-radius:8px;padding:14px 16px;margin-bottom:12px;">
+                    <p style="font-weight:700;color:var(--primary);font-size:var(--font-lg);">
+                        ⚠️ 每一个独立分句都必须找到自己的谓语核心。
+                    </p>
+                    <p style="color:var(--text-light);font-size:var(--font-base);">
+                        谓语核心是一个完整的谓语结构，不一定只是一个动词词形。<br>
+                        例如：has been studying / was written / will be chosen —— 这些都是一扇完整的门。
+                    </p>
+                </div>
+                <p class="font-bold mb-8" style="font-size:var(--font-base);">点击案例判断：</p>
+                <div id="step1Cases"></div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-badge" style="background:var(--accent-bg);color:var(--accent);">Step 2</span>
+                    <h3 class="card-title" style="font-size:var(--font-xl);">工具箱：五种"找门"干扰</h3>
+                </div>
+                <p style="color:var(--text-light);margin-bottom:12px;">点击工具查看，每个工具配一道互动题。</p>
+                <div id="toolboxButtons" class="options-row mb-12"></div>
+                <div id="toolboxContent"></div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-badge" style="background:var(--accent-bg);color:var(--accent);">Step 3</span>
+                    <h3 class="card-title" style="font-size:var(--font-xl);">禁止条件反射：P / NP 快速判断</h3>
+                </div>
+                <p style="color:var(--text-light);margin-bottom:8px;">只看句子，选 P 或 NP。不要解释。</p>
+                <div id="step3Quick"></div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-badge" style="background:var(--accent-bg);color:var(--accent);">Step 4</span>
+                    <h3 class="card-title" style="font-size:var(--font-xl);">课堂实战：只标身份（P/NP）</h3>
+                </div>
+                <p style="color:var(--text-light);margin-bottom:12px;">2018 新课标 III 卷大猩猩篇片段。每个空标 P 或 NP，并说出判断依据。</p>
+                <div id="l1Practice"></div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-badge" style="background:var(--accent-bg);color:var(--accent);">Step 5</span>
+                    <h3 class="card-title" style="font-size:var(--font-xl);">小结</h3>
+                </div>
+                <div style="background:var(--success-bg);border-radius:8px;padding:16px 18px;">
+                    <p style="font-weight:700;color:var(--success);font-size:var(--font-lg);">
+                        ✅ 见到动词空，第一步永远只问一个问题：<br>
+                        <span style="font-size:var(--font-xl);">"这个动词所在的分句，找到谓语核心了吗？"</span>
+                    </p>
+                    <p class="mt-8" style="color:var(--text-light);">没找到 → 它就是门（P）<br>找到了 → 进入第2课时（NP）</p>
+                </div>
+                <div class="mt-16 text-center">
+                    <button class="btn btn-primary btn-lg" id="btnGoToL2">进入第2课时 →</button>
+                </div>
+            </div>
+            `;
+        }
+
+        function bindLesson1Events() {
+            // Step 0 互动
+            renderStep0();
+            // Step 1 案例
+            renderStep1Cases();
+            // Step 2 工具箱
+            renderToolbox();
+            // Step 3 快速判断
+            renderStep3Quick();
+            // Step 4 实战
+            renderL1Practice();
+            // 跳转
+            const btnGo = getEl('btnGoToL2');
+            if (btnGo) btnGo.addEventListener('click', () => {
+                AppState.completedSteps.add(1);
+                AppState.completedSteps.add(2);
+                navigateTo('lesson2');
+            });
+        }
+
+        // --- Step 0 渲染 ---
+        function renderStep0() {
+            const container = getEl('step0Interactive');
+            const fbContainer = getEl('step0Feedback');
+            const s0 = AppState.step0;
+            let html = '';
+
+            if (!s0.clausesRevealed) {
+                html += `<button class="btn btn-primary" id="btnRevealClauses">① 切分句子</button>`;
+            } else {
+                const clauses = [
+                    { id: 'c1', text: 'The artist was sure', type: 'clause' },
+                    { id: 'c2', text: 'he would be chosen', type: 'clause' },
+                    { id: 'c3', text: 'he presented his masterpiece to the emperor', type: 'clause' },
+                    { id: 'c4', text: 'the emperor ___ (look) at it and frowned', type: 'clause-target' },
+                    { id: 'c5', text: 'saying nothing', type: 'np' },
+                ];
+                html += `<p class="mb-8" style="font-weight:600;">点击各分句区域识别：</p><div class="clause-visual mb-12">`;
+                clauses.forEach(c => {
+                    const isClicked = s0.clickedClauses.includes(c.id);
+                    const cls = isClicked ? 'clause-piece revealed' : 'clause-piece';
+                    html += `<button class="${cls}" data-clause-id="${c.id}" data-type="${c.type}">${c.text}</button>`;
+                });
+                html += `</div>`;
+                // 阶段按钮
+                if (!s0.subjectFound) {
+                    html += `<p class="mb-8">② 找主语：点击 the emperor</p>
+                    <button class="option-btn" id="btnFindSubject">the emperor</button>
+                    <button class="option-btn" id="btnFindSubjectWrong">the artist</button>`;
+                } else if (!s0.predicateFound) {
+                    html += `<p class="mb-8">③ 找谓语核心：点击 frowned</p>
+                    <button class="option-btn" id="btnFindPredicate">frowned</button>
+                    <button class="option-btn" id="btnFindPredicateWrong">looked</button>`;
+                } else if (!s0.npFound) {
+                    html += `<p class="mb-8">④ saying 是什么身份？</p>
+                    <button class="option-btn" id="btnNpFound">NP（非谓语）</button>
+                    <button class="option-btn" id="btnNpWrong">P（谓语）</button>`;
+                } else {
+                    html += `<div class="feedback success show">✓ 完成！核心铁律：每一个独立分句都必须找到自己的谓语核心。</div>`;
+                }
+            }
+            container.innerHTML = html;
+            fbContainer.innerHTML = '';
+
+            // 绑定事件
+            const btnReveal = getEl('btnRevealClauses');
+            if (btnReveal) btnReveal.addEventListener('click', () => {
+                s0.clausesRevealed = true;
+                renderStep0();
+            });
+
+            document.querySelectorAll('.clause-piece').forEach(el => {
+                el.addEventListener('click', () => {
+                    const id = el.dataset.clauseId;
+                    if (!s0.clickedClauses.includes(id)) {
+                        s0.clickedClauses.push(id);
+                    }
+                    renderStep0();
+                });
+            });
+
+            const btnSubj = getEl('btnFindSubject');
+            if (btnSubj) btnSubj.addEventListener('click', () => { s0.subjectFound = true;
+                renderStep0(); });
+            const btnSubjW = getEl('btnFindSubjectWrong');
+            if (btnSubjW) btnSubjW.addEventListener('click', () => { fbContainer.innerHTML =
+                    '<div class="feedback error show">❌ 不是 the artist，是 emperor 所在分句的主语 the emperor。</div>'; });
+            const btnPred = getEl('btnFindPredicate');
+            if (btnPred) btnPred.addEventListener('click', () => { s0.predicateFound = true;
+                renderStep0(); });
+            const btnPredW = getEl('btnFindPredicateWrong');
+            if (btnPredW) btnPredW.addEventListener('click', () => { fbContainer.innerHTML =
+                    '<div class="feedback warning show">⚠️ and 提示：前面可能还有一个同级谓语。要找的是 frowned。</div>'; });
+            const btnNp = getEl('btnNpFound');
+            if (btnNp) btnNp.addEventListener('click', () => { s0.npFound = true;
+                renderStep0(); });
+            const btnNpW = getEl('btnNpWrong');
+            if (btnNpW) btnNpW.addEventListener('click', () => { fbContainer.innerHTML =
+                    '<div class="feedback error show">❌ saying 不能独立承担分句时态，只是补充说明动作/状态 → NP。</div>'; });
+        }
+
+        // --- Step 1 案例 ---
+        function renderStep1Cases() {
+            const container = getEl('step1Cases');
+            const cases = [
+                { id: 'a', text: 'He sat down and opened the book.', hint: '同一分句中的并列谓语' },
+                { id: 'b', text: 'He sat down, and he opened the book.', hint: '出现新主语 → 新分句' },
+                { id: 'c', text: 'He sat down, opening the book.', hint: 'opening 是 P 还是 NP？' },
+            ];
+            let html = '';
+            cases.forEach(c => {
+                html += `<div class="question-block">
+                    <p class="question-sentence">${c.text}</p>
+                    <div class="options-row">
+                        <button class="option-btn case-pnp" data-case="${c.id}" data-val="P">P</button>
+                        <button class="option-btn case-pnp" data-case="${c.id}" data-val="NP">NP</button>
+                    </div>
+                    <div id="case-fb-${c.id}"></div>
+                </div>`;
+            });
+            container.innerHTML = html;
+            // 对于案例a和b，展示并列谓语
+            const answers = { a: 'P', b: 'P', c: 'NP' };
+            container.querySelectorAll('.case-pnp').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const cid = btn.dataset.case;
+                    const val = btn.dataset.val;
+                    const fb = getEl(`case-fb-${cid}`);
+                    if (cid === 'c') {
+                        if (val === 'NP') {
+                            fb.innerHTML = '<div class="feedback success show">✓ NP！opening 不是这个分句的谓语核心，不能独立承担时态。</div>';
+                            recordAttempt('step1_case_c', 'correct', null);
+                        } else {
+                            fb.innerHTML =
+                                '<div class="feedback error show">❌ opening 不能独立承担分句时态。它不是门。</div>';
+                            recordAttempt('step1_case_c', 'wrong', 'identity');
+                        }
+                    } else if (cid === 'a') {
+                        fb.innerHTML =
+                            '<div class="feedback info show">✓ sat down 和 opened 是同一分句中的并列谓语。同一分句可以有并列谓语。</div>';
+                    } else {
+                        fb.innerHTML =
+                            '<div class="feedback info show">✓ 出现新主语 he → 可能形成新的分句。每个分句都有自己的门。</div>';
+                    }
+                });
+            });
+        }
+
+        // --- Step 2 工具箱 ---
+        function renderToolbox() {
+            const btnContainer = getEl('toolboxButtons');
+            const contentContainer = getEl('toolboxContent');
+            const tools = [
+                { id: 'parallel', label: '并列', desc: 'and / but / or 连接动词', solution: '看左边门的身份，右边同级；若右边出现新主语，则是新分句' },
+                { id: 'clause', label: '从句', desc: 'who / that / when / because 后', solution: '隔壁人家，有自己的门' },
+                { id: 'insert', label: '插入语', desc: '双逗号中间', solution: '整块删掉，主谓自然露出来' },
+                { id: 'longsubj', label: '长主语', desc: '主语和动词隔了 of / in / on', solution: '跳过修饰，抓核心名词' },
+                { id: 'with', label: 'with 场景', desc: 'with + 宾语 + 动词', solution: 'with 后面是附加场景，不是主句' },
+            ];
+            let btnHtml = '';
+            tools.forEach(t => {
+                btnHtml +=
+                    `<button class="option-btn toolbox-btn" data-tool="${t.id}">${t.label}</button>`;
+            });
+            btnContainer.innerHTML = btnHtml;
+            contentContainer.innerHTML = '<p style="color:var(--text-muted);">点击上方工具查看详情。</p>';
+
+            btnContainer.querySelectorAll('.toolbox-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const toolId = btn.dataset.tool;
+                    const tool = tools.find(t => t.id === toolId);
+                    AppState.toolbox.active = toolId;
+                    let qHtml = '';
+                    // 每个工具配一道互动题
+                    const examples = {
+                        parallel: {
+                            sentence: 'He finished homework, and ___ (go) out.',
+                            q: 'go 是什么身份？',
+                            options: ['P', 'NP'],
+                            answer: 'P',
+                            reason: 'and 连接同级谓语，go 与 finished 并列。',
+                            errorType: 'identity',
+                        },
+                        clause: {
+                            sentence: 'The book which ___ (write) by the author...',
+                            q: 'write 是什么身份？',
+                            options: ['P', 'NP'],
+                            answer: 'P',
+                            reason: 'which 开启从句，从句必须有谓语核心。',
+                            errorType: 'identity',
+                        },
+                        insert: {
+                            sentence: 'The discovery, made by a team, ___ (change) everything.',
+                            q: 'change 是什么身份？',
+                            options: ['P', 'NP'],
+                            answer: 'P',
+                            reason: '删掉插入语后，The discovery changed everything。change 是主句的门。',
+                            errorType: 'structure',
+                        },
+                        longsubj: {
+                            sentence: 'The influence of social media on teenagers ___ (increase) rapidly.',
+                            q: 'increase 是什么身份？',
+                            options: ['P', 'NP'],
+                            answer: 'P',
+                            reason: '主语是 influence，不是 media。这个分句缺门 → 谓语核心。',
+                            errorType: 'structure',
+                        },
+                        with: {
+                            sentence: 'With more trees ___ (plant), the village looks beautiful.',
+                            q: 'plant 是什么身份？',
+                            options: ['P', 'NP'],
+                            answer: 'NP',
+                            reason: 'with 场景，不是主句。plant 不独立开门。',
+                            errorType: 'structure',
+                        },
+                    };
+                    const ex = examples[toolId];
+                    contentContainer.innerHTML = `
+                        <div style="background:#fafbfc;border-radius:8px;padding:14px;margin-bottom:10px;">
+                            <p style="font-weight:700;color:var(--primary);">干扰：${tool.desc}</p>
+                            <p style="color:var(--text-light);">解法：${tool.solution}</p>
+                        </div>
+                        <div class="question-block">
+                            <p class="question-sentence">${ex.sentence}</p>
+                            <p class="mb-8">${ex.q}</p>
+                            <div class="options-row">
+                                ${ex.options.map(o => `<button class="option-btn tool-pnp" data-val="${o}">${o}</button>`).join('')}
+                            </div>
+                            <div id="tool-fb-${toolId}"></div>
+                        </div>
+                    `;
+                    contentContainer.querySelectorAll('.tool-pnp').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            const val = btn.dataset.val;
+                            const fb = getEl(`tool-fb-${toolId}`);
+                            if (val === ex.answer) {
+                                fb.innerHTML =
+                                    `<div class="feedback success show">✓ 正确！${ex.reason}</div>`;
+                                recordAttempt(`tool_${toolId}`, 'correct', null);
+                            } else {
+                                fb.innerHTML =
+                                    `<div class="feedback error show">❌ 不对。${ex.reason}</div>`;
+                                recordAttempt(`tool_${toolId}`, 'wrong', ex.errorType);
+                            }
+                        });
+                    });
+                });
+            });
+        }
+
+        // --- Step 3 快速判断 ---
+        function renderStep3Quick() {
+            const container = getEl('step3Quick');
+            const questions = [
+                { id: 'q1', text: 'He is reading.', answer: 'P' },
+                { id: 'q2', text: 'The book needs reading.', answer: 'NP' },
+                { id: 'q3', text: 'He is used to getting up early.', answer: 'NP' },
+                { id: 'q4', text: 'The door was closed.', answer: 'P' },
+                { id: 'q5', text: 'He finished homework, and went out.', answer: 'P' },
+            ];
+            let html = '';
+            questions.forEach(q => {
+                html += `<div class="question-block">
+                    <p class="question-sentence">${q.text}</p>
+                    <div class="options-row">
+                        <button class="option-btn step3-btn" data-qid="${q.id}" data-val="P">P</button>
+                        <button class="option-btn step3-btn" data-qid="${q.id}" data-val="NP">NP</button>
+                    </div>
+                    <div id="step3-fb-${q.id}"></div>
+                </div>`;
+            });
+            container.innerHTML = html;
+            container.querySelectorAll('.step3-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const qid = btn.dataset.qid;
+                    const val = btn.dataset.val;
+                    const q = questions.find(x => x.id === qid);
+                    const fb = getEl(`step3-fb-${qid}`);
+                    if (val === q.answer) {
+                        fb.innerHTML = '<div class="feedback success show">✓ 正确</div>';
+                        recordAttempt(`step3_${qid}`, 'correct', null);
+                    } else {
+                        let hint = '';
+                        if (qid === 'q1') hint = 'is reading 是完整谓语结构（be + doing）';
+                        else if (qid === 'q2') hint = 'needs 已经开门，reading 是非谓语';
+                        else if (qid === 'q3') hint = 'is used to 中 used 是谓语，getting 是非谓语（介词 to 后）';
+                        else if (qid === 'q4') hint = 'was closed 是被动语态，完整谓语核心';
+                        else if (qid === 'q5') hint = 'and 连接并列谓语，went 与 finished 同级';
+                        fb.innerHTML =
+                            `<div class="feedback error show">❌ 你可能把什么当成了判断依据？<br><span style="color:var(--accent);">${hint}</span><br>正确选择：先分句再找门。</div>`;
+                        recordAttempt(`step3_${qid}`, 'wrong', 'identity');
+                    }
+                });
+            });
+        }
+
+        // --- Step 4 实战 ---
+        function renderL1Practice() {
+            const container = getEl('l1Practice');
+            const state = AppState.l1practice;
+            const html = `
+            <div class="question-block" id="l1-q1">
+                <p class="question-sentence">True to a gorilla's unaggressive nature, the huge animal <span class="verb-target">___ (mean)</span> me no real harm.</p>
+                <p class="mb-8">所属主语：</p>
+                <div class="options-row">
+                    <button class="option-btn l1-subj" data-val="animal">animal</button>
+                    <button class="option-btn l1-subj" data-val="gorilla">gorilla</button>
+                    <button class="option-btn l1-subj" data-val="nature">nature</button>
+                </div>
+                <p class="mb-8 mt-8">P / NP：</p>
+                <div class="options-row">
+                    <button class="option-btn l1-pnp" data-val="P">P</button>
+                    <button class="option-btn l1-pnp" data-val="NP">NP</button>
+                </div>
+                <p class="mb-8">这个分句有门吗？</p>
+                <div class="options-row">
+                    <button class="option-btn l1-gate" data-val="has">已有</button>
+                    <button class="option-btn l1-gate" data-val="no">没有</button>
+                </div>
+                <button class="btn btn-primary btn-sm mt-8" id="l1-q1-submit">提交判断</button>
+                <div id="l1-q1-fb"></div>
+            </div>
+
+            <div class="question-block" id="l1-q2">
+                <p class="question-sentence">Once his message was delivered, he allowed me <span class="verb-target">___ (stay)</span> and watch.</p>
+                <p class="mb-8">P / NP：</p>
+                <div class="options-row">
+                    <button class="option-btn l1-q2-pnp" data-val="P">P</button>
+                    <button class="option-btn l1-q2-pnp" data-val="NP">NP</button>
+                </div>
+                <p class="mb-8">这个分句有门吗？</p>
+                <div class="options-row">
+                    <button class="option-btn l1-q2-gate" data-val="has">已有</button>
+                    <button class="option-btn l1-q2-gate" data-val="no">没有</button>
+                </div>
+                <button class="btn btn-primary btn-sm mt-8" id="l1-q2-submit">提交判断</button>
+                <div id="l1-q2-fb"></div>
+            </div>
+
+            <div class="question-block" id="l1-q3">
+                <p class="question-sentence">The government encourages farmers to grow corn instead of rice <span class="verb-target">___ (improve)</span> water quality.</p>
+                <p class="mb-8">P / NP：</p>
+                <div class="options-row">
+                    <button class="option-btn l1-q3-pnp" data-val="P">P</button>
+                    <button class="option-btn l1-q3-pnp" data-val="NP">NP</button>
+                </div>
+                <p class="mb-8">这个分句有门吗？</p>
+                <div class="options-row">
+                    <button class="option-btn l1-q3-gate" data-val="has">已有</button>
+                    <button class="option-btn l1-q3-gate" data-val="no">没有</button>
+                </div>
+                <button class="btn btn-primary btn-sm mt-8" id="l1-q3-submit">提交判断</button>
+                <div id="l1-q3-fb"></div>
+            </div>
+            `;
+            container.innerHTML = html;
+
+            // Q1 交互
+            const q1subj = container.querySelectorAll('.l1-subj');
+            q1subj.forEach(b => b.addEventListener('click', () => { state.q1.subject = b.dataset.val;
+                updateL1UI(); }));
+            const q1pnp = container.querySelectorAll('.l1-pnp');
+            q1pnp.forEach(b => b.addEventListener('click', () => { state.q1.pnp = b.dataset.val;
+                updateL1UI(); }));
+            const q1gate = container.querySelectorAll('.l1-gate');
+            q1gate.forEach(b => b.addEventListener('click', () => { state.q1.gate = b.dataset.val;
+                updateL1UI(); }));
+            getEl('l1-q1-submit')?.addEventListener('click', () => {
+                const fb = getEl('l1-q1-fb');
+                const correct = state.q1.subject === 'animal' && state.q1.pnp === 'P' && state.q1.gate === 'no';
+                if (correct) {
+                    fb.innerHTML =
+                        '<div class="feedback success show">✓ 正确！mean 属于主句，主语是 animal，没有其他门 → P</div>';
+                    recordAttempt('l1p_q1', 'correct', null);
+                } else {
+                    let detail = '错误点：';
+                    if (state.q1.subject !== 'animal') detail += ' 主语是 animal，不是 gorilla/nature。';
+                    if (state.q1.pnp !== 'P') detail += ' 这个分句没有其他谓语核心，mean 是门 → P。';
+                    if (state.q1.gate !== 'no') detail += ' 这个分句没有已有的门。';
+                    fb.innerHTML = `<div class="feedback error show">❌ ${detail}</div>`;
+                    recordAttempt('l1p_q1', 'wrong', 'structure');
+                }
+            });
+
+            // Q2
+            const q2pnp = container.querySelectorAll('.l1-q2-pnp');
+            q2pnp.forEach(b => b.addEventListener('click', () => { state.q2.pnp = b.dataset.val;
+                updateL1UI(); }));
+            const q2gate = container.querySelectorAll('.l1-q2-gate');
+            q2gate.forEach(b => b.addEventListener('click', () => { state.q2.gate = b.dataset.val;
+                updateL1UI(); }));
+            getEl('l1-q2-submit')?.addEventListener('click', () => {
+                const fb = getEl('l1-q2-fb');
+                const correct = state.q2.pnp === 'NP' && state.q2.gate === 'has';
+                if (correct) {
+                    fb.innerHTML = '<div class="feedback success show">✓ 正确！主句门是 allowed，stay 是非谓语 → NP</div>';
+                    recordAttempt('l1p_q2', 'correct', null);
+                } else {
+                    fb.innerHTML =
+                        '<div class="feedback error show">❌ 主句门是 allowed，已有门 → stay 是 NP。</div>';
+                    recordAttempt('l1p_q2', 'wrong', 'identity');
+                }
+            });
+
+            // Q3
+            const q3pnp = container.querySelectorAll('.l1-q3-pnp');
+            q3pnp.forEach(b => b.addEventListener('click', () => { state.q3.pnp = b.dataset.val;
+                updateL1UI(); }));
+            const q3gate = container.querySelectorAll('.l1-q3-gate');
+            q3gate.forEach(b => b.addEventListener('click', () => { state.q3.gate = b.dataset.val;
+                updateL1UI(); }));
+            getEl('l1-q3-submit')?.addEventListener('click', () => {
+                const fb = getEl('l1-q3-fb');
+                const correct = state.q3.pnp === 'NP' && state.q3.gate === 'has';
+                if (correct) {
+                    fb.innerHTML = '<div class="feedback success show">✓ 正确！主句门是 encourages，improve 是非谓语 → NP</div>';
+                    recordAttempt('l1p_q3', 'correct', null);
+                } else {
+                    fb.innerHTML =
+                        '<div class="feedback error show">❌ 主句门是 encourages，已有门 → improve 是 NP。</div>';
+                    recordAttempt('l1p_q3', 'wrong', 'identity');
+                }
+            });
+        }
+
+        function updateL1UI() {
+            // 视觉更新，可在需要时调用（这里保持简洁）
+        }
+
+        // ==================== 第2课时 ====================
+        function renderLesson2() {
+            return `
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <span class="card-badge" style="background:var(--accent-bg);color:var(--accent);">第2课时</span>
+                        <h2 class="card-title mt-8">02｜不是谓语，它在干什么？</h2>
+                        <p class="card-subtitle">核心概念：先判身份，再判功能，最后选形式。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 1 复习 -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-badge" style="background:var(--accent-bg);color:var(--accent);">Step 1</span>
+                    <h3 class="card-title" style="font-size:var(--font-xl);">复习：为什么是 NP？</h3>
+                </div>
+                <div id="l2Review"></div>
+            </div>
+
+            <!-- Step 2 三个功能 -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-badge" style="background:var(--accent-bg);color:var(--accent);">Step 2</span>
+                    <h3 class="card-title" style="font-size:var(--font-xl);">非谓语的三个问题</h3>
+                </div>
+                <p style="color:var(--text-light);margin-bottom:10px;">确定是非谓语后，只问三个问题（不背名称）：</p>
+                <div id="funcCards" class="mb-12"></div>
+                <p class="font-bold mb-8">关键：功能不直接决定形式。<br><span style="color:var(--accent);font-weight:600;">形式还要看搭配、逻辑关系和时间关系。</span></p>
+                <div id="funcPractice"></div>
+            </div>
+
+            <!-- Step 3 描述谁 -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-badge" style="background:var(--accent-bg);color:var(--accent);">Step 3</span>
+                    <h3 class="card-title" style="font-size:var(--font-xl);">描述谁：动作关系判定器</h3>
+                </div>
+                <p style="color:var(--text-light);margin-bottom:10px;">先看逻辑关系，时间明显才升级。</p>
+                <div id="descPractice"></div>
+            </div>
+
+            <!-- Step 4 错误诊断赛 -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-badge" style="background:var(--accent-bg);color:var(--accent);">Step 4</span>
+                    <h3 class="card-title" style="font-size:var(--font-xl);">错误诊断赛：错在哪一步？</h3>
+                </div>
+                <p style="color:var(--text-light);margin-bottom:10px;">不填答案，只选"错因"。</p>
+                <div id="errDiagnosis"></div>
+            </div>
+
+            <!-- Step 5 结构地狱 -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-badge" style="background:var(--accent-bg);color:var(--accent);">Step 5</span>
+                    <h3 class="card-title" style="font-size:var(--font-xl);">结构地狱段：四遍扫描</h3>
+                </div>
+                <p style="color:var(--text-light);margin-bottom:8px;">
+                    完整段落：<br>
+                    <span style="font-style:italic;font-weight:500;">
+                    Encouraged by his coach, the athlete, who had been training for months, stepped onto the track,
+                    determined to break the record. With the crowd cheering loudly, he ran as fast as he could,
+                    his heart beating wildly. Crossing the finish line, he found himself surrounded by reporters,
+                    only to realize that the timer had been broken.
+                    </span>
+                </p>
+                <div id="structureHell"></div>
+            </div>
+
+            <!-- Step 6 最终流程图 -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-badge" style="background:var(--accent-bg);color:var(--accent);">Step 6</span>
+                    <h3 class="card-title" style="font-size:var(--font-xl);">考场算法</h3>
+                </div>
+                <div class="decision-tree">
+                    <div class="tree-node root">看到动词空</div>
+                    <div class="tree-arrow">↓</div>
+                    <div class="tree-node question">先找它属于哪个分句</div>
+                    <div class="tree-arrow">↓</div>
+                    <div class="tree-node question">这个分句已有完整谓语核心吗？</div>
+                    <div class="tree-arrow">↓</div>
+                    <div class="tree-node branch">没有 → 谓语核心（时态+语态）</div>
+                    <div class="tree-node branch">有 → 非谓语</div>
+                    <div class="tree-arrow">↓</div>
+                    <div class="tree-node question">非谓语在干什么？</div>
+                    <div class="tree-arrow">↓</div>
+                    <div class="tree-node branch">事情/活动 → 看搭配<br>目标/内容/方向 → to do<br>描述谁/状态 → 主动/被动</div>
+                    <div class="tree-arrow">↓</div>
+                    <div class="tree-node question">时间真的需要强调？</div>
+                    <div class="tree-arrow">↓</div>
+                    <div class="tree-node leaf">不明显 → 基础形式<br>明显 → having / being</div>
+                </div>
+                <div class="mt-12 text-center">
+                    <button class="btn btn-accent btn-lg" id="btnGoToAlgorithm">查看完整算法 →</button>
+                </div>
+            </div>
+            `;
+        }
+
+        function bindLesson2Events() {
+            renderL2Review();
+            renderFuncCards();
+            renderFuncPractice();
+            renderDescPractice();
+            renderErrDiagnosis();
+            renderStructureHell();
+            const btnAlg = getEl('btnGoToAlgorithm');
+            if (btnAlg) btnAlg.addEventListener('click', () => {
+                AppState.completedSteps.add(3);
+                AppState.completedSteps.add(4);
+                AppState.completedSteps.add(5);
+                AppState.completedSteps.add(6);
+                navigateTo('algorithm');
+            });
+        }
+
+        // --- L2 Step 1 复习 ---
+        function renderL2Review() {
+            const container = getEl('l2Review');
+            const questions = [
+                { id: 'r1', text: 'he allowed me ___ (stay) and watch.', reason: '主句门是 allowed，stay 是非谓语。' },
+                { id: 'r2', text: 'the government encourages farmers to grow corn instead of rice ___ (improve).',
+                    reason: '主句门是 encourages，improve 是非谓语。' },
+            ];
+            let html = '';
+            questions.forEach(q => {
+                html += `<div class="question-block">
+                    <p class="question-sentence">${q.text}</p>
+                    <p class="mb-8">为什么是非谓语？</p>
+                    <div class="options-row">
+                        <button class="option-btn rev-btn" data-qid="${q.id}" data-val="correct">主句已有门</button>
+                        <button class="option-btn rev-btn" data-qid="${q.id}" data-val="wrong">它在句首</button>
+                    </div>
+                    <div id="rev-fb-${q.id}"></div>
+                </div>`;
+            });
+            container.innerHTML = html;
+            container.querySelectorAll('.rev-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const val = btn.dataset.val;
+                    const qid = btn.dataset.qid;
+                    const fb = getEl(`rev-fb-${qid}`);
+                    if (val === 'correct') {
+                        fb.innerHTML =
+                            '<div class="feedback success show">✓ 正确！先找到分句，再找门。主句已有谓语核心。</div>';
+                        recordAttempt(`rev_${qid}`, 'correct', null);
+                    } else {
+                        fb.innerHTML =
+                            '<div class="feedback error show">❌ 不是凭位置判断！要找到它属于哪个分句，再检查这个分句有没有门。</div>';
+                        recordAttempt(`rev_${qid}`, 'wrong', 'identity');
+                    }
+                });
+            });
+        }
+
+        // --- L2 Step 2 功能卡片 ---
+        function renderFuncCards() {
+            const container = getEl('funcCards');
+            const funcs = [
+                { id: 'f1', label: '① 充当事情 / 活动', desc: '名词化：doing / to do（看搭配）' },
+                { id: 'f2', label: '② 补充目标/内容/方向', desc: '指向：to do' },
+                { id: 'f3', label: '③ 描述谁/什么状态', desc: '修饰或补充状态：doing / done / 升级' },
+            ];
+            let html = '<div class="options-row">';
+            funcs.forEach(f => {
+                html +=
+                    `<button class="option-btn func-card-btn" data-func="${f.id}" style="font-size:var(--font-sm);padding:10px 14px;">${f.label}</button>`;
+            });
+            html += '</div>';
+            html += '<div id="funcCardDetail" class="mt-8"></div>';
+            container.innerHTML = html;
+            container.querySelectorAll('.func-card-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const fid = btn.dataset.func;
+                    const f = funcs.find(x => x.id === fid);
+                    getEl('funcCardDetail').innerHTML =
+                        `<div class="feedback info show">${f.desc}<br><span style="font-weight:400;color:var(--text-light);">功能只告诉你"它来干什么"，不能直接决定形式。形式还要看搭配、逻辑关系和时间关系。</span></div>`;
+                });
+            });
+        }
+
+        // --- L2 Step 2 功能练习 ---
+        function renderFuncPractice() {
+            const container = getEl('funcPractice');
+            const questions = [
+                { id: 'fp1', text: 'I enjoy ___ (read).', funcAnswer: 'f1', formAnswer: 'reading',
+                    funcReason: '充当事情/活动', formReason: 'enjoy 搭配决定 doing' },
+                { id: 'fp2', text: 'I decided ___ (leave).', funcAnswer: 'f1', formAnswer: 'to leave',
+                    funcReason: '充当事情/活动', formReason: 'decide 搭配决定 to do' },
+                { id: 'fp3', text: 'He went out ___ (buy) milk.', funcAnswer: 'f2', formAnswer: 'to buy',
+                    funcReason: '补充目的', formReason: '指向目标 → to do' },
+            ];
+            let html = '';
+            questions.forEach(q => {
+                html += `<div class="question-block">
+                    <p class="question-sentence">${q.text}</p>
+                    <p class="mb-8">功能：</p>
+                    <div class="options-row">
+                        <button class="option-btn func-sel" data-qid="${q.id}" data-val="f1">事情/活动</button>
+                        <button class="option-btn func-sel" data-qid="${q.id}" data-val="f2">目标/方向</button>
+                        <button class="option-btn func-sel" data-qid="${q.id}" data-val="f3">描述状态</button>
+                    </div>
+                    <p class="mb-8 mt-8">形式：</p>
+                    <div class="options-row">
+                        <button class="option-btn form-sel" data-qid="${q.id}" data-val="doing">doing</button>
+                        <button class="option-btn form-sel" data-qid="${q.id}" data-val="to do">to do</button>
+                        <button class="option-btn form-sel" data-qid="${q.id}" data-val="done">done</button>
+                    </div>
+                    <button class="btn btn-primary btn-sm mt-8" id="fp-submit-${q.id}">提交</button>
+                    <div id="fp-fb-${q.id}"></div>
+                </div>`;
+            });
+            container.innerHTML = html;
+            const state = AppState.l2func;
+            container.querySelectorAll('.func-sel').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state[btn.dataset.qid].func = btn.dataset.val;
+                    highlightSelected(container, '.func-sel', btn.dataset.qid, btn.dataset.val);
+                });
+            });
+            container.querySelectorAll('.form-sel').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state[btn.dataset.qid].form = btn.dataset.val;
+                    highlightSelected(container, '.form-sel', btn.dataset.qid, btn.dataset.val);
+                });
+            });
+            questions.forEach(q => {
+                const submitBtn = getEl(`fp-submit-${q.id}`);
+                if (submitBtn) submitBtn.addEventListener('click', () => {
+                    const fb = getEl(`fp-fb-${q.id}`);
+                    const s = state[q.id];
+                    if (s.func === q.funcAnswer && s.form === q.formAnswer) {
+                        fb.innerHTML =
+                            `<div class="feedback success show">✓ 正确！功能：${q.funcReason}；形式：${q.formReason}</div>`;
+                        recordAttempt(`fp_${q.id}`, 'correct', null);
+                    } else {
+                        let detail = '错误点：';
+                        if (s.func !== q.funcAnswer) detail += ` 功能是${q.funcReason}。`;
+                        if (s.form !== q.formAnswer) detail += ` 形式是${q.formReason}。`;
+                        fb.innerHTML = `<div class="feedback error show">❌ ${detail}</div>`;
+                        recordAttempt(`fp_${q.id}`, 'wrong', 'function');
+                    }
+                });
+            });
+        }
+
+        function highlightSelected(container, selector, qid, val) {
+            container.querySelectorAll(selector + `[data-qid="${qid}"]`).forEach(b => {
+                b.classList.toggle('selected', b.dataset.val === val);
+            });
+        }
+
+        // --- L2 Step 3 描述谁 ---
+        function renderDescPractice() {
+            const container = getEl('descPractice');
+            const html = `
+            <div class="question-block">
+                <p class="question-sentence">Encouraged by his coach, the athlete stepped onto the track.</p>
+                <p class="mb-8">谁被描述？</p>
+                <div class="options-row">
+                    <button class="option-btn desc-target" data-val="coach">coach</button>
+                    <button class="option-btn desc-target" data-val="athlete">athlete</button>
+                    <button class="option-btn desc-target" data-val="track">track</button>
+                </div>
+                <p class="mb-8 mt-8">athlete 能自己"encourage"吗？</p>
+                <div class="options-row">
+                    <button class="option-btn desc-can" data-val="yes">能</button>
+                    <button class="option-btn desc-can" data-val="no">不能</button>
+                </div>
+                <button class="btn btn-primary btn-sm mt-8" id="desc-q1-submit">提交</button>
+                <div id="desc-q1-fb"></div>
+            </div>
+            <div class="question-block">
+                <p class="question-sentence">With the crowd cheering loudly...</p>
+                <p class="mb-8">谁在 cheering？</p>
+                <div class="options-row">
+                    <button class="option-btn desc2-target" data-val="crowd">crowd</button>
+                    <button class="option-btn desc2-target" data-val="athlete">athlete</button>
+                    <button class="option-btn desc2-target" data-val="coach">coach</button>
+                </div>
+                <p class="mb-8 mt-8">crowd 能自己 cheering 吗？</p>
+                <div class="options-row">
+                    <button class="option-btn desc2-can" data-val="yes">能</button>
+                    <button class="option-btn desc2-can" data-val="no">不能</button>
+                </div>
+                <button class="btn btn-primary btn-sm mt-8" id="desc-q2-submit">提交</button>
+                <div id="desc-q2-fb"></div>
+            </div>
+            <div class="question-block">
+                <p class="question-sentence">determined to break the record — to break 在补充什么？</p>
+                <div class="options-row">
+                    <button class="option-btn desc3-target" data-val="tense">主句时态</button>
+                    <button class="option-btn desc3-target" data-val="content">determined 的内容/方向</button>
+                    <button class="option-btn desc3-target" data-val="passive">被动状态</button>
+                </div>
+                <button class="btn btn-primary btn-sm mt-8" id="desc-q3-submit">提交</button>
+                <div id="desc-q3-fb"></div>
+            </div>
+            `;
+            container.innerHTML = html;
+            const state = AppState.l2desc;
+
+            container.querySelectorAll('.desc-target').forEach(b => b.addEventListener('click', () => { state.q1
+                    .target = b.dataset.val; }));
+            container.querySelectorAll('.desc-can').forEach(b => b.addEventListener('click', () => { state.q1.canDo =
+                    b.dataset.val; }));
+            getEl('desc-q1-submit')?.addEventListener('click', () => {
+                const fb = getEl('desc-q1-fb');
+                if (state.q1.target === 'athlete' && state.q1.canDo === 'no') {
+                    fb.innerHTML =
+                        '<div class="feedback success show">✓ athlete ← 被鼓励 ← coach，因此用 done 体系。</div>';
+                    recordAttempt('desc_q1', 'correct', null);
+                } else {
+                    fb.innerHTML =
+                        '<div class="feedback error show">❌ 被描述的是 athlete，athlete 不能自己"encourage"自己 → 被动关系 → done。</div>';
+                    recordAttempt('desc_q1', 'wrong', 'logic');
+                }
+            });
+            container.querySelectorAll('.desc2-target').forEach(b => b.addEventListener('click', () => { state.q2
+                    .target = b.dataset.val; }));
+            container.querySelectorAll('.desc2-can').forEach(b => b.addEventListener('click', () => { state.q2.canDo =
+                    b.dataset.val; }));
+            getEl('desc-q2-submit')?.addEventListener('click', () => {
+                const fb = getEl('desc-q2-fb');
+                if (state.q2.target === 'crowd' && state.q2.canDo === 'yes') {
+                    fb.innerHTML =
+                        '<div class="feedback success show">✓ crowd 自己欢呼 → 主动关系 → doing。</div>';
+                    recordAttempt('desc_q2', 'correct', null);
+                } else {
+                    fb.innerHTML =
+                        '<div class="feedback error show">❌ crowd 自己欢呼 → 主动关系 → doing。</div>';
+                    recordAttempt('desc_q2', 'wrong', 'logic');
+                }
+            });
+            container.querySelectorAll('.desc3-target').forEach(b => b.addEventListener('click', () => { state.q3
+                    .target = b.dataset.val; }));
+            getEl('desc-q3-submit')?.addEventListener('click', () => {
+                const fb = getEl('desc-q3-fb');
+                if (state.q3.target === 'content') {
+                    fb.innerHTML =
+                        '<div class="feedback success show">✓ to break 补充 determined 的内容/方向 → to do。</div>';
+                    recordAttempt('desc_q3', 'correct', null);
+                } else {
+                    fb.innerHTML =
+                        '<div class="feedback error show">❌ to break 指向 determined 的内容/方向，不是主句时态或被动。</div>';
+                    recordAttempt('desc_q3', 'wrong', 'function');
+                }
+            });
+        }
+
+        // --- L2 Step 4 错误诊断赛 ---
+        function renderErrDiagnosis() {
+            const container = getEl('errDiagnosis');
+            const questions = [
+                { id: 'e1', text: 'The boy finished his homework, and ___ (go) out. 错误：going', answer: 'identity',
+                    reason: 'and 连接并列谓语，went 与 finished 并列。', note: '并列谓语共享同一主语时，第二个主语可省略。' },
+                { id: 'e2', text: '___ (use) widely..., smartphones... 错误：Using', answer: 'logic',
+                reason: 'smartphones 是被使用，不是主动使用。', note: '' },
+                { id: 'e3', text: 'The students sat there, ___ (discuss) the problem. 错误：to discuss', answer: 'function',
+                    reason: '不是目的/指向，而是伴随状态。', note: '' },
+                { id: 'e4', text: 'The book which ___ (write) by the author... 错误：written', answer: 'identity',
+                    reason: 'which 开启从句，从句必须有谓语核心 → was written。', note: '' },
+                { id: 'e5', text: '___ (finish) his homework, he went out. 错误：Finished', answer: 'logic',
+                    reason: 'he 主动完成 homework，不能用 done。Finishing 可以；若强调先后，用 Having finished。', note: '' },
+                { id: 'e6', text: 'He is looking forward to ___ (meet) you. 错误：meet', answer: 'form',
+                reason: 'to 是介词，后面用 meeting。', note: '' },
+                { id: 'e7', text: 'The bridge ___ (build) now will connect two cities. 错误：built', answer: 'time',
+                    reason: 'now 与"正在建设"语义匹配，bridge 被建设 → being built。',
+                note: '注意：不是"有 now 就必须 being done"，而是"now 与正在进行的语义匹配"。' },
+                { id: 'e8', text: '___ (expose) to sunlight..., the painting faded. 错误：Being exposed', answer: 'time',
+                    reason: 'Exposed 已经足够表达"被暴露状态"。Being exposed 强调正在进行。优先选够用且稳定的形式。', note: '' },
+            ];
+            const errorLabels = {
+                structure: '① 结构',
+                identity: '② 身份',
+                function: '③ 功能',
+                logic: '④ 逻辑关系',
+                time: '⑤ 时间关系',
+                form: '⑥ 形式',
+            };
+            let html = '';
+            questions.forEach(q => {
+                html += `<div class="question-block">
+                    <p class="question-sentence" style="font-size:var(--font-base);">${q.text}</p>
+                    <p class="mb-8">错在哪一步？</p>
+                    <div class="options-row">
+                        ${Object.keys(errorLabels).map(k => `<button class="option-btn err-btn" data-qid="${q.id}" data-val="${k}">${errorLabels[k]}</button>`).join('')}
+                    </div>
+                    <div id="err-fb-${q.id}"></div>
+                </div>`;
+            });
+            container.innerHTML = html;
+            container.querySelectorAll('.err-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const qid = btn.dataset.qid;
+                    const val = btn.dataset.val;
+                    const q = questions.find(x => x.id === qid);
+                    const fb = getEl(`err-fb-${qid}`);
+                    if (val === q.answer) {
+                        fb.innerHTML =
+                            `<div class="feedback success show">✓ 正确！${q.reason}${q.note ? '<br>教师备注：' + q.note : ''}</div>`;
+                        recordAttempt(`err_${qid}`, 'correct', null);
+                    } else {
+                        fb.innerHTML =
+                            `<div class="feedback error show">❌ 再想想。正确答案是「${errorLabels[q.answer]}」：${q.reason}${q.note ? '<br>教师备注：' + q.note : ''}</div>`;
+                        recordAttempt(`err_${qid}`, 'wrong', val);
+                    }
+                });
+            });
+        }
+
+        // --- L2 Step 5 结构地狱 ---
+        function renderStructureHell() {
+            const container = getEl('structureHell');
+            const sh = AppState.structureHell;
+            const verbs = [
+                { key: 'v1', text: 'Encouraged', display: 'Encouraged' },
+                { key: 'v2', text: 'had been training', display: 'had been training' },
+                { key: 'v3', text: 'stepped', display: 'stepped' },
+                { key: 'v4', text: 'to break', display: 'to break' },
+                { key: 'v5', text: 'cheering', display: 'cheering' },
+                { key: 'v6', text: 'ran', display: 'ran' },
+                { key: 'v7', text: 'beating', display: 'beating' },
+                { key: 'v8', text: 'Crossing', display: 'Crossing' },
+                { key: 'v9', text: 'surrounded', display: 'surrounded' },
+                { key: 'v10', text: 'to realize', display: 'to realize' },
+                { key: 'v11', text: 'had been broken', display: 'had been broken' },
+            ];
+            const answers = {
+                v1: { pnp: 'NP', func: '描述', form: 'done' },
+                v2: { pnp: 'P', func: '-', form: '过去完成进行时' },
+                v3: { pnp: 'P', func: '-', form: '一般过去时' },
+                v4: { pnp: 'NP', func: '方向', form: 'to do' },
+                v5: { pnp: 'NP', func: '描述', form: 'doing' },
+                v6: { pnp: 'P', func: '-', form: '一般过去时' },
+                v7: { pnp: 'NP', func: '描述', form: 'doing' },
+                v8: { pnp: 'NP', func: '描述', form: 'doing' },
+                v9: { pnp: 'NP', func: '描述', form: 'done' },
+                v10: { pnp: 'NP', func: '方向', form: 'to do' },
+                v11: { pnp: 'P', func: '-', form: '过去完成被动' },
+            };
+
+            let html = '';
+            // 段落文本，动词高亮
+            const paragraphText =
+                'Encouraged by his coach, the athlete, who had been training for months, stepped onto the track, determined to break the record. With the crowd cheering loudly, he ran as fast as he could, his heart beating wildly. Crossing the finish line, he found himself surrounded by reporters, only to realize that the timer had been broken.';
+            html +=
+                `<p style="line-height:1.8;font-size:var(--font-base);margin-bottom:12px;padding:12px;background:#fafbfc;border-radius:8px;">${highlightVerbs(paragraphText, sh.verbClicks)}</p>`;
+
+            // 四遍扫描状态
+            html += `<p class="font-bold mb-8">当前扫描：<span id="shPassLabel">${sh.pass === 0 ? '第一遍：圈出所有动词' : sh.pass === 1 ? '第二遍：标 P/NP' : sh.pass === 2 ? '第三遍：标功能' : '第四遍：定形式'}</span></p>`;
+
+            // 按钮控制
+            html += `<div class="options-row mb-12">`;
+            if (sh.pass < 4) {
+                html += `<button class="btn btn-primary btn-sm" id="shNextPass">${sh.pass === 3 ? '完成扫描' : '下一遍扫描 →'}</button>`;
+            }
+            html += `<button class="btn btn-ghost btn-sm" id="shReset">重置</button></div>`;
+
+            // 表格显示
+            html += `<table class="data-table">
+                <thead><tr><th>动词</th><th>P/NP</th><th>功能</th><th>形式</th><th>状态</th></tr></thead>
+                <tbody>`;
+            verbs.forEach(v => {
+                const a = answers[v.key];
+                const userPnp = sh.pnpAnswers[v.key];
+                const userFunc = sh.funcAnswers[v.key];
+                const userForm = sh.formAnswers[v.key];
+                const isCorrect = userPnp === a.pnp && (a.func === '-' || userFunc === a.func) && userForm === a.form;
+                const statusClass = isCorrect ? 'tag-success' : 'tag-neutral';
+                html += `<tr>
+                    <td><strong>${v.display}</strong></td>
+                    <td>
+                        ${sh.pass >= 1 ? `<div class="options-row"><button class="option-btn sh-pnp-btn ${userPnp === 'P' ? 'selected' : ''}" data-key="${v.key}" data-val="P">P</button><button class="option-btn sh-pnp-btn ${userPnp === 'NP' ? 'selected' : ''}" data-key="${v.key}" data-val="NP">NP</button></div>` : '—'}
+                    </td>
+                    <td>
+                        ${sh.pass >= 2 && a.func !== '-' ? `<div class="options-row"><button class="option-btn sh-func-btn ${userFunc === '事情' ? 'selected' : ''}" data-key="${v.key}" data-val="事情">事情</button><button class="option-btn sh-func-btn ${userFunc === '方向' ? 'selected' : ''}" data-key="${v.key}" data-val="方向">方向</button><button class="option-btn sh-func-btn ${userFunc === '描述' ? 'selected' : ''}" data-key="${v.key}" data-val="描述">描述</button></div>` : (a.func === '-' ? '—' : '—')}
+                    </td>
+                    <td>
+                        ${sh.pass >= 3 ? `<div class="options-row"><button class="option-btn sh-form-btn ${userForm === 'doing' ? 'selected' : ''}" data-key="${v.key}" data-val="doing">doing</button><button class="option-btn sh-form-btn ${userForm === 'done' ? 'selected' : ''}" data-key="${v.key}" data-val="done">done</button><button class="option-btn sh-form-btn ${userForm === 'to do' ? 'selected' : ''}" data-key="${v.key}" data-val="to do">to do</button><button class="option-btn sh-form-btn ${userForm === 'having done' ? 'selected' : ''}" data-key="${v.key}" data-val="having done">having</button><button class="option-btn sh-form-btn ${userForm === 'being done' ? 'selected' : ''}" data-key="${v.key}" data-val="being done">being</button></div>` : '—'}
+                    </td>
+                    <td><span class="tag ${isCorrect ? 'tag-success' : 'tag-neutral'}">${isCorrect ? '✓ 正确' : '待完成'}</span></td>
+                </tr>`;
+            });
+            html += `</tbody></table>`;
+
+            // 显示完整答案按钮
+            html +=
+                `<button class="btn btn-outline btn-sm mt-8" id="shShowAnswers">显示完整答案</button><div id="shAnswerTable" class="mt-8"></div>`;
+
+            container.innerHTML = html;
+
+            // 绑定事件
+            container.querySelectorAll('.sh-pnp-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    sh.pnpAnswers[btn.dataset.key] = btn.dataset.val;
+                    renderStructureHell();
+                });
+            });
+            container.querySelectorAll('.sh-func-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    sh.funcAnswers[btn.dataset.key] = btn.dataset.val;
+                    renderStructureHell();
+                });
+            });
+            container.querySelectorAll('.sh-form-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    sh.formAnswers[btn.dataset.key] = btn.dataset.val;
+                    renderStructureHell();
+                });
+            });
+            const nextBtn = getEl('shNextPass');
+            if (nextBtn) nextBtn.addEventListener('click', () => {
+                if (sh.pass < 4) sh.pass++;
+                if (sh.pass >= 4) {
+                    // 检查所有答案
+                    let allCorrect = true;
+                    Object.keys(answers).forEach(key => {
+                        const a = answers[key];
+                        const up = sh.pnpAnswers[key];
+                        const uf = sh.funcAnswers[key];
+                        const ufo = sh.formAnswers[key];
+                        if (up !== a.pnp || (a.func !== '-' && uf !== a.func) || ufo !== a.form)
+                            allCorrect = false;
+                    });
+                    if (allCorrect) {
+                        AppState.completedSteps.add(4);
+                        AppState.completedSteps.add(5);
+                    }
+                }
+                renderStructureHell();
+            });
+            getEl('shReset')?.addEventListener('click', () => {
+                AppState.structureHell = { verbClicks: new Set(), pnpAnswers: {}, funcAnswers: {}, formAnswers: {},
+                    pass: 0 };
+                renderStructureHell();
+            });
+            getEl('shShowAnswers')?.addEventListener('click', () => {
+                let ansHtml = '<table class="data-table"><thead><tr><th>动词</th><th>P/NP</th><th>功能</th><th>形式</th></tr></thead><tbody>';
+                verbs.forEach(v => {
+                    const a = answers[v.key];
+                    ansHtml +=
+                        `<tr><td>${v.display}</td><td><span class="tag ${a.pnp === 'P' ? 'tag-p' : 'tag-np'}">${a.pnp}</span></td><td>${a.func}</td><td>${a.form}</td></tr>`;
+                });
+                ansHtml += '</tbody></table>';
+                getEl('shAnswerTable').innerHTML = ansHtml;
+            });
+        }
+
+        function highlightVerbs(text, clickedSet) {
+            const verbs = ['Encouraged', 'had been training', 'stepped', 'to break', 'cheering', 'ran', 'beating',
+                'Crossing', 'surrounded', 'to realize', 'had been broken'
+            ];
+            let result = text;
+            verbs.forEach(v => {
+                const isClicked = clickedSet.has(v);
+                const cls = isClicked ? 'highlight' : 'verb-target';
+                result = result.replace(new RegExp(v, 'g'),
+                    `<span class="${cls}" data-verb="${v}" style="cursor:pointer;padding:1px 3px;border-radius:4px;">${v}</span>`
+                    );
+            });
+            return result;
+        }
+
+        // 给结构地狱的动词点击加事件（通过全局委托）
+        document.addEventListener('click', function(e) {
+            if (e.target && e.target.dataset.verb) {
+                const verb = e.target.dataset.verb;
+                AppState.structureHell.verbClicks.add(verb);
+                e.target.classList.add('highlight');
+                e.target.classList.remove('verb-target');
+            }
+        });
+
+        // ==================== 终极算法模块 ====================
+        function renderAlgorithm() {
+            return `
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-badge">终极算法</span>
+                    <h2 class="card-title">考场决策树</h2>
+                </div>
+                <p style="color:var(--text-light);margin-bottom:16px;">这就是你在考场上遇到任何动词空时要走的完整路径。</p>
+                <div class="decision-tree" style="padding:16px 0;">
+                    <div class="tree-node root">看到动词空</div>
+                    <div class="tree-arrow">↓</div>
+                    <div class="tree-node question">① 它属于哪个分句？<br><span style="font-size:var(--font-sm);">（找主语，清除插入/修饰干扰）</span></div>
+                    <div class="tree-arrow">↓</div>
+                    <div class="tree-node question">② 这个分句已有完整谓语核心吗？</div>
+                    <div class="tree-arrow">↓</div>
+                    <div class="tree-node branch">├─ 没有 → 【谓语核心】<br>时态 + 语态</div>
+                    <div class="tree-node branch">└─ 有 → 【非谓语】</div>
+                    <div class="tree-arrow">↓</div>
+                    <div class="tree-node question">③ 它在干什么？</div>
+                    <div class="tree-arrow">↓</div>
+                    <div class="tree-node branch">├─ 充当事情/活动 → 看搭配（doing / to do）</div>
+                    <div class="tree-node branch">├─ 补充目标/内容/方向 → to do</div>
+                    <div class="tree-node branch">└─ 描述谁/什么状态 → 主动/被动</div>
+                    <div class="tree-arrow">↓</div>
+                    <div class="tree-node question">④ 时间真的需要强调？</div>
+                    <div class="tree-arrow">↓</div>
+                    <div class="tree-node leaf">├─ 不明显 → 基础形式（doing / done）<br>└─ 明显 → having / being</div>
+                    <div class="tree-arrow">↓</div>
+                    <div class="tree-node question">⑤ 最后检查</div>
+                    <div class="tree-arrow">↓</div>
+                    <div class="tree-node leaf">分句对不对？主语对不对？<br>主动被动对不对？to 是介词还是不定式？<br>时间真的需要升级吗？</div>
+                    <div class="tree-arrow">↓</div>
+                    <div class="tree-node question">⑥ 如果错了</div>
+                    <div class="tree-arrow">↓</div>
+                    <div class="tree-node leaf">我究竟错在：<br>结构 / 身份 / 功能 / 逻辑 / 时间 / 形式？</div>
+                </div>
+                <div class="mt-16 text-center">
+                    <button class="btn btn-accent btn-lg" id="btnGoToDiagnosis">进入错因训练 →</button>
+                </div>
+            </div>
+            `;
+        }
+
+        function bindAlgorithmEvents() {
+            getEl('btnGoToDiagnosis')?.addEventListener('click', () => navigateTo('diagnosis'));
+        }
+
+        // ==================== 错因诊断 ====================
+        function renderDiagnosis() {
+            const errTypes = AppState.errorTypes;
+            const labels = {
+                structure: '①结构',
+                identity: '②身份',
+                function: '③功能',
+                logic: '④逻辑',
+                time: '⑤时间',
+                form: '⑥形式',
+            };
+            const colors = {
+                structure: 'high',
+                identity: 'high',
+                function: 'medium',
+                logic: 'medium',
+                time: 'low',
+                form: 'low',
+            };
+            const maxVal = Math.max(...Object.values(errTypes), 1);
+            let barsHtml = '';
+            Object.keys(labels).forEach(key => {
+                const val = errTypes[key];
+                const h = Math.max(val / maxVal * 120, 6);
+                const cls = colors[key] || 'medium';
+                barsHtml += `<div class="error-bar-item">
+                    <span class="error-bar-value">${val}</span>
+                    <div class="error-bar ${cls}" style="height:${h}px;" title="${labels[key]}: ${val}次"></div>
+                    <span class="error-bar-label">${labels[key]}</span>
+                </div>`;
+            });
+
+            let diagnosisText = '';
+            const totalErrors = Object.values(errTypes).reduce((a, b) => a + b, 0);
+            if (totalErrors === 0) {
+                diagnosisText = '暂无错误数据。完成前面的互动题目后会生成你的错因画像。';
+            } else {
+                const sorted = Object.entries(errTypes).sort((a, b) => b[1] - a[1]);
+                const top = sorted[0];
+                const topLabel = labels[top[0]];
+                if (top[0] === 'structure' || top[0] === 'identity') {
+                    diagnosisText = `你的主要问题不是不会 doing/done，而是经常在分句层面误判身份（${topLabel}错误最多）。建议回到第1课时重新训练"找门"能力。`;
+                } else if (top[0] === 'logic') {
+                    diagnosisText = `你已经能判断 P/NP，但在主动/被动逻辑上仍有混淆（${topLabel}错误最多）。建议重点复习"描述谁"环节。`;
+                } else if (top[0] === 'function') {
+                    diagnosisText = `你在判断非谓语功能时有偏差（${topLabel}错误最多）。建议重新过一遍"三个问题"。`;
+                } else if (top[0] === 'time' || top[0] === 'form') {
+                    diagnosisText = `你在最终形式选择上有失误（${topLabel}错误最多）。建议注意搭配、介词 to 和时间升级条件。`;
+                } else {
+                    diagnosisText = `你在${topLabel}环节需要加强。`;
+                }
+            }
+
+            return `
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-badge" style="background:var(--error-bg);color:var(--error);">错因诊断仪</span>
+                    <h2 class="card-title">我的非谓语错误画像</h2>
+                </div>
+                <p style="color:var(--text-light);margin-bottom:12px;">根据前面所有答题数据统计。</p>
+                <div class="error-bar-chart">
+                    ${barsHtml}
+                </div>
+                <div class="feedback info show" style="display:block;">
+                    <strong>诊断结论：</strong>${diagnosisText}
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-badge" style="background:var(--accent-bg);color:var(--accent);">错因归因模板</span>
+                    <h3 class="card-title" style="font-size:var(--font-xl);">学生笔记模板</h3>
+                </div>
+                <div style="background:#fafbfc;border-radius:8px;padding:14px 18px;font-size:var(--font-base);">
+                    <p>我错在第 <strong>__</strong> 步：</p>
+                    <p>①结构 ②身份 ③功能 ④逻辑关系 ⑤时间关系 ⑥形式</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-badge" style="background:var(--success-bg);color:var(--success);">考场随身卡</span>
+                    <h3 class="card-title" style="font-size:var(--font-xl);">非谓语终极决策</h3>
+                </div>
+                <div style="background:var(--primary-bg);border-radius:8px;padding:16px 18px;line-height:1.8;">
+                    <p>① 先找分句</p>
+                    <p>② 再找谓语核心</p>
+                    <p>③ P / NP</p>
+                    <p>④ NP 问：它在干什么？</p>
+                    <p style="padding-left:16px;">事情/活动 → 看搭配<br>目标/内容/方向 → to do<br>描述谁/状态 → 主动/被动</p>
+                    <p>⑤ 时间真的需要升级？</p>
+                    <p style="padding-left:16px;">不明显 → 基础形式<br>明显 → having / being</p>
+                    <p>⑥ 最后检查：分句、主语、主动被动、介词 to、时间关系</p>
+                    <p>⑦ 错了以后：结构 / 身份 / 功能 / 逻辑 / 时间 / 形式</p>
+                </div>
+            </div>
+            `;
+        }
+
+        function bindDiagnosisEvents() {
+            // 无需特殊绑定
+        }
+
+        // ==================== 全局事件绑定 ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            // 导航
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.addEventListener('click', () => navigateTo(tab.dataset.page));
+            });
+            // 投影模式
+            getEl('btnProjectMode')?.addEventListener('click', () => {
+                document.body.classList.toggle('project-mode');
+                AppState.projectMode = !AppState.projectMode;
+                getEl('btnProjectMode').classList.toggle('active', AppState.projectMode);
+            });
+            // 隐藏答案
+            getEl('btnHideAnswers')?.addEventListener('click', () => {
+                document.body.classList.toggle('hide-answers');
+                AppState.hideAnswers = !AppState.hideAnswers;
+                getEl('btnHideAnswers').classList.toggle('active', AppState.hideAnswers);
+            });
+            // 教师面板
+            getEl('btnTeacherToggle')?.addEventListener('click', () => {
+                getEl('teacherPanelBody').classList.toggle('show');
+            });
+            getEl('btnShowAllAnswers')?.addEventListener('click', () => {
+                document.body.classList.remove('hide-answers');
+                AppState.hideAnswers = false;
+                getEl('btnHideAnswers').classList.remove('active');
+            });
+            getEl('btnHideAllAnswers')?.addEventListener('click', () => {
+                document.body.classList.add('hide-answers');
+                AppState.hideAnswers = true;
+                getEl('btnHideAnswers').classList.add('active');
+            });
+            getEl('btnResetAll')?.addEventListener('click', () => {
+                if (confirm('确定要重置全部进度吗？')) resetAll();
+            });
+            getEl('btnJumpL1')?.addEventListener('click', () => navigateTo('lesson1'));
+            getEl('btnJumpL2')?.addEventListener('click', () => navigateTo('lesson2'));
+
+            // 初始渲染
+            renderPage('overview');
+        });
+
+        // ==================== 兼容性补丁 ====================
+        // 确保中文引号等特殊字符正确
+        console.log('⚡ 非谓语动词终极决策课已加载。');
+        console.log('核心铁律：每一个独立分句都必须找到自己的谓语核心。');
+    </script>
+</body>
+</html>

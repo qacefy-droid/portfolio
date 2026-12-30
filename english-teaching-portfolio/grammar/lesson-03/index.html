@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>主动形式表被动意义 · 逻辑主语全解析</title>
+    <style>
+        :root {
+            --bg: #faf9f7;
+            --card-bg: #ffffff;
+            --text: #2c2c2c;
+            --text-light: #5a5a5a;
+            --accent: #1a6b54;
+            --accent-soft: #e6f2ee;
+            --gold: #b8860b;
+            --gold-bg: #fff8e7;
+            --warn: #c44536;
+            --warn-bg: #fef0ee;
+            --border: #e0dcd5;
+            --shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+            --shadow-lg: 0 4px 16px rgba(0,0,0,0.07), 0 2px 6px rgba(0,0,0,0.05);
+            --radius: 10px;
+            --radius-sm: 6px;
+            --font-serif: "Georgia", "Times New Roman", "Noto Serif SC", "Source Han Serif SC", "STSong", serif;
+            --font-sans: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            --font-mono: "JetBrains Mono", "Fira Code", "Consolas", "Monaco", monospace;
+            --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 4rem;
+        }
+        .top-bar {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            padding: 0.6rem 1.5rem;
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+        }
+        .top-bar .logo { font-weight:700; font-size:1.15rem; color:var(--accent); letter-spacing:-0.01em; display:flex; align-items:center; gap:0.4rem; }
+        .btn-clear {
+            background: transparent; border: 1.5px solid var(--border); color: var(--text-light);
+            padding: 0.4rem 1rem; border-radius: 20px; cursor: pointer; font-size: 0.85rem;
+            transition: var(--transition); white-space: nowrap; font-family: var(--font-sans);
+        }
+        .btn-clear:hover { background:#f3f0eb; border-color:#c5bfb5; color:#333; }
+        .underline-count { font-size:0.8rem; color:var(--text-light); background:#f3f0eb; border-radius:12px; padding:0.25rem 0.7rem; white-space:nowrap; }
+        .main-container { max-width:860px; margin:0 auto; padding:1.5rem 1.2rem 2rem; display:flex; flex-direction:column; gap:1.8rem; }
+        .card {
+            background: var(--card-bg); border-radius: var(--radius); box-shadow: var(--shadow);
+            padding: 1.8rem 1.6rem; border: 1px solid var(--border); transition: var(--transition);
+        }
+        .card:hover { box-shadow: var(--shadow-lg); }
+        .card h2 { font-family:var(--font-serif); font-size:1.45rem; margin-bottom:1rem; color:var(--accent); border-bottom:2px solid var(--accent-soft); padding-bottom:0.5rem; }
+        .card h3 { font-size:1.1rem; margin:1.4rem 0 0.6rem; color:#3a3a3a; font-weight:600; }
+        .card h4 { font-size:1rem; margin:1rem 0 0.4rem; color:#4a4a4a; font-weight:600; }
+        .card p { margin-bottom:0.8rem; color:var(--text-light); }
+        .article-text {
+            font-family: var(--font-serif); font-size:1.1rem; line-height:1.9; color:#333;
+            background:#fefdfb; padding:1.4rem 1.6rem; border-radius:var(--radius-sm); border:1px solid #ece7df; margin-bottom:1rem;
+        }
+        .article-text em { font-style:normal; font-weight:600; color:var(--accent); }
+
+        .markable {
+            cursor: pointer; position: relative; transition: background 0.15s, box-shadow 0.15s;
+            padding: 0.08em 0.15em; margin: 0 -0.05em; border-radius: 3px; white-space: nowrap; user-select: none;
+        }
+        .markable:hover { background:#f5f0e8; box-shadow:0 0 0 2px #f5f0e8; }
+        .markable.underlined {
+            background:#fff3c8; box-shadow:0 0 0 3px #fff3c8;
+            text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px;
+            text-underline-offset: 3px; text-decoration-style: wavy; animation: pulse-mark 0.35s ease-out;
+        }
+        @keyframes pulse-mark { 0%{background:#ffe9a0; box-shadow:0 0 0 6px #ffe9a0;} 100%{background:#fff3c8; box-shadow:0 0 0 3px #fff3c8;} }
+        .markable[data-type="predicate-active"] { border-bottom:1.5px dashed transparent; }
+        .markable[data-type="predicate-active"].underlined { border-bottom-color:var(--accent); }
+        .markable[data-type="nonfinite"] { border-bottom:1.5px dotted transparent; }
+        .markable[data-type="nonfinite"].underlined { border-bottom-color:#c44536; }
+        .markable[data-type="clause"] { border-bottom:1.5px dotted transparent; border-bottom-color:#7a5ccc; }
+        .markable[data-type="clause"].underlined { border-bottom-style:solid; background:#f3eefc; box-shadow:0 0 0 3px #f3eefc; text-decoration-color:#7a5ccc; }
+
+        .info-toast {
+            position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%) translateY(100px);
+            background:#2c2c2c; color:#fff; padding:0.6rem 1.3rem; border-radius:20px; font-size:0.9rem;
+            font-weight:500; pointer-events: none; transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index:200; white-space: nowrap; box-shadow:0 8px 24px rgba(0,0,0,0.2);
+        }
+        .info-toast.show { transform: translateX(-50%) translateY(0); }
+        .info-toast .type-badge { display:inline-block; background:var(--accent); color:#fff; border-radius:10px; padding:0.15em 0.55em; font-size:0.75rem; margin-right:0.4em; font-weight:700; letter-spacing:0.03em; }
+        .info-toast .type-badge.warn { background:var(--warn); }
+
+        .sentence-card {
+            background:#fdfcf9; border:1.5px solid #e5dfd5; border-radius:var(--radius); padding:1.2rem 1.4rem;
+            margin:1rem 0; font-family:var(--font-serif); font-size:1.05rem; line-height:1.85; position:relative;
+        }
+        .step-highlight { background:#d4edda; padding:0.08em 0.2em; border-radius:3px; transition: background 0.4s; }
+        .step-highlight.dim { background:transparent; color:#999; transition:all 0.4s; }
+        .step-highlight.active { background:#ffeaa7; font-weight:600; }
+        .step-buttons { display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.8rem; }
+        .step-btn {
+            background:#f3f0eb; border:1.5px solid var(--border); padding:0.4rem 1rem; border-radius:20px;
+            cursor:pointer; font-size:0.85rem; transition:var(--transition); font-family:var(--font-sans); white-space:nowrap;
+        }
+        .step-btn:hover { background:#e8e3db; }
+        .step-btn.active-step { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:600; }
+        .step-desc {
+            margin-top:0.7rem; padding:0.7rem 1rem; background:#f9f7f2; border-radius:var(--radius-sm);
+            font-size:0.9rem; color:var(--text-light); border-left:3px solid var(--accent); display:none; animation:fadeSlide 0.35s ease;
+        }
+        .step-desc.show { display:block; }
+        @keyframes fadeSlide { from{opacity:0; transform:translateY(-6px);} to{opacity:1; transform:translateY(0);} }
+
+        .styled-table { width:100%; border-collapse:collapse; font-size:0.9rem; margin:1rem 0; border-radius:var(--radius-sm); overflow:hidden; box-shadow:var(--shadow); }
+        .styled-table thead th { background:var(--accent); color:#fff; padding:0.7rem 0.8rem; text-align:left; font-weight:600; }
+        .styled-table td, .styled-table th { padding:0.6rem 0.8rem; border-bottom:1px solid var(--border); }
+        .styled-table tbody tr:hover { background:#fdfbf7; }
+
+        .fill-input {
+            width:130px; padding:0.35rem 0.6rem; border:1.5px solid #d5cec4; border-radius:4px;
+            font-family:var(--font-mono); font-size:0.9rem; background:#fff; transition:var(--transition); text-align:center;
+        }
+        .fill-input:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+        .fill-input.correct { border-color:#2ecc71; background:#eafaf1; }
+        .fill-input.wrong { border-color:#e74c3c; background:#fdedec; }
+        .check-btn { background:var(--accent); color:#fff; border:none; padding:0.35rem 1rem; border-radius:20px; cursor:pointer; font-weight:600; margin-left:0.4rem; }
+        .fill-row { display:flex; align-items:center; flex-wrap:wrap; gap:0.5rem; margin:0.3rem 0; font-family:var(--font-serif); font-size:1rem; }
+
+        .compare-box { display:flex; flex-wrap:wrap; gap:1rem; margin:1rem 0; }
+        .compare-item {
+            flex:1 1 250px; background:#fefdfb; border:1.5px solid #e5dfd5; border-radius:var(--radius);
+            padding:1rem 1.2rem; text-align:center; cursor:pointer; transition:var(--transition); user-select:none;
+        }
+        .compare-item:hover { border-color:var(--accent); box-shadow:var(--shadow-lg); }
+        .compare-item.revealed-emphasis { border-color:#e67e22; background:#fff9f2; }
+        .compare-item.revealed-attributive { border-color:#2980b9; background:#f4f9fd; }
+        .compare-item .verdict { font-weight:700; margin-top:0.5rem; display:none; }
+
+        @media (max-width:600px){
+            .main-container { padding:1rem 0.6rem; gap:1.2rem; }
+            .card { padding:1.2rem 0.9rem; }
+            .article-text { font-size:1rem; padding:1rem; }
+            .fill-input { width:90px; font-size:0.8rem; }
+        }
+    </style>
+
+<style id="pf-style">
+  .pf-bar{box-sizing:border-box;height:46px;display:flex;align-items:center;gap:14px;padding:0 22px;background:#fbfaf6;border-bottom:1px solid #dce4da;color:#1b2923;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;line-height:1.4;letter-spacing:.01em;position:relative;z-index:2147483000;text-align:left}
+  .pf-bar *{box-sizing:border-box}
+  .pf-bar a{text-decoration:none;color:inherit}
+  .pf-home{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;color:#1e5744!important;font-weight:600;white-space:nowrap}
+  .pf-home:hover{color:#12382c!important}
+  .pf-arrow{font-family:"Noto Serif SC",serif;font-size:15px;line-height:1}
+  .pf-sep{color:#b4c1b6;flex:0 0 auto}
+  .pf-crumb{min-width:0;display:flex;align-items:center;gap:7px;color:#6b7b71;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pf-now{color:#26382f;font-weight:500;overflow:hidden;text-overflow:ellipsis}
+  .pf-links{margin-left:auto;display:flex;align-items:center;gap:16px;flex:0 0 auto;font-size:12px}
+  .pf-links a{color:#2e705a;border-bottom:1px solid transparent;padding-bottom:2px;white-space:nowrap}
+  .pf-links a:hover{border-color:#2e705a}
+  .pf-step{display:inline-flex;align-items:center;gap:4px;background:#eef4ef;border:1px solid #d6e2d7;border-radius:2px;padding:4px 9px!important;color:#1e5744!important}
+  .pf-step:hover{background:#e3eee5}
+  .pf-float{position:fixed;left:16px;bottom:16px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;background:#1e5744;color:#fff!important;text-decoration:none;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;line-height:1;letter-spacing:.04em;padding:9px 12px;border-radius:999px;box-shadow:0 8px 22px rgba(17,48,36,.24);transition:background .2s ease,transform .2s ease}
+  .pf-float:hover{background:#163f31;transform:translateY(-1px)}
+  .pf-float span{font-family:"Noto Serif SC",serif;font-size:14px;line-height:1}
+  
+  @media(max-width:760px){
+    .pf-bar{height:44px;padding:0 14px;gap:10px;font-size:12px}
+    
+    .pf-sep,.pf-crumb .pf-section{display:none}
+    .pf-links{gap:8px;font-size:11px}
+    .pf-links .pf-topic{display:none}
+    .pf-float{left:10px;bottom:10px;padding:8px 10px;font-size:11px}
+  }
+  @media print{
+    .pf-bar,.pf-float{display:none!important}
+    
+  }
+</style>
+</head>
+<body>
+<div class="pf-bar" role="navigation" aria-label="作品集导航"><a class="pf-home" href="../../index.html"><span class="pf-arrow" aria-hidden="true">←</span><span>作品集</span></a><span class="pf-sep" aria-hidden="true">/</span><span class="pf-crumb"><span class="pf-section">03 · 非谓语课程</span><span class="pf-now">L03 · 主动形式表被动意义</span></span><span class="pf-links"><a class="pf-topic" href="../../reading/index.html">阅读</a><a class="pf-topic" href="../../vocabulary/index.html">词汇</a><a class="pf-topic" href="../../grammar/index.html">非谓语</a><a class="pf-step" href="../lesson-02/index.html">← 上一课</a><a class="pf-step" href="../lesson-04/index.html">下一课 →</a></span></div>
+<a class="pf-float" href="../../index.html" aria-label="返回作品集首页"><span aria-hidden="true">↖</span>作品集</a>
+    <div class="top-bar">
+        <div class="logo"><span>📖</span> 主动表被动 · 逻辑主语全解析</div>
+        <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+            <span class="underline-count" id="underlineCount">已划线: 0</span>
+            <button class="btn-clear" id="btnClearAll">✕ 清除所有划线</button>
+        </div>
+    </div>
+
+    <div class="main-container">
+
+        <!-- 一、核心文章 -->
+        <div class="card" id="section-article">
+            <h2>📝 一、核心文章：一次读完所有"主动表被动"</h2>
+            <p style="color:var(--text-light);margin-bottom:0.8rem;">💡 单击文中<span style="background:#fff3c8;padding:0.1em 0.3em;border-radius:3px;">划线词语</span>标记，<strong>双击任意划线</strong>清除所有标记。</p>
+            <div class="article-text" id="articleCore">
+                <p><strong>The Book That Sells Well</strong></p>
+                <p>A new novel, <em>The Silent River</em>, has just come out. Although the story <span class="markable" data-type="predicate-active" data-info="不及物动词 | 主动表'发生' | 无被动形式" data-logic="事件自然发生">happened</span> in a small town, the writing <span class="markable" data-type="predicate-active" data-info="系动词 | 描述主语特征 | 不用被动" data-logic="写作本身的感觉属性">feels</span> surprisingly modern. The language <span class="markable" data-type="predicate-active" data-info="及物动词+副词 | 主动表'读起来' | 表属性" data-logic="语言本身的可读属性">reads</span> smoothly, and the plot <span class="markable" data-type="predicate-active" data-info="不及物动词 | 主动表'发展' | 自然过程" data-logic="情节自身发展">develops</span> naturally. No wonder the book <span class="markable" data-type="predicate-active" data-info="及物动词+副词 | 主动表'销售' | 表畅销属性" data-logic="书本身的畅销品质">sells</span> well across the country.</p>
+                <p>However, some readers find the ending <span class="markable" data-type="nonfinite" data-info="tough形容词+不定式 | 主动表被动 | 逻辑主语: 泛指人们" data-logic="隐含主语——泛指的读者们">difficult <strong>to understand</strong></span>. "The final chapter <span class="markable" data-type="nonfinite" data-info="remain + 被动不定式 | 真正被动 | 主语是受事" data-logic="chapter 是被解释的对象">remains <strong>to be explained</strong></span> more clearly," one reviewer said. In fact, the author himself admitted that the last part still <span class="markable" data-type="nonfinite" data-info="need + 动名词 | 主动表被动 | = needs to be polished" data-logic="隐含主语——作者/编辑">needs <strong>polishing</strong></span>. But he believes the book <span class="markable" data-type="nonfinite" data-info="worth + 动名词 | 固定主动 | 逻辑主语: 人们" data-logic="隐含主语——泛指的读者">is <strong>worth reading</strong></span> despite its minor flaws.</p>
+                <p>For those who love mysteries, there are many clues <span class="markable" data-type="nonfinite" data-info="不定式作定语 | 有执行者(读者) | 用主动" data-logic="逻辑主语——读者(those who love mysteries)">to discover</span>. But there are also some questions <span class="markable" data-type="nonfinite" data-info="不定式作定语 | 无明确执行者 | 用被动" data-logic="无明确执行者，问题是被回答">to be answered</span> in the sequel. So, if you have time <span class="markable" data-type="nonfinite" data-info="不定式作定语 | 隐含执行者(you) | 用主动" data-logic="逻辑主语——you">to kill</span>, this book is definitely a good choice.</p>
+            </div>
+        </div>
+
+        <!-- 二、语法填空 -->
+        <div class="card" id="section-fill">
+            <h2>✏️ 二、语法填空实战</h2>
+            <div id="fillBlanks"></div>
+            <button class="check-btn" id="btnCheckAll" style="margin-top:1rem;">✅ 检查全部答案</button>
+            <button class="btn-clear" id="btnResetFill" style="margin-left:0.5rem;">🔄 重置</button>
+            <div id="fillScore" style="margin-top:0.8rem;font-weight:600;"></div>
+        </div>
+
+        <!-- 三、长难句拆解 (包含原例句 + 新例句) -->
+        <div class="card" id="section-longsentences">
+            <h2>🔬 三、长难句拆解实战（逐步引导）</h2>
+            <p style="color:var(--text-light);margin-bottom:1rem;">点击步骤按钮高亮结构，句中<span class="markable" style="background:#fff3c8;padding:0.05em 0.25em;">划线词语</span>可标记。</p>
+
+            <h3>例句 1</h3>
+            <div class="sentence-card" id="sent1">
+                <span class="step-highlight" data-step="main">The phenomenon</span>
+                <span class="step-highlight" data-step="appositive">that a student finds it increasingly
+                    <span class="markable" data-type="nonfinite" data-info="tough形容词+不定式 | 主动表被动 | 逻辑主语: a student" data-logic="a student 是 concentrate 的发出者">difficult to concentrate</span> on his studies</span>
+                <span class="step-highlight" data-step="main">remains <span class="markable" data-type="nonfinite" data-info="remain + 被动不定式 | 真正被动 | 主语phenomenon是受事" data-logic="phenomenon 是被解释的对象">to be fully explained</span> by psychologists.</span>
+            </div>
+            <div class="step-buttons" data-sentence="sent1">
+                <button class="step-btn active-step" data-step="all">📖 全句</button>
+                <button class="step-btn" data-step="main">① 主干</button>
+                <button class="step-btn" data-step="appositive">② 同位语从句</button>
+                <button class="step-btn" data-step="nonfinite">③ 非谓语分析</button>
+            </div>
+            <div class="step-desc" id="desc-sent1-all">全句概览：主干为 The phenomenon remains to be fully explained...，remain是系动词，phenomenon是被解释的对象→被动不定式。同位语从句中difficult to concentrate是tough形容词结构，逻辑主语a student主动→主动不定式。</div>
+            <div class="step-desc" id="desc-sent1-main">主干：The phenomenon ... remains to be fully explained. remain强制主语为逻辑主语，现象是被解释→用被动。</div>
+            <div class="step-desc" id="desc-sent1-appositive">同位语从句：that a student finds it difficult to concentrate... 说明phenomenon内容，it形式宾语。</div>
+            <div class="step-desc" id="desc-sent1-nonfinite">非谓语：to concentrate (主动，a student发出)；to be explained (被动，phenomenon承受)。</div>
+
+            <h3 style="margin-top:1.8rem;">例句 2</h3>
+            <div class="sentence-card" id="sent2">
+                <span class="step-highlight" data-step="adverbial"><span class="markable" data-type="nonfinite" data-info="现在分词完成被动式 | 逻辑主语: the workers | 工人被警告" data-logic="the workers 是 warn 的承受者">Having been warned</span> several times</span>,
+                <span class="step-highlight" data-step="main2">the workers still left the machine <span class="markable" data-type="nonfinite" data-info="宾补 | 逻辑主语: the machine | 机器主动运转" data-logic="the machine 是 run 的发出者">running</span></span>,
+                <span class="step-highlight" data-step="rel">which was dangerous and <span class="markable" data-type="nonfinite" data-info="need + 动名词 | 主动表被动 | = needed to be fixed" data-logic="隐含主语——人们去修理">needed fixing</span> immediately.</span>
+            </div>
+            <div class="step-buttons" data-sentence="sent2">
+                <button class="step-btn active-step" data-step="all2">📖 全句</button>
+                <button class="step-btn" data-step="adverbial">① 分词状语</button>
+                <button class="step-btn" data-step="main2">② 主句+宾补</button>
+                <button class="step-btn" data-step="rel">③ 定语从句</button>
+            </div>
+            <div class="step-desc" id="desc-sent2-all2">全句：Having been warned 被动分词，逻辑主语workers被警告；left the machine running中running主动，机器运转；needed fixing主动表被动。</div>
+            <div class="step-desc" id="desc-sent2-adverbial">分词状语：Having been warned，逻辑主语workers，被警告→被动形式。</div>
+            <div class="step-desc" id="desc-sent2-main2">主句：left the machine running，running是宾补，逻辑主语machine主动运转。</div>
+            <div class="step-desc" id="desc-sent2-rel">定语从句：needed fixing = needed to be fixed，need后动名词主动表被动。</div>
+
+            <!-- ★ 新增例句3：强调句/定语从句两可 -->
+            <h3 style="margin-top:1.8rem;">例句 3 (强调句/定语从句辨析)</h3>
+            <div class="sentence-card" id="sent3">
+                <span class="step-highlight" data-step="itframe">It was</span>
+                <span class="step-highlight" data-step="focus">the day</span>
+                <span class="step-highlight" data-step="itframe">that</span>
+                <span class="step-highlight" data-step="clause">we <span class="markable" data-type="predicate-active" data-info="谓语动词 | 主动 | 逻辑主语we" data-logic="we 主动 met">met</span> for the first time</span>.
+            </div>
+            <div class="step-buttons" data-sentence="sent3">
+                <button class="step-btn active-step" data-step="all3">📖 全句</button>
+                <button class="step-btn" data-step="itframe">① It was...that框架</button>
+                <button class="step-btn" data-step="focus">② 被强调部分/先行词</button>
+                <button class="step-btn" data-step="clause">③ 从句分析</button>
+            </div>
+            <div class="step-desc" id="desc-sent3-all3"><strong>两可分析：</strong>① 强调句：去掉It was...that后得 We met the day for the first time. (缺介词on，但口语可接受) → 强调the day。② 定语从句：that = when，修饰the day。取决于语境。</div>
+            <div class="step-desc" id="desc-sent3-itframe">It was ... that 框架，可能是强调结构或定语从句引导词。</div>
+            <div class="step-desc" id="desc-sent3-focus">the day 既可能是被强调的时间状语，也可能是定语从句的先行词。</div>
+            <div class="step-desc" id="desc-sent3-clause">从句 we met for the first time，谓语met主动，逻辑主语we。</div>
+
+            <!-- ★ 新增例句4：it形式主语 -->
+            <h3 style="margin-top:1.8rem;">例句 4 (It形式主语)</h3>
+            <div class="sentence-card" id="sent4">
+                <span class="step-highlight" data-step="formal">It</span>
+                <span class="step-highlight" data-step="pred">is</span>
+                <span class="step-highlight" data-step="adj">difficult</span>
+                <span class="step-highlight" data-step="real">to <span class="markable" data-type="nonfinite" data-info="不定式 | 主动 | 逻辑主语: 隐含的for people" data-logic="人们 solve the problem">solve</span> the problem</span>.
+            </div>
+            <div class="step-buttons" data-sentence="sent4">
+                <button class="step-btn active-step" data-step="all4">📖 全句</button>
+                <button class="step-btn" data-step="formal">① 形式主语It</button>
+                <button class="step-btn" data-step="real">② 真正主语(不定式)</button>
+                <button class="step-btn" data-step="adj">③ tough形容词</button>
+            </div>
+            <div class="step-desc" id="desc-sent4-all4"><strong>结构：</strong>It形式主语，真正主语to solve the problem。tough形容词difficult，逻辑主语隐含“for people”→人们solve，主动不定式。</div>
+            <div class="step-desc" id="desc-sent4-formal">It 作形式主语，没有实际意义，真正主语后置。</div>
+            <div class="step-desc" id="desc-sent4-real">to solve the problem 是真正主语，solve逻辑主语是隐含的人们，用主动。</div>
+            <div class="step-desc" id="desc-sent4-adj">difficult 是tough形容词，要求不定式主动表被动。</div>
+        </div>
+
+        <!-- 四、逻辑主语关系模式 (新融合) -->
+        <div class="card" id="section-principle">
+            <h2>🧠 四、逻辑主语：主动/被动由谁决定？</h2>
+            <p>理解这四个概念的关系，关键是把<strong>“语法标签”</strong>和<strong>“动作真正的发出者/承受者”</strong>分开。</p>
+            <div class="styled-table-wrapper" style="overflow-x:auto;">
+                <table class="styled-table">
+                    <thead><tr><th>概念</th><th>定义</th><th>例句 The cat ate the fish.</th></tr></thead>
+                    <tbody>
+                        <tr><td>句子主语</td><td>语法上位于谓语前面的名词短语</td><td>the cat</td></tr>
+                        <tr><td>逻辑主语</td><td>动作真正的发出者（施事）</td><td>the cat</td></tr>
+                        <tr><td>逻辑宾语</td><td>动作真正的承受者（受事）</td><td>the fish</td></tr>
+                        <tr><td>主动/被动形式</td><td>动词的语态形式</td><td>ate（主动）</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <blockquote style="margin:1rem 0; padding:0.8rem 1rem; background:var(--accent-soft); border-radius:var(--radius-sm); font-style:italic;">
+                <strong>核心公式：</strong>非谓语动词的主动/被动形式，由<strong>它自己的逻辑主语</strong>决定，而不由全句的句子主语决定。
+            </blockquote>
+            <p>逻辑主语发出动作→主动形式；逻辑主语承受动作→被动形式。问题在于逻辑主语从哪来？它可能是句子主语、隐含的“人们”、或独立提供的词。</p>
+
+            <h3>📌 五种经典关系模式 (以动词solve为例)</h3>
+            <div class="styled-table-wrapper" style="overflow-x:auto;">
+                <table class="styled-table">
+                    <thead><tr><th>模式</th><th>例句</th><th>句子主语</th><th>逻辑主语</th><th>形式</th></tr></thead>
+                    <tbody>
+                        <tr><td>1. 句子主语=逻辑主语(主动)</td><td>He wants <strong>to solve</strong> the problem.</td><td>He</td><td>He</td><td>主动</td></tr>
+                        <tr><td>2. 句子主语=逻辑主语(被动)</td><td>The problem remains <strong>to be solved</strong>.</td><td>the problem</td><td>the problem (remain强制)</td><td>被动</td></tr>
+                        <tr><td>3. 句子主语≠逻辑主语(tough)</td><td>The problem is easy <strong>to solve</strong>.</td><td>the problem</td><td>隐含的“人们”</td><td>主动</td></tr>
+                        <tr><td>4. need/worth结构</td><td>The car needs <strong>repairing</strong>.</td><td>the car</td><td>隐含的“人们”</td><td>主动</td></tr>
+                        <tr><td>5. 不定式作定语</td><td>I have work <strong>to do</strong>.</td><td>I</td><td>I</td><td>主动</td></tr>
+                        <tr><td></td><td>The work <strong>to be done</strong> is heavy.</td><td>the work</td><td>未出现</td><td>被动</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="background:#fdfcf8; padding:1rem; border-radius:var(--radius-sm); margin-top:1rem;">
+                <strong>🔑 找主人口诀：</strong><br>
+                看到非谓语→问“这个动作谁做的？”→找到逻辑主语→主人做动作→主动；主人被做→被动。
+            </div>
+        </div>
+
+        <!-- 五、易错辨析 + 强调句/定语从句 + it形式主语 -->
+        <div class="card" id="section-compare">
+            <h2>⚖️ 五、易错点辨析速查表 + 强调句 vs 定语从句</h2>
+            <h3>📋 速查表</h3>
+            <div class="styled-table-wrapper" style="overflow-x:auto;">
+                <table class="styled-table">
+                    <thead><tr><th>句子</th><th>直觉误区</th><th>实际形式</th><th>逻辑主语/机制</th></tr></thead>
+                    <tbody>
+                        <tr><td>The book sells well.</td><td>被动</td><td>主动 sells</td><td>书有畅销属性</td></tr>
+                        <tr><td>The problem is easy to solve.</td><td>被动</td><td>主动 to solve</td><td>逻辑主语:人们</td></tr>
+                        <tr><td>The car needs repairing.</td><td>被动</td><td>主动 repairing</td><td>逻辑主语:人们</td></tr>
+                        <tr><td>The problem remains to be solved.</td><td>主动?</td><td>被动 to be solved</td><td>remain强制主语为逻辑主语</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 style="margin-top:1.8rem;">🔍 强调句 vs 定语从句 (It is/was ... that ...)</h3>
+            <div class="compare-box">
+                <div class="compare-item" id="compareItem1" data-answer="emphasis">
+                    <strong>句A：</strong><br><em>It was <strong>the book</strong> that I bought yesterday.</em>
+                    <div class="verdict" style="color:#e67e22;">🔸 强调句 (去掉框架句子完整)</div>
+                </div>
+                <div class="compare-item" id="compareItem2" data-answer="attributive">
+                    <strong>句B：</strong><br><em>It was <strong>in the library</strong> that he read the book.</em>
+                    <div class="verdict" style="color:#2980b9;">🔹 强调句 (强调地点状语)</div>
+                </div>
+                <div class="compare-item" id="compareItem3" data-answer="both">
+                    <strong>句C (两可)：</strong><br><em>It was <strong>the day</strong> that we met for the first time.</em>
+                    <div class="verdict" style="color:#e67e22;">🔸 强调句</div>
+                    <div class="verdict" style="color:#2980b9; display:none;">🔹 定语从句</div>
+                    <div class="verdict" style="color:#7a5ccc; display:none;">🟣 两可！</div>
+                </div>
+            </div>
+            <button class="btn-clear" id="btnResetCompare" style="margin-top:0.5rem;">🔄 重置辨析卡片</button>
+
+            <h3 style="margin-top:1.8rem;">🧩 It形式主语句中的逻辑主语</h3>
+            <p><em>It is difficult <strong>to solve</strong> the problem.</em> → 形式主语It，真正主语to solve the problem。逻辑主语是隐含的“for people”，人们solve→主动。</p>
+            <p><em>It is no use <strong>crying</strong> over spilt milk.</em> → 真正主语crying，逻辑主语泛指的“人们”，人们cry→主动。</p>
+        </div>
+
+        <!-- 六、巩固练习 -->
+        <div class="card" id="section-exercise">
+            <h2>🏋️ 六、巩固练习</h2>
+            <div id="fillBlanksEx"></div>
+            <button class="check-btn" id="btnCheckEx" style="margin-top:1rem;">✅ 检查练习</button>
+            <button class="btn-clear" id="btnResetEx" style="margin-left:0.5rem;">🔄 重置</button>
+            <div id="fillScoreEx" style="margin-top:0.8rem;font-weight:600;"></div>
+            <div style="margin-top:1.8rem;background:#fdfcf8;border-radius:var(--radius-sm);padding:1.2rem;border:1px solid #ece7df;">
+                <h4>🎵 口诀记忆</h4>
+                <pre style="white-space:pre-wrap;font-family:var(--font-serif);font-size:1rem;line-height:1.8;color:#3a3a3a;background:transparent;">
+非谓语，看主人，谁做动作谁是根。
+形容易，有人们，主动形式表被动。
+need / worth 固定配，remain 看主语对不对。
+定语看有没有人，there be 俩都行。
+谓语动词看属性：系动、不及、及物+副，
+自然发生或特征，主动便是真道理。
+                </pre>
+            </div>
+        </div>
+        <div class="card" style="text-align:center;">
+            <h2 style="border-bottom:none;">🎯 结语</h2>
+            <p>主动/被动形式不“看脸”（句子主语），只“看心”（逻辑主语）。抓住“主人”，所有变体一通百通。</p>
+        </div>
+    </div>
+
+    <div class="info-toast" id="infoToast"></div>
+
+    <script>
+        (function() {
+            // 划线管理
+            const markables = document.querySelectorAll('.markable');
+            const btnClearAll = document.getElementById('btnClearAll');
+            const underlineCountEl = document.getElementById('underlineCount');
+            const infoToast = document.getElementById('infoToast');
+            let underlinedSet = new Set();
+            let clickTimer = null;
+            let lastClickTarget = null;
+
+            function updateCountUI() { underlineCountEl.textContent = '已划线: ' + underlinedSet.size; }
+            function showToast(el) {
+                const info = el.getAttribute('data-info') || '';
+                const type = el.getAttribute('data-type') || '';
+                let badgeClass = '', badgeText = '';
+                if (type === 'predicate-active') { badgeText = '谓语主动'; } else if (type === 'nonfinite') { badgeClass = 'warn'; badgeText = '非谓语'; } else if (type === 'clause') { badgeText = '从句'; }
+                infoToast.innerHTML = (badgeText ? `<span class="type-badge ${badgeClass}">${badgeText}</span>` : '') + info;
+                infoToast.classList.add('show');
+                clearTimeout(infoToast._timeout);
+                infoToast._timeout = setTimeout(() => infoToast.classList.remove('show'), 2200);
+            }
+            function toggleUnderline(el) {
+                if (underlinedSet.has(el)) { el.classList.remove('underlined'); underlinedSet.delete(el); }
+                else { el.classList.add('underlined'); underlinedSet.add(el); showToast(el); }
+                updateCountUI();
+            }
+            function clearAllUnderlines() {
+                underlinedSet.forEach(el => el.classList.remove('underlined'));
+                underlinedSet.clear(); updateCountUI(); infoToast.classList.remove('show');
+            }
+            markables.forEach(el => {
+                el.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const now = Date.now();
+                    if (clickTimer && lastClickTarget === this && (now - clickTimer) < 350) {
+                        clearTimeout(clickTimer); clickTimer = null; lastClickTarget = null; clearAllUnderlines(); return;
+                    }
+                    if (clickTimer) clearTimeout(clickTimer);
+                    lastClickTarget = this;
+                    clickTimer = setTimeout(() => { toggleUnderline(this); clickTimer = null; lastClickTarget = null; }, 300);
+                });
+                el.addEventListener('mouseenter', function() { if (!underlinedSet.has(this)) showToast(this); });
+                el.addEventListener('mouseleave', function() { if (!underlinedSet.has(this)) { clearTimeout(infoToast._timeout); infoToast.classList.remove('show'); } });
+            });
+            document.addEventListener('dblclick', function(e) { if (e.target.closest('.markable') && underlinedSet.has(e.target.closest('.markable'))) clearAllUnderlines(); });
+            btnClearAll.addEventListener('click', clearAllUnderlines);
+
+            // 填空数据
+            const fillData = [
+                {id:'f1',num:1,answer:'happened',hint:'happen'},{id:'f2',num:2,answer:'feels',hint:'feel'},
+                {id:'f3',num:3,answer:'reads',hint:'read'},{id:'f4',num:4,answer:'develops',hint:'develop'},
+                {id:'f5',num:5,answer:'sells',hint:'sell'},{id:'f6',num:6,answer:'to understand',hint:'understand'},
+                {id:'f7',num:7,answer:'to be explained',hint:'explain'},{id:'f8',num:8,answer:'polishing',hint:'polish'},
+                {id:'f9',num:9,answer:'reading',hint:'read'},{id:'f10',num:10,answer:'to discover',hint:'discover'},
+                {id:'f11',num:11,answer:'to be answered',hint:'answer'},{id:'f12',num:12,answer:'to kill',hint:'kill'}
+            ];
+            const fillSentences = [
+                'A new novel, The Silent River, has just come out. Although the story __(1)__ (happen) in a small town, the writing __(2)__ (feel) surprisingly modern.',
+                'The language __(3)__ (read) smoothly, and the plot __(4)__ (develop) naturally. No wonder the book __(5)__ (sell) well across the country.',
+                'However, some readers find the ending difficult __(6)__ (understand). "The final chapter remains __(7)__ (explain) more clearly," one reviewer said.',
+                'In fact, the author himself admitted that the last part still needs __(8)__ (polish). But he believes the book is worth __(9)__ (read) despite its minor flaws.',
+                'For those who love mysteries, there are many clues __(10)__ (discover). But there are also some questions __(11)__ (answer) in the sequel.',
+                'So, if you have time __(12)__ (kill), this book is definitely a good choice.',
+            ];
+            function renderFill(containerId, data, sentences) {
+                const container = document.getElementById(containerId);
+                let html = '', idx = 0;
+                sentences.forEach(s => {
+                    html += '<div class="fill-row" style="margin-bottom:0.5rem;">';
+                    s.split(/(__\(\d+\)__)/g).forEach(p => {
+                        const m = p.match(/__\((\d+)\)__/);
+                        if (m && idx < data.length) {
+                            html += `<input class="fill-input" id="${data[idx].id}" placeholder="(${data[idx].num}) ${data[idx].hint}" data-answer="${data[idx].answer}">`;
+                            idx++;
+                        } else html += p;
+                    });
+                    html += '</div>';
+                });
+                container.innerHTML = html;
+            }
+            function checkFill(containerId, scoreId) {
+                const inputs = document.getElementById(containerId).querySelectorAll('.fill-input');
+                let correct = 0;
+                inputs.forEach(inp => {
+                    const ans = inp.dataset.answer.trim().toLowerCase();
+                    const user = inp.value.trim().toLowerCase();
+                    inp.classList.remove('correct','wrong');
+                    if (user === ans) { inp.classList.add('correct'); correct++; }
+                    else if (user !== '') inp.classList.add('wrong');
+                });
+                const scoreEl = document.getElementById(scoreId);
+                if (scoreEl) scoreEl.textContent = `得分：${correct}/${inputs.length}` + (correct===inputs.length?' 🎉':'');
+            }
+            renderFill('fillBlanks', fillData, fillSentences);
+            document.getElementById('btnCheckAll').addEventListener('click', ()=>checkFill('fillBlanks','fillScore'));
+            document.getElementById('btnResetFill').addEventListener('click', ()=>{
+                document.querySelectorAll('#fillBlanks .fill-input').forEach(i=>{i.value=''; i.classList.remove('correct','wrong');});
+                document.getElementById('fillScore').textContent='';
+            });
+
+            const exData = [
+                {id:'ex1',num:1,answer:'washes',hint:'wash'},{id:'ex2',num:2,answer:'to answer',hint:'answer'},
+                {id:'ex3',num:3,answer:'repairing',hint:'repair'},{id:'ex4',num:4,answer:'considering',hint:'consider'},
+                {id:'ex5',num:5,answer:'to solve',hint:'solve'},{id:'ex6',num:6,answer:'taken',hint:'take'},
+                {id:'ex7',num:7,answer:'interesting',hint:'interest'},{id:'ex8',num:8,answer:'to read',hint:'read'}
+            ];
+            const exSentences = [
+                '1. The kind of cloth __(1)__ (wash) well.','2. The question is easy enough __(2)__ (answer).',
+                '3. The old temple needs __(3)__ (repair).','4. What he said is well worth __(4)__ (consider).',
+                '5. There are still many problems __(5)__ (solve).','6. Great changes have __(6)__ (take) place in my hometown.',
+                '7. Your idea sounds __(7)__ (interest).','8. The book is difficult __(8)__ (read) without a dictionary.'
+            ];
+            renderFill('fillBlanksEx', exData, exSentences);
+            document.getElementById('btnCheckEx').addEventListener('click', ()=>checkFill('fillBlanksEx','fillScoreEx'));
+            document.getElementById('btnResetEx').addEventListener('click', ()=>{
+                document.querySelectorAll('#fillBlanksEx .fill-input').forEach(i=>{i.value=''; i.classList.remove('correct','wrong');});
+                document.getElementById('fillScoreEx').textContent='';
+            });
+
+            // 长难句步骤
+            function setupStepButtons() {
+                document.querySelectorAll('.step-buttons').forEach(group => {
+                    const sentenceId = group.dataset.sentence;
+                    const sentenceEl = document.getElementById(sentenceId);
+                    const descs = document.querySelectorAll(`[id^="desc-${sentenceId}-"]`);
+                    group.addEventListener('click', function(e) {
+                        const btn = e.target.closest('.step-btn');
+                        if (!btn) return;
+                        const step = btn.dataset.step;
+                        group.querySelectorAll('.step-btn').forEach(b => b.classList.remove('active-step'));
+                        btn.classList.add('active-step');
+                        sentenceEl.querySelectorAll('.step-highlight').forEach(h => {
+                            h.classList.remove('active','dim');
+                            if (step === 'all' || step === 'all2' || step === 'all3' || step === 'all4') { h.style.color=''; h.style.fontWeight=''; }
+                            else if (h.dataset.step === step) h.classList.add('active');
+                            else h.classList.add('dim');
+                        });
+                        descs.forEach(d => d.classList.remove('show'));
+                        const target = document.getElementById(`desc-${sentenceId}-${step}`);
+                        if (target) target.classList.add('show');
+                    });
+                    const defaultBtn = group.querySelector('[data-step="all"], [data-step="all2"], [data-step="all3"], [data-step="all4"]');
+                    if (defaultBtn) {
+                        const step = defaultBtn.dataset.step;
+                        const target = document.getElementById(`desc-${sentenceId}-${step}`);
+                        if (target) target.classList.add('show');
+                    }
+                });
+            }
+            setupStepButtons();
+
+            // 强调句/定语从句辨析卡片
+            document.querySelectorAll('.compare-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    document.querySelectorAll('.compare-item').forEach(i => { i.classList.remove('revealed-emphasis','revealed-attributive'); i.querySelectorAll('.verdict').forEach(v=>v.style.display='none'); });
+                    const ans = this.dataset.answer;
+                    if (ans === 'emphasis') { this.classList.add('revealed-emphasis'); this.querySelector('.verdict').style.display='block'; }
+                    else if (ans === 'attributive') { this.classList.add('revealed-attributive'); this.querySelector('.verdict').style.display='block'; }
+                    else if (ans === 'both') {
+                        this.classList.add('revealed-emphasis');
+                        const vs = this.querySelectorAll('.verdict');
+                        vs[2].style.display='block';
+                    }
+                });
+            });
+            document.getElementById('btnResetCompare').addEventListener('click', ()=>{
+                document.querySelectorAll('.compare-item').forEach(i=>{ i.classList.remove('revealed-emphasis','revealed-attributive'); i.querySelectorAll('.verdict').forEach(v=>v.style.display='none'); });
+            });
+
+            updateCountUI();
+        })();
+    </script>
+</body>
+</html>
